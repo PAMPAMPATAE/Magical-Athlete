@@ -1,0 +1,1390 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>วิ่งสู้ฟาสท์ - บอร์ดเกมออนไลน์</title>
+  <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0f172a;
+      --panel: #1e293b;
+      --panel-light: #334155;
+      --accent: #f59e0b;
+      --accent-hover: #d97706;
+      --primary: #3b82f6;
+      --danger: #ef4444;
+      --success: #10b981;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+    }
+    * { box-sizing: border-box; font-family: 'Kanit', sans-serif; }
+    body {
+      margin: 0; background: var(--bg); color: var(--text);
+      min-height: 100vh; display: flex; flex-direction: column;
+    }
+    header {
+      background: linear-gradient(90deg, #1e1b4b, #312e81);
+      padding: 12px 20px; display: flex; justify-content: space-between; align-items: center;
+      border-bottom: 2px solid var(--accent); box-shadow: 0 4px 12px rgba(0,0,0,0.4);
+    }
+    header h1 { margin: 0; font-size: 1.35rem; display: flex; align-items: center; gap: 10px; }
+    .badge { background: var(--accent); color: #000; padding: 2px 10px; border-radius: 999px; font-size: 0.78rem; font-weight: 800; }
+    .container { max-width: 1280px; width: 100%; margin: 0 auto; padding: 16px; flex: 1; }
+    .card-box {
+      background: var(--panel); border-radius: 12px; padding: 16px;
+      border: 1px solid #334155; margin-bottom: 16px;
+    }
+    button {
+      background: var(--primary); color: white; border: none; padding: 10px 16px;
+      border-radius: 8px; font-weight: 600; cursor: pointer; font-size: 0.95rem;
+      transition: transform 0.1s, background 0.15s;
+    }
+    button:hover:not(:disabled) { filter: brightness(1.12); transform: translateY(-1px); }
+    button:disabled { opacity: 0.45; cursor: not-allowed; }
+    button.accent { background: var(--accent); color: #0f172a; }
+    button.success { background: var(--success); color: #052e16; }
+    button.danger { background: var(--danger); }
+    button.sm { padding: 6px 10px; font-size: 0.82rem; }
+    input, select {
+      background: #0f172a; color: white; border: 1px solid #475569;
+      padding: 10px 12px; border-radius: 8px; font-size: 0.95rem;
+    }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .grid-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(215px, 1fr)); gap: 10px; }
+    @media (max-width: 820px) { .grid-2 { grid-template-columns: 1fr; } }
+
+    /* การ์ดนักวิ่ง */
+    .racer-card {
+      background: #0f172a; border: 2px solid #334155; border-radius: 10px; padding: 10px;
+      display: flex; flex-direction: column; justify-content: space-between;
+      transition: 0.15s; position: relative;
+    }
+    .racer-card.selectable:hover { border-color: var(--accent); transform: translateY(-2px); cursor: pointer; }
+    .racer-card.selected { border-color: var(--success); background: #064e3b33; }
+    .racer-card.used { opacity: 0.4; pointer-events: none; }
+    .racer-head { display: flex; align-items: center; gap: 8px; margin-bottom: 6px; }
+    .racer-icon { font-size: 1.7rem; background: #1e293b; width: 42px; height: 42px; display: flex; align-items: center; justify-content: center; border-radius: 8px; flex-shrink: 0; }
+    .racer-title { font-weight: 700; font-size: 0.98rem; line-height: 1.15; }
+    .racer-sub { font-size: 0.75rem; color: var(--accent); font-weight: 600; }
+    .racer-desc { font-size: 0.82rem; color: #cbd5e1; line-height: 1.38; }
+
+    /* สนามแข่ง */
+    .track-wrap { overflow-x: auto; padding-bottom: 8px; }
+    .track-grid {
+      display: grid; grid-template-columns: repeat(16, minmax(66px, 1fr)); gap: 6px;
+      min-width: 1080px;
+    }
+    .space {
+      background: #0f172a; border: 2px solid #334155; border-radius: 8px;
+      min-height: 92px; padding: 4px; display: flex; flex-direction: column;
+      justify-content: space-between; position: relative;
+    }
+    .space.start { border-color: #38bdf8; background: #0c4a6e44; }
+    .space.finish { border-color: #f59e0b; background: #78350f55; }
+    .space.corner { border-style: dashed; border-color: #a855f7; }
+    .space-num { font-size: 0.7rem; color: var(--muted); display: flex; justify-content: space-between; font-weight: 700; }
+    .space-tag { font-size: 0.68rem; text-align: center; border-radius: 4px; padding: 1px 3px; font-weight: 700; }
+    .tag-star { background: #eab30833; color: #fde047; }
+    .tag-trip { background: #ef444433; color: #fca5a5; }
+    .tag-arrow { background: #10b98133; color: #6ee7b7; }
+    .tokens { display: flex; flex-wrap: wrap; gap: 3px; justify-content: center; align-items: center; min-height: 36px; }
+    .token {
+      padding: 2px 6px; border-radius: 6px; font-size: 0.9rem; font-weight: 700;
+      display: inline-flex; align-items: center; gap: 2px; border: 1px solid rgba(255,255,255,0.35);
+      box-shadow: 0 2px 4px rgba(0,0,0,0.5); transition: 0.2s;
+    }
+    .token.tripped { transform: rotate(90deg); opacity: 0.7; outline: 2px solid var(--danger); }
+
+    /* หน้าจอหลัก & บันทึก */
+    .race-layout { display: grid; grid-template-columns: 1fr 340px; gap: 16px; }
+    @media (max-width: 960px) { .race-layout { grid-template-columns: 1fr; } }
+    .log-box {
+      height: 340px; overflow-y: auto; background: #090d16; padding: 10px;
+      border-radius: 8px; font-size: 0.84rem; border: 1px solid #334155;
+      display: flex; flex-direction: column; gap: 5px;
+    }
+    .log-item { padding: 5px 8px; border-radius: 5px; background: #1e293b88; border-left: 3px solid var(--primary); }
+    .log-item.power { border-left-color: var(--accent); background: #78350f22; }
+    .log-item.win { border-left-color: var(--success); background: #064e3b44; font-weight: 700; }
+    .scoreboard { display: flex; flex-wrap: wrap; gap: 10px; }
+    .player-pill {
+      background: #0f172a; border: 1px solid #334155; border-radius: 8px;
+      padding: 8px 12px; flex: 1; min-width: 175px;
+    }
+    .player-pill.active { border-color: var(--accent); box-shadow: 0 0 0 2px #f59e0b44; }
+    .dice-box {
+      font-size: 2rem; font-weight: 800; background: #fff; color: #0f172a;
+      width: 54px; height: 54px; border-radius: 10px; display: inline-flex;
+      align-items: center; justify-content: center; box-shadow: 0 4px 10px rgba(0,0,0,0.4);
+    }
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>🏁 วิ่งสู้ฟาสท์ <span class="badge">นักวิ่งครบ 36 ตัว • ออนไลน์</span></h1>
+  <div id="roomHeaderInfo" style="font-size: 0.88rem; color: #cbd5e1;">พร้อมสร้างห้อง</div>
+</header>
+
+<div class="container">
+
+  <!-- หน้าล็อบบี้ -->
+  <div id="lobbyScreen" class="card-box">
+    <h2 style="margin-top:0;">สร้างห้องหรือเข้าร่วมการแข่งขัน</h2>
+    <p style="color:var(--muted); font-size:0.92rem;">
+      รองรับผู้เล่น 2–6 คน • ดราฟต์นักวิ่งเข้าทีมคนละ 4 ตัว แข่งขัน 4 สนาม (สนามเรียบ / สนามวิบาก) • เล่นออนไลน์กับเพื่อนผ่านห้องหรือฝึกซ้อมกับบอท AI ได้ทันที
+    </p>
+
+    <div class="grid-2">
+      <div class="card-box" style="background:#0f172a;">
+        <h3>1. ตั้งค่าผู้เล่น</h3>
+        <div style="display:flex; gap:8px; margin-bottom:10px; flex-wrap:wrap;">
+          <input id="playerNameInput" placeholder="ชื่อของคุณ (เช่น บอส)" value="ผู้เล่น 1" style="flex:1; min-width:140px;" />
+          <select id="modeSelect">
+            <option value="firebase">ออนไลน์กับเพื่อน (สร้าง/เข้าห้อง)</option>
+            <option value="local">เล่นคนเดียว / ผสมบอท AI</option>
+          </select>
+        </div>
+        <div id="firebaseInputs" style="display:flex; gap:8px; margin-bottom:10px;">
+          <input id="roomCodeInput" placeholder="รหัสห้อง 4-8 ตัว (เช่น FAST99)" maxlength="8" style="flex:1; text-transform:uppercase;" />
+          <button onclick="joinFirebaseRoom()">เข้าร่วมห้อง</button>
+        </div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button class="accent" onclick="createNewGame()">สร้างห้องใหม่</button>
+          <button class="sm" onclick="openRulesModal()">📖 กติกา & ดูการ์ด 36 ใบ</button>
+        </div>
+      </div>
+
+      <div class="card-box" style="background:#0f172a;">
+        <h3>2. รายชื่อผู้เล่นในห้อง (<span id="lobbyCount">0</span>/6)</h3>
+        <div id="lobbyPlayersList" style="display:flex; flex-direction:column; gap:6px; margin-bottom:12px;">
+          <div style="color:var(--muted); font-size:0.88rem;">กด "สร้างห้องใหม่" หรือกรอกรหัสห้องเพื่อเริ่มต้น</div>
+        </div>
+        <div id="lobbyControls" class="hidden" style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button class="sm" onclick="addBot()">+ เพิ่มบอท AI</button>
+          <button class="success" onclick="startDraftPhase()">เริ่มดราฟต์นักวิ่ง 🚀</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- หน้าดราฟต์การ์ด -->
+  <div id="draftScreen" class="hidden">
+    <div class="card-box" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+      <div>
+        <h2 style="margin:0;">🃏 ช่วงดราฟต์นักวิ่งเข้าทีม (ผลัดกันเลือกไป-กลับ)</h2>
+        <div id="draftTurnBanner" style="color:var(--accent); font-weight:600;">กำลังโหลด...</div>
+      </div>
+      <div id="draftStatusPills" class="scoreboard"></div>
+    </div>
+    <div id="draftPoolGrid" class="grid-cards"></div>
+  </div>
+
+  <!-- หน้าเลือกนักวิ่งลงสนาม -->
+  <div id="pickScreen" class="hidden">
+    <div class="card-box">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+        <div>
+          <h2 style="margin:0;" id="pickRaceTitle">สนามที่ 1 / 4</h2>
+          <p id="pickRaceSubtitle" style="margin:4px 0 0; color:var(--accent);"></p>
+        </div>
+        <div id="pickScoreboard" class="scoreboard"></div>
+      </div>
+      <hr style="border-color:#334155; margin:14px 0;">
+      <h3>เลือกนักวิ่ง 1 ตัวจากทีมของคุณเพื่อลงแข่งในสนามนี้ (ใช้แล้วหมดเลย)</h3>
+      <div id="myHandGrid" class="grid-cards"></div>
+      <div style="margin-top:14px; display:flex; gap:10px; align-items:center;">
+        <button id="confirmPickBtn" class="success" disabled onclick="confirmRacerPick()">ยืนยันส่งนักวิ่งลงสนาม ✅</button>
+        <span id="pickWaitText" style="color:var(--muted); font-size:0.9rem;"></span>
+      </div>
+    </div>
+  </div>
+
+  <!-- หน้าแข่งขัน -->
+  <div id="raceScreen" class="hidden">
+    <div class="card-box" style="padding:12px;">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
+        <div>
+          <span class="badge" id="raceTrackBadge">สนามที่ 1 • สนามเรียบ</span>
+          <strong style="margin-left:8px;">เส้นชัย: ช่องที่ 30 (อันดับ 1 และ 2 เข้าเส้นชัยปุ๊บ จบสนามทันที!)</strong>
+        </div>
+        <button class="sm" onclick="openRulesModal()">📖 ดูความสามารถการ์ด</button>
+      </div>
+      <div id="raceScoreboard" class="scoreboard"></div>
+    </div>
+
+    <!-- สนามแข่ง -->
+    <div class="card-box track-wrap">
+      <div id="trackGrid" class="track-grid"></div>
+    </div>
+
+    <!-- ปุ่มควบคุมและบันทึก -->
+    <div class="race-layout">
+      <div class="card-box">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+          <div>
+            <div style="font-size:0.82rem; color:var(--muted);">เทิร์นปัจจุบัน</div>
+            <div id="activeTurnName" style="font-size:1.25rem; font-weight:800; color:var(--accent);">-</div>
+          </div>
+          <div style="display:flex; align-items:center; gap:12px;">
+            <div id="diceDisplay" class="dice-box">🎲</div>
+          </div>
+        </div>
+
+        <div id="activeRacerCardBox" style="margin-bottom:12px;"></div>
+
+        <!-- ปุ่มกดแอคชั่น -->
+        <div id="actionButtonsArea" style="display:flex; flex-wrap:wrap; gap:8px;"></div>
+      </div>
+
+      <div class="card-box">
+        <h3 style="margin-top:0; font-size:1rem;">📜 บันทึกความปั่นในสนาม</h3>
+        <div id="raceLogBox" class="log-box"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- หน้าสรุปผลแพ้ชนะ -->
+  <div id="gameOverScreen" class="hidden card-box" style="text-align:center;">
+    <h1>🏆 จบการแข่งขันทั้งหมด 4 สนาม!</h1>
+    <div id="finalStandings" class="scoreboard" style="justify-content:center; margin:20px 0;"></div>
+    <button class="accent" onclick="location.reload()">เล่นใหม่อีกครั้ง 🔄</button>
+  </div>
+
+</div>
+
+<!-- หน้าต่างกติกาและการ์ดทั้ง 36 ใบ -->
+<div id="rulesModal" class="hidden" style="position:fixed; inset:0; background:rgba(0,0,0,0.82); z-index:99; overflow-y:auto; padding:20px;">
+  <div class="card-box" style="max-width:980px; margin:0 auto; background:#0f172a;">
+    <div style="display:flex; justify-content:space-between; align-items:center;">
+      <h2 style="margin:0;">📖 กติกา & ทำเนียบนักวิ่งทั้ง 36 ตัว</h2>
+      <button class="danger sm" onclick="closeRulesModal()">ปิดหน้าต่าง ✕</button>
+    </div>
+    <ul style="font-size:0.92rem; color:#cbd5e1; line-height:1.65;">
+      <li><b>การดราฟต์ทีม:</b> ผู้เล่นผลัดกันเลือกนักวิ่งเข้าทีมคนละ 4 ตัว</li>
+      <li><b>การแข่ง 4 สนาม:</b> สลับสนาม <b>ทางเรียบ</b> และ <b>ทางวิบาก</b> (มีช่องดาว ⭐ +1 แต้ม, ช่องลูกศร ⏩ เด้งเพิ่ม/ถอยหลัง, ช่องหิน 🪨 ล้มข้ามเทิร์น)</li>
+      <li><b>การจบสนาม:</b> ทันทีที่มีนักวิ่งเข้าเส้นชัย (ช่อง 30) ครบ <b>2 อันดับแรก</b> สนามนั้นจบลงทันที!</li>
+      <li><b>การนับคะแนน:</b> สนาม 1 (ทอง 3 / เงิน 1), สนาม 2 (ทอง 4 / เงิน 2), สนาม 3 (ทอง 5 / เงิน 3), สนาม 4 (ทอง 6 / เงิน 4) + เหรียญทองแดง 1 แต้มระหว่างทาง</li>
+    </ul>
+    <div id="allCardsGallery" class="grid-cards"></div>
+  </div>
+</div>
+
+<!-- Firebase SDK -->
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+
+<script>
+/** ============================================================================
+ *  1. การตั้งค่า FIREBASE ของคุณ
+ *  ============================================================================ */
+const firebaseConfig = {
+  apiKey: "AIzaSyBAMcIPjGJEMRL0C77GIM-uYC_gfZ89ZLM",
+  authDomain: "magical-athlete-a3b12.firebaseapp.com",
+  databaseURL: "https://magical-athlete-a3b12-default-rtdb.firebaseio.com",
+  projectId: "magical-athlete-a3b12",
+  storageBucket: "magical-athlete-a3b12.firebasestorage.app",
+  messagingSenderId: "258514990280",
+  appId: "1:258514990280:web:79f53acd56467273afe1fd"
+};
+
+firebase.initializeApp(firebaseConfig);
+const db = firebase.database();
+
+/** ============================================================================
+ *  2. ฐานข้อมูลนักวิ่งทั้ง 36 ตัว (ฉบับภาษาไทยทั้งหมด)
+ *  ============================================================================ */
+const RACERS_DB = [
+  { id: 'alchemist', name: 'นักเล่นแร่แปรธาตุ', power: 'แปรธาตุเร่งสปีด', icon: '⚗️', desc: 'เมื่อทอยเดินหลักได้ 1 หรือ 2 สามารถเลือกเดิน 4 ช่องแทนได้' },
+  { id: 'babayaga', name: 'แม่มดบาบายาก้า', power: 'ขาไก่วิ่งหนี', icon: '🏚️', desc: 'ทำให้นักวิ่งที่หยุดช่องเดียวกับฉัน (หรือฉันไปหยุดช่องเขา) ล้มทันที' },
+  { id: 'banana', name: 'กล้วยหอมจอมลื่น', power: 'เปลือกกล้วยมรณะ', icon: '🍌', desc: 'นักวิ่งคนใดก็ตามที่เดินแซงผ่านช่องของฉัน จะล้มทันที' },
+  { id: 'blimp', name: 'เรือเหาะยักษ์', power: 'พองลมเต็มพิกัด', icon: '🎈', desc: 'ถ้าเริ่มเทิร์นก่อนโค้งที่ 2 (ช่อง < 16) เดินหลัก +3 แต่ถ้าถึง/เลยโค้งที่ 2 แล้ว เดินหลัก -1' },
+  { id: 'centaur', name: 'เซนทอร์', power: 'ดีดกีบม้า', icon: '🐎', desc: 'เมื่อฉันเดินแซงผ่านนักวิ่งคนไหน ถีบคนนั้นถอยหลัง 2 ช่อง' },
+  { id: 'cheerleader', name: 'เชียร์ลีดเดอร์', power: 'สู้เขาพวกเรา!', icon: '📣', desc: 'เริ่มเทิร์น สั่งให้นักวิ่งที่อยู่อันดับสุดท้ายเดิน 2 ช่อง และฉันเดินตาม 1 ช่อง' },
+  { id: 'coach', name: 'โค้ชจอมกระตุ้น', power: 'เร่งฝีเท้าหน่อย!', icon: '🧢', desc: 'ทุกคนที่อยู่ช่องเดียวกับฉัน (รวมตัวฉันด้วย) ได้ +1 การเดินหลัก' },
+  { id: 'copycat', name: 'เจ้าเหมียวก๊อปปี้', power: 'เลียนแบบเป๊ะ', icon: '🐱', desc: 'ฉันมีความสามารถของนักวิ่งที่นำเป็นอันดับ 1 ในขณะนั้น' },
+  { id: 'dicemonger', name: 'พ่อค้าลูกเต๋า', power: 'ดีลเต๋านำโชค', icon: '🎲', desc: 'ทุกคนทอยเดินหลักใหม่ได้เทิร์นละ 1 ครั้ง เมื่อคนอื่นทอยใหม่ ฉันเดิน 1 ช่อง' },
+  { id: 'duelist', name: 'นักดวลดาบ', power: 'ท้าดวลตัวต่อตัว!', icon: '⚔️', desc: 'เมื่อมีคนหยุดช่องเดียวกับฉัน ท้าดวลทอยเต๋า คนชนะเดิน 2 ช่อง (ฉันชนะถ้าเสมอ)' },
+  { id: 'egg', name: 'ไข่ปริศนา', power: 'ฟักร่างสุ่ม', icon: '🥚', desc: 'ก่อนเริ่มแข่ง สุ่มการ์ดนักวิ่ง 1 ใบ ฉันจะได้รับความสามารถนั้นตลอดสนาม' },
+  { id: 'flipflop', name: 'จอมสลับร่าง', power: 'สลับที่ทันใจ', icon: '🔄', desc: 'สามารถข้ามการทอยเดินหลัก แล้วสลับตำแหน่งช่องกับนักวิ่งคนอื่นแทนได้' },
+  { id: 'genius', name: 'อัจฉริยะ', power: 'คำนวณล่วงหน้า', icon: '🧠', desc: 'ทายเลขเต๋าที่จะออกก่อนทอยเดินหลัก ถ้าทายถูก ได้เล่นเพิ่มอีก 1 เทิร์นทันที' },
+  { id: 'gunk', name: 'ก้อนเมือกหนืด', power: 'เมือกเหนียวหนึบ', icon: '🟢', desc: 'นักวิ่งคนอื่นทุกคนถูก -1 การเดินหลัก' },
+  { id: 'hare', name: 'กระต่ายผู้หยิ่งผยอง', power: 'ประมาทเกินไป', icon: '🐇', desc: 'ฉันได้ +2 การเดินหลัก แต่ถ้าเริ่มเทิร์นโดยนำเดี่ยวอยู่หน้าสุด ฉันจะงีบหลับข้ามการเดินหลัก' },
+  { id: 'heckler', name: 'นักแซวข้างสนาม', power: 'สมน้ำหน้าฮ่าๆ', icon: '📢', desc: 'เมื่อนักวิ่งคนไหนจบเทิร์นห่างจากจุดเริ่มต้นเทิร์นไม่เกิน 1 ช่อง ฉันเดิน 2 ช่อง' },
+  { id: 'hugebaby', name: 'เด็กยักษ์', power: 'ตัวใหญ่คับซอย', icon: '👶', desc: 'ห้ามใครหยุดช่องเดียวกับฉัน (ยกเว้นจุดเริ่มต้น) ใครเข้ามาจะถูกดันไปอยู่ช่องหลังฉัน 1 ช่อง' },
+  { id: 'hypnotist', name: 'นักสะกดจิต', power: 'จงเดินมาหาข้า', icon: '🌀', desc: 'เริ่มเทิร์น ฉันสามารถวาร์ปนักวิ่ง 1 คนให้มาอยู่ช่องเดียวกับฉันได้' },
+  { id: 'inchworm', name: 'หนอนคืบ', power: 'กระดึ๊บช้าๆ', icon: '🐛', desc: 'เมื่อนักวิ่งคนอื่นทอยเดินหลักได้ 1 เขาจะอดเดินเทิร์นนั้น และฉันเดิน 1 ช่อง' },
+  { id: 'lackey', name: 'ลูกสมุนผู้ซื่อสัตย์', power: 'ยอดเยี่ยมครับนายท่าน', icon: '🙇', desc: 'เมื่อนักวิ่งคนอื่นทอยเดินหลักได้ 6 ฉันเดิน 2 ช่อง' },
+  { id: 'leapfrog', name: 'กบกระโดดข้าม', power: 'กระโดดข้ามหัว', icon: '🐸', desc: 'เวลาฉันเดิน ฉันจะกระโดดข้ามช่องที่มีนักวิ่งคนอื่นยืนอยู่ (ไม่นับเป็นระยะทาง)' },
+  { id: 'legs', name: 'ขายาวก้าวไว', power: 'ก้าวยาวสม่ำเสมอ', icon: '🦵', desc: 'ฉันสามารถเลือกไม่ทอยเต๋าเดินหลัก แล้วเดิน 5 ช่องแทนได้เลย' },
+  { id: 'lovableloser', name: 'ผู้แพ้ที่น่ารัก', power: 'น่าสงสารจัง', icon: '🥺', desc: 'ถ้าเริ่มเทิร์นโดยอยู่อันดับสุดท้ายคนเดียว ฉันได้รับ 1 แต้มทันที' },
+  { id: 'magician', name: 'นักมายากล', power: 'กลเสกแต้มเต๋า', icon: '🎩', desc: 'ฉันสามารถทอยลูกเต๋าเดินหลักใหม่ได้สูงสุด 2 ครั้งต่อเทิร์น' },
+  { id: 'mastermind', name: 'จอมบงการ', power: 'รู้ทันทุกอย่าง', icon: '🕵️', desc: 'เริ่มเทิร์นแรก ทำนายว่าใครจะเข้าที่ 1 ถ้าทายถูก เกมจบทันทีและฉันเข้าที่ 2!' },
+  { id: 'mouth', name: 'ปากเขมือบ', power: 'งั่มคำเดียวหาย!', icon: '👄', desc: 'เมื่อฉันหยุดลงช่องที่มีนักวิ่งคนอื่นอยู่พอดี 1 คน เขมือบคนนั้นตกรอบทันที!' },
+  { id: 'partyanimal', name: 'สายปาร์ตี้', power: 'แรงดึงดูดปาร์ตี้', icon: '🥳', desc: 'เริ่มเทิร์น ทุกคนขยับเข้าหาฉัน 1 ช่อง และฉันได้ +1 เดินหลักต่อทุกคนที่อยู่ช่องเดียวกับฉัน' },
+  { id: 'rocketscientist', name: 'นักวิทย์จรวด', power: 'จุดระเบิดท่อไอพ่น!', icon: '🚀', desc: 'หลังทอยเดินหลัก ฉันสามารถคูณ 2 ระยะเดินได้ แต่หลังจากเดินเสร็จฉันจะล้ม' },
+  { id: 'romantic', name: 'คนคลั่งรัก', power: 'จุ๊บๆ หวานแหวว', icon: '💘', desc: 'เมื่อมีใครก็ตามหยุดลงช่องที่มีนักวิ่งคนอื่นอยู่พอดี 1 คน ฉันเดิน 2 ช่อง' },
+  { id: 'scoocher', name: 'จอมกระดึ๊บ', power: 'เนียนตามน้ำ', icon: '🛷', desc: 'ทุกครั้งที่ความสามารถของนักวิ่งคนอื่นทำงาน ฉันกระดึ๊บเดินหน้า 1 ช่อง' },
+  { id: 'sisyphus', name: 'ซิซีฟัสเข็นหิน', power: 'หินกลิ้งทับ', icon: '🪨', desc: 'เริ่มแข่งพร้อมเหรียญ 4 แต้ม แต่เมื่อไหร่ที่ทอยเดินหลักได้ 6 จะวาร์ปกลับจุดเริ่มต้นและเสีย 1 แต้ม' },
+  { id: 'skipper', name: 'กัปตันลัดคิว', power: 'ขอแซงคิวหน่อย', icon: '⚓', desc: 'เมื่อใครก็ตามทอยเดินหลักได้ 1 ฉันจะได้เล่นเป็นคนถัดไปทันที!' },
+  { id: 'stickler', name: 'คนเจ้าระเบียบ', power: 'ต้องเป๊ะตามกฎ', icon: '📏', desc: 'นักวิ่งคนอื่นจะเข้าเส้นชัยได้ ต้องทอย/เดินให้ลงช่อง 30 พอดีเป๊ะเท่านั้น' },
+  { id: 'suckerfish', name: 'ปลาเหาฉลาม', power: 'เกาะติดไปด้วยคน', icon: '🐟', desc: 'เมื่อนักวิ่งที่อยู่ช่องเดียวกับฉันเริ่มเดิน ฉันจะเกาะติดไปลงช่องเดียวกับเขาด้วย' },
+  { id: 'thirdwheel', name: 'ก้างขวางคอ', power: 'ขอแจมด้วยคนสิ', icon: '🚲', desc: 'เริ่มเทิร์น สามารถวาร์ปไปช่องที่มีนักวิ่งยืนอยู่ด้วยกัน 2 คนขึ้นไปได้' },
+  { id: 'twin', name: 'ฝาแฝด', power: 'ลงแข่งซ้ำสอง', icon: '👯', desc: 'หลังแข่งจบสนาม ฉันสามารถกลับขึ้นมือเพื่อลงแข่งซ้ำได้อีก 1 ครั้ง' }
+];
+
+const PLAYER_COLORS = ['#ef4444', '#3b82f6', '#10b981', '#f59e0b', '#a855f7', '#ec4899'];
+const RACE_REWARDS = [
+  { first: 3, second: 1 },
+  { first: 4, second: 2 },
+  { first: 5, second: 3 },
+  { first: 6, second: 4 }
+];
+
+const TRACKS = {
+  mild: Array.from({ length: 31 }, (_, i) => ({ index: i, type: i === 0 ? 'start' : i === 30 ? 'finish' : 'normal', val: 0 })),
+  wild: Array.from({ length: 31 }, (_, i) => {
+    if (i === 0) return { index: i, type: 'start', val: 0 };
+    if (i === 30) return { index: i, type: 'finish', val: 0 };
+    if ([4, 11, 19, 25].includes(i)) return { index: i, type: 'star', val: 1 };
+    if ([6, 14, 22].includes(i)) return { index: i, type: 'arrow', val: 2 };
+    if ([9, 17, 27].includes(i)) return { index: i, type: 'trip', val: 0 };
+    if ([21].includes(i)) return { index: i, type: 'arrow', val: -2 };
+    return { index: i, type: 'normal', val: 0 };
+  })
+};
+
+/** ============================================================================
+ *  3. สถานะของเกมและระบบประมวลผล
+ *  ============================================================================ */
+let state = {
+  roomCode: 'LOCAL',
+  mode: 'firebase',
+  myId: 'p1',
+  phase: 'lobby',
+  players: [],
+  draftPool: [],
+  draftOrder: [],
+  draftIndex: 0,
+  raceNum: 1,
+  trackType: 'mild',
+  racers: [],
+  turnOrder: [],
+  turnIdx: 0,
+  turnState: {
+    phase: 'start',
+    lastRoll: null,
+    rerollsUsed: 0,
+    predictedRoll: null,
+    extraTurn: false,
+    startPos: 0,
+    swappedThisTurn: false
+  },
+  finishedCount: 0,
+  logs: []
+};
+
+const el = id => document.getElementById(id);
+
+el('modeSelect').addEventListener('change', e => {
+  el('firebaseInputs').classList.toggle('hidden', e.target.value !== 'firebase');
+});
+
+function getRacerDef(id) {
+  return RACERS_DB.find(r => r.id === id);
+}
+
+function getEffectiveRacer(racer) {
+  if (racer.copiedId) return getRacerDef(racer.copiedId);
+  if (racer.id === 'copycat') {
+    const active = state.racers.filter(r => !r.eliminated && !r.finished);
+    if (active.length) {
+      const maxPos = Math.max(...active.map(r => r.pos));
+      const leader = active.find(r => r.pos === maxPos && r.id !== 'copycat');
+      if (leader) return getRacerDef(leader.copiedId || leader.id);
+    }
+  }
+  return getRacerDef(racer.id);
+}
+
+function hasPower(racer, powerId) {
+  if (racer.tripped || racer.eliminated) return false;
+  return getEffectiveRacer(racer).id === powerId;
+}
+
+function anyActiveHasPower(powerId) {
+  return state.racers.some(r => !r.eliminated && !r.finished && !r.tripped && getEffectiveRacer(r).id === powerId);
+}
+
+function addLog(msg, cls = '') {
+  state.logs.unshift({ msg, cls });
+  if (state.logs.length > 60) state.logs.pop();
+}
+
+function syncState() {
+  if (state.mode === 'firebase' && db && state.roomCode) {
+    db.ref('rooms/' + state.roomCode).set(state);
+  }
+  render();
+}
+
+/** ============================================================================
+ *  4. ระบบล็อบบี้และห้องออนไลน์ FIREBASE
+ *  ============================================================================ */
+function generateRoomCode() {
+  const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+  let res = '';
+  for (let i = 0; i < 5; i++) res += chars.charAt(Math.floor(Math.random() * chars.length));
+  return res;
+}
+
+function createNewGame() {
+  const name = el('playerNameInput').value.trim() || 'ผู้เล่น 1';
+  const mode = el('modeSelect').value;
+  let rawCode = el('roomCodeInput').value.trim().toUpperCase().replace(/[^A-Z0-9]/g, '');
+  if (rawCode.length < 4) rawCode = generateRoomCode();
+  const code = mode === 'firebase' ? rawCode : 'LOCAL';
+
+  state.mode = mode;
+  state.roomCode = code;
+  state.myId = 'p_' + Math.random().toString(36).substring(2, 7);
+  state.players = [{
+    id: state.myId, name, isBot: false, color: PLAYER_COLORS[0],
+    score: 0, hand: [], used: [], pickedRacerId: null
+  }];
+  state.phase = 'lobby';
+  el('roomHeaderInfo').textContent = state.mode === 'firebase' ? `รหัสห้องออนไลน์: ${code}` : 'โหมดเล่นคนเดียว / บอท AI';
+  if (state.mode === 'firebase') {
+    el('roomCodeInput').value = code;
+    listenFirebaseRoom(code);
+  }
+  syncState();
+}
+
+function joinFirebaseRoom() {
+  const code = el('roomCodeInput').value.trim().toUpperCase().replace(/[^A-Z0-9]/g, '');
+  const name = el('playerNameInput').value.trim() || 'ผู้เล่น';
+  if (code.length < 4) return alert('กรุณากรอกรหัสห้อง 4–8 ตัวอักษรครับ');
+  state.mode = 'firebase';
+  state.roomCode = code;
+  state.myId = 'p_' + Math.random().toString(36).substring(2, 7);
+
+  db.ref('rooms/' + code).once('value', snap => {
+    const data = snap.val();
+    if (!data) return alert('ไม่พบห้องรหัสนี้ กรุณาตรวจสอบรหัสอีกครั้ง');
+    if (data.players.length >= 6 || data.phase !== 'lobby') return alert('ห้องเต็มหรือเริ่มการแข่งขันไปแล้ว');
+    data.players.push({
+      id: state.myId, name, isBot: false, color: PLAYER_COLORS[data.players.length],
+      score: 0, hand: [], used: [], pickedRacerId: null
+    });
+    el('roomHeaderInfo').textContent = `รหัสห้องออนไลน์: ${code}`;
+    db.ref('rooms/' + code).set(data);
+    listenFirebaseRoom(code);
+  });
+}
+
+function listenFirebaseRoom(code) {
+  db.ref('rooms/' + code).on('value', snap => {
+    if (snap.exists()) {
+      const incoming = snap.val();
+      // ป้องกันอาร์เรย์ว่างหายใน Firebase Realtime Database
+      incoming.players = (incoming.players || []).map(p => ({
+        ...p,
+        hand: p.hand || [],
+        used: p.used || []
+      }));
+      incoming.draftPool = incoming.draftPool || [];
+      incoming.racers = incoming.racers || [];
+      incoming.logs = incoming.logs || [];
+      state = incoming;
+      render();
+      if (state.phase === 'pick') checkAllPicked();
+    }
+  });
+}
+
+function addBot() {
+  if (state.players.length >= 6) return;
+  const idx = state.players.length;
+  const botNames = ['บอทสายซิ่ง', 'บอทเต๋าเทพ', 'บอทปั่นจัด', 'บอทดวงดี', 'บอทตัวตึง'];
+  state.players.push({
+    id: 'bot_' + idx,
+    name: botNames[idx - 1] || `บอท ${idx}`,
+    isBot: true,
+    color: PLAYER_COLORS[idx],
+    score: 0, hand: [], used: [], pickedRacerId: null
+  });
+  syncState();
+}
+
+/** ============================================================================
+ *  5. ระบบดราฟต์นักวิ่ง (SNAKE DRAFT)
+ *  ============================================================================ */
+function startDraftPhase() {
+  if (state.players.length < 2) {
+    addBot();
+  }
+  const shuffled = [...RACERS_DB].sort(() => Math.random() - 0.5);
+  const poolSize = Math.min(36, state.players.length * 4 + 4);
+  state.draftPool = shuffled.slice(0, poolSize).map(r => r.id);
+
+  const order = [];
+  const ids = state.players.map(p => p.id);
+  for (let round = 0; round < 4; round++) {
+    const seq = round % 2 === 0 ? [...ids] : [...ids].reverse();
+    order.push(...seq);
+  }
+  state.draftOrder = order;
+  state.draftIndex = 0;
+  state.phase = 'draft';
+  syncState();
+  checkBotDraft();
+}
+
+function pickDraftCard(racerId) {
+  const currentPid = state.draftOrder[state.draftIndex];
+  const player = state.players.find(p => p.id === currentPid);
+  if (!player) return;
+  if (state.mode === 'firebase' && currentPid !== state.myId && !player.isBot) return;
+
+  player.hand = player.hand || [];
+  player.hand.push(racerId);
+  state.draftPool = state.draftPool.filter(id => id !== racerId);
+  state.draftIndex++;
+
+  if (state.draftIndex >= state.draftOrder.length) {
+    startPickPhase(1);
+  } else {
+    syncState();
+    checkBotDraft();
+  }
+}
+
+function checkBotDraft() {
+  if (state.phase !== 'draft') return;
+  const currentPid = state.draftOrder[state.draftIndex];
+  const player = state.players.find(p => p.id === currentPid);
+  if (player && player.isBot) {
+    setTimeout(() => {
+      const choice = state.draftPool[Math.floor(Math.random() * state.draftPool.length)];
+      pickDraftCard(choice);
+    }, 450);
+  }
+}
+
+/** ============================================================================
+ *  6. ช่วงเลือกนักวิ่งลงสนาม
+ *  ============================================================================ */
+let selectedHandCard = null;
+
+function startPickPhase(raceNumber) {
+  state.raceNum = raceNumber;
+  state.trackType = raceNumber % 2 === 1 ? 'mild' : 'wild';
+  state.phase = 'pick';
+  selectedHandCard = null;
+
+  state.players.forEach(p => {
+    p.pickedRacerId = null;
+    if (p.isBot) {
+      const avail = (p.hand || []).filter(id => !(p.used || []).includes(id));
+      p.pickedRacerId = avail[Math.floor(Math.random() * avail.length)];
+    }
+  });
+  syncState();
+  checkAllPicked();
+}
+
+function selectHandCard(racerId) {
+  selectedHandCard = racerId;
+  render();
+}
+
+function confirmRacerPick() {
+  if (!selectedHandCard) return;
+  const me = state.players.find(p => p.id === state.myId) || state.players.find(p => !p.isBot);
+  if (me) {
+    me.pickedRacerId = selectedHandCard;
+    if (state.mode === 'local') {
+      state.players.forEach(p => {
+        if (!p.pickedRacerId) {
+          const avail = (p.hand || []).filter(id => !(p.used || []).includes(id));
+          p.pickedRacerId = avail[0];
+        }
+      });
+    }
+  }
+  syncState();
+  checkAllPicked();
+}
+
+function checkAllPicked() {
+  if (state.phase !== 'pick') return;
+  if (state.players.every(p => p.pickedRacerId)) {
+    // ให้หัวห้อง (ผู้เล่นคนแรก) เป็นคนเริ่มตั้งค่าสนามในโหมดออนไลน์เพื่อป้องกันชนกัน
+    if (state.mode === 'local' || state.players[0].id === state.myId) {
+      setupRace();
+    }
+  }
+}
+
+/** ============================================================================
+ *  7. ระบบการแข่งขันและความสามารถพิเศษ
+ *  ============================================================================ */
+function setupRace() {
+  state.phase = 'race';
+  state.finishedCount = 0;
+  state.logs = [];
+  const trackName = state.trackType === 'mild' ? 'ทางเรียบ' : 'ทางวิบาก';
+  addLog(`🏁 เริ่มการแข่งขันสนามที่ ${state.raceNum} (${trackName})!`, 'win');
+
+  state.racers = state.players.map(p => {
+    const def = getRacerDef(p.pickedRacerId);
+    p.used = p.used || [];
+    p.used.push(p.pickedRacerId);
+    let copiedId = null;
+
+    if (def.id === 'egg') {
+      const pool = RACERS_DB.filter(r => r.id !== 'egg');
+      const pick = pool[Math.floor(Math.random() * pool.length)];
+      copiedId = pick.id;
+      addLog(`🥚 ${p.name} ใช้ไข่ปริศนาฟักได้ความสามารถของ "${pick.name}"!`, 'power');
+    }
+
+    if (def.id === 'sisyphus') {
+      p.score += 4;
+      addLog(`🪨 ${p.name} (ซิซีฟัสเข็นหิน) เริ่มเกมพร้อมเหรียญ +4 แต้ม!`, 'power');
+    }
+
+    return {
+      playerId: p.id,
+      playerName: p.name,
+      color: p.color,
+      isBot: p.isBot,
+      id: def.id,
+      copiedId,
+      pos: 0,
+      tripped: false,
+      eliminated: false,
+      finished: false,
+      finishRank: 0,
+      predictedWinner: null,
+      twinUsed: false
+    };
+  });
+
+  state.turnOrder = state.racers.map(r => r.playerId);
+  state.turnIdx = 0;
+  startTurn();
+}
+
+function getActiveRacer() {
+  const pid = state.turnOrder[state.turnIdx];
+  return state.racers.find(r => r.playerId === pid);
+}
+
+function triggerScoochers(sourceRacer) {
+  state.racers.forEach(r => {
+    if (r.playerId !== sourceRacer.playerId && hasPower(r, 'scoocher') && !r.finished) {
+      addLog(`🛷 จอมกระดึ๊บ (${r.playerName}) เนียนตามน้ำ +1 ช่อง!`, 'power');
+      moveRacer(r, 1, false);
+    }
+  });
+}
+
+function startTurn() {
+  if (state.phase !== 'race') return;
+  const r = getActiveRacer();
+  if (!r || r.eliminated || r.finished) {
+    advanceTurn();
+    return;
+  }
+
+  state.turnState = {
+    phase: 'start',
+    lastRoll: null,
+    rerollsUsed: 0,
+    predictedRoll: null,
+    extraTurn: false,
+    startPos: r.pos,
+    swappedThisTurn: false
+  };
+
+  if (r.tripped) {
+    r.tripped = false;
+    addLog(`💫 ${r.playerName} (${getRacerDef(r.id).name}) ลุกขึ้นจากอาการล้ม (ข้ามเทิร์นนี้)`);
+    syncState();
+    setTimeout(endTurn, 850);
+    return;
+  }
+
+  if (hasPower(r, 'lovableloser')) {
+    const active = state.racers.filter(x => !x.eliminated && !x.finished);
+    const minPos = Math.min(...active.map(x => x.pos));
+    const losers = active.filter(x => x.pos === minPos);
+    if (losers.length === 1 && losers[0].playerId === r.playerId) {
+      const p = state.players.find(x => x.id === r.playerId);
+      p.score += 1;
+      addLog(`🥺 ผู้แพ้ที่น่ารัก (${r.playerName}) รั้งท้ายคนเดียว รับ +1 แต้ม!`, 'power');
+      triggerScoochers(r);
+    }
+  }
+
+  if (hasPower(r, 'partyanimal')) {
+    let pulled = false;
+    state.racers.forEach(other => {
+      if (other.playerId !== r.playerId && !other.eliminated && !other.finished && other.pos !== r.pos) {
+        const dir = other.pos < r.pos ? 1 : -1;
+        other.pos = Math.max(0, Math.min(30, other.pos + dir));
+        pulled = true;
+      }
+    });
+    if (pulled) {
+      addLog(`🥳 สายปาร์ตี้ (${r.playerName}) ดึงทุกคนขยับเข้าหา 1 ช่อง!`, 'power');
+      triggerScoochers(r);
+    }
+  }
+
+  if (hasPower(r, 'mastermind') && !r.predictedWinner) {
+    const targets = state.racers.filter(x => x.playerId !== r.playerId);
+    if (targets.length) {
+      const target = targets[Math.floor(Math.random() * targets.length)];
+      r.predictedWinner = target.playerId;
+      addLog(`🕵️ จอมบงการ (${r.playerName}) ทำนายว่า ${target.playerName} จะเข้าที่ 1!`, 'power');
+    }
+  }
+
+  state.turnState.phase = 'pre_roll';
+  syncState();
+  if (r.isBot) setTimeout(() => runBotTurn(r), 750);
+}
+
+function executeMainRoll(customRoll = null, options = {}) {
+  const r = getActiveRacer();
+  if (!r || state.phase !== 'race') return;
+
+  if (hasPower(r, 'hare') && !options.skipHareCheck) {
+    const active = state.racers.filter(x => !x.eliminated && !x.finished);
+    const maxPos = Math.max(...active.map(x => x.pos));
+    const leaders = active.filter(x => x.pos === maxPos);
+    if (leaders.length === 1 && leaders[0].playerId === r.playerId && r.pos > 0) {
+      addLog(`🐇 กระต่ายผู้หยิ่งผยอง (${r.playerName}) นำเดี่ยวเลยแอบงีบหลับ ข้ามการเดินหลัก!`, 'power');
+      state.turnState.phase = 'done';
+      syncState();
+      setTimeout(endTurn, 800);
+      return;
+    }
+  }
+
+  if (options.flipFlopTargetId) {
+    const target = state.racers.find(x => x.playerId === options.flipFlopTargetId);
+    if (target) {
+      const tmp = r.pos;
+      r.pos = target.pos;
+      target.pos = tmp;
+      addLog(`🔄 จอมสลับร่าง (${r.playerName}) สลับช่องกับ ${target.playerName}!`, 'power');
+      triggerScoochers(r);
+      checkLandingEffects(r);
+      state.turnState.phase = 'done';
+      syncState();
+      setTimeout(endTurn, 800);
+      return;
+    }
+  }
+
+  if (options.legsJog) {
+    addLog(`🦵 ขายาวก้าวไว (${r.playerName}) เดิน 5 ช่องทันทีโดยไม่ทอยเต๋า!`, 'power');
+    triggerScoochers(r);
+    moveRacer(r, 5, true);
+    state.turnState.phase = 'done';
+    syncState();
+    setTimeout(endTurn, 800);
+    return;
+  }
+
+  const roll = customRoll || (Math.floor(Math.random() * 6) + 1);
+  state.turnState.lastRoll = roll;
+
+  if (state.turnState.predictedRoll && state.turnState.predictedRoll === roll) {
+    state.turnState.extraTurn = true;
+    addLog(`🧠 อัจฉริยะ (${r.playerName}) ทายเต๋า ${roll} ถูกเป๊ะ! ได้เล่นเพิ่มอีก 1 เทิร์น!`, 'power');
+    triggerScoochers(r);
+  }
+
+  if (roll === 1) {
+    state.racers.forEach(other => {
+      if (other.playerId !== r.playerId && hasPower(other, 'skipper')) {
+        const idx = state.turnOrder.indexOf(other.playerId);
+        if (idx !== -1) {
+          state.turnOrder.splice(idx, 1);
+          state.turnOrder.splice(state.turnIdx + 1, 0, other.playerId);
+          addLog(`⚓ กัปตันลัดคิว (${other.playerName}) แซงคิวมาเล่นคนถัดไปทันที!`, 'power');
+        }
+      }
+    });
+    const inchworm = state.racers.find(other => other.playerId !== r.playerId && hasPower(other, 'inchworm'));
+    if (inchworm) {
+      addLog(`🐛 หนอนคืบ (${inchworm.playerName}) ขัดขาคนทอย 1! ${r.playerName} อดเดิน และหนอนคืบเดิน 1 ช่อง!`, 'power');
+      moveRacer(inchworm, 1, false);
+      state.turnState.phase = 'done';
+      syncState();
+      setTimeout(endTurn, 800);
+      return;
+    }
+  }
+
+  if (roll === 6) {
+    if (hasPower(r, 'sisyphus')) {
+      const p = state.players.find(x => x.id === r.playerId);
+      p.score = Math.max(0, p.score - 1);
+      r.pos = 0;
+      addLog(`🪨 ซิซีฟัสเข็นหิน (${r.playerName}) ทอยได้ 6! หินกลิ้งทับวาร์ปกลับจุดเริ่มต้นและเสีย 1 แต้ม!`, 'power');
+      triggerScoochers(r);
+      state.turnState.phase = 'done';
+      syncState();
+      setTimeout(endTurn, 800);
+      return;
+    }
+    state.racers.forEach(other => {
+      if (other.playerId !== r.playerId && hasPower(other, 'lackey')) {
+        addLog(`🙇 ลูกสมุนผู้ซื่อสัตย์ (${other.playerName}) ยินดีกับเลข 6 เดินตาม +2 ช่อง!`, 'power');
+        moveRacer(other, 2, false);
+      }
+    });
+  }
+
+  let moveAmt = roll;
+  if (hasPower(r, 'alchemist') && (roll === 1 || roll === 2) && options.alchemist4) {
+    moveAmt = 4;
+    addLog(`⚗️ นักเล่นแร่แปรธาตุ (${r.playerName}) แปลงแต้ม ${roll} เป็นเดิน 4 ช่อง!`, 'power');
+  }
+  if (options.rocketDouble && hasPower(r, 'rocketscientist')) {
+    moveAmt *= 2;
+    r.tripped = true;
+    addLog(`🚀 นักวิทย์จรวด (${r.playerName}) จุดจรวดคูณสองเป็น ${moveAmt} ช่อง (และล้มหลังเดิน)!`, 'power');
+  }
+  if (hasPower(r, 'hare')) moveAmt += 2;
+  if (hasPower(r, 'blimp')) moveAmt += (r.pos < 16 ? 3 : -1);
+  if (anyActiveHasPower('gunk') && !hasPower(r, 'gunk')) moveAmt -= 1;
+
+  const coachHere = state.racers.some(other => !other.eliminated && !other.finished && other.pos === r.pos && hasPower(other, 'coach'));
+  if (coachHere) moveAmt += 1;
+
+  if (hasPower(r, 'partyanimal')) {
+    const companions = state.racers.filter(other => other.playerId !== r.playerId && !other.eliminated && !other.finished && other.pos === r.pos).length;
+    moveAmt += companions;
+  }
+
+  moveAmt = Math.max(0, moveAmt);
+  addLog(`🎲 ${r.playerName} (${getRacerDef(r.id).name}) ทอยได้ ${roll} → เดินรวม ${moveAmt} ช่อง`);
+
+  const suckerfish = state.racers.find(other => other.playerId !== r.playerId && !other.eliminated && !other.finished && other.pos === r.pos && hasPower(other, 'suckerfish'));
+
+  moveRacer(r, moveAmt, true, suckerfish);
+  state.turnState.phase = 'done';
+  syncState();
+  setTimeout(endTurn, 850);
+}
+
+function moveRacer(r, steps, isMainMove = false, suckerfishRacer = null) {
+  if (steps <= 0 || r.eliminated || r.finished) return;
+  const oldPos = r.pos;
+  let targetPos = oldPos;
+
+  if (hasPower(r, 'leapfrog')) {
+    let rem = steps;
+    while (rem > 0 && targetPos < 30) {
+      targetPos++;
+      const occupied = state.racers.some(o => o.playerId !== r.playerId && !o.eliminated && !o.finished && o.pos === targetPos);
+      if (!occupied || targetPos === 30) rem--;
+    }
+  } else {
+    targetPos = Math.min(30, oldPos + steps);
+  }
+
+  if (targetPos === 30 && anyActiveHasPower('stickler') && !hasPower(r, 'stickler')) {
+    const exactNeeded = 30 - oldPos;
+    if (steps !== exactNeeded) {
+      addLog(`📏 คนเจ้าระเบียบบังคับกฎ! ${r.playerName} ต้องทอยให้ลง 30 พอดี (ค้างอยู่ที่ช่อง ${oldPos})`, 'power');
+      return;
+    }
+  }
+
+  for (let s = oldPos + 1; s < targetPos; s++) {
+    state.racers.forEach(other => {
+      if (other.playerId !== r.playerId && !other.eliminated && !other.finished && other.pos === s) {
+        if (hasPower(other, 'banana')) {
+          r.tripped = true;
+          addLog(`🍌 ${r.playerName} เหยียบเปลือกกล้วยของ ${other.playerName} ล้มคว่ำ!`, 'power');
+        }
+        if (hasPower(other, 'centaur')) {
+          targetPos = Math.max(0, targetPos - 2);
+          addLog(`🐎 เซนทอร์ (${other.playerName}) ดีด ${r.playerName} ถอยหลัง 2 ช่อง!`, 'power');
+        }
+      }
+    });
+  }
+
+  r.pos = targetPos;
+
+  if (suckerfishRacer && r.pos < 30) {
+    suckerfishRacer.pos = r.pos;
+    addLog(`🐟 ปลาเหาฉลาม (${suckerfishRacer.playerName}) เกาะติด ${r.playerName} มาที่ช่อง ${r.pos}!`, 'power');
+  }
+
+  checkLandingEffects(r);
+}
+
+function checkLandingEffects(r) {
+  if (r.eliminated || r.finished) return;
+
+  if (r.pos >= 30) {
+    r.pos = 30;
+    r.finished = true;
+    state.finishedCount++;
+    r.finishRank = state.finishedCount;
+    const reward = RACE_REWARDS[state.raceNum - 1];
+    const pts = r.finishRank === 1 ? reward.first : reward.second;
+    const p = state.players.find(x => x.id === r.playerId);
+    p.score += pts;
+    addLog(`🏆 ${r.playerName} เข้าเส้นชัยอันดับที่ ${r.finishRank}! รับ +${pts} แต้ม!`, 'win');
+
+    if (r.finishRank === 1) {
+      const mm = state.racers.find(x => !x.eliminated && !x.finished && x.predictedWinner === r.playerId);
+      if (mm) {
+        mm.finished = true;
+        state.finishedCount = 2;
+        const mmPlayer = state.players.find(x => x.id === mm.playerId);
+        mmPlayer.score += reward.second;
+        addLog(`🕵️ จอมบงการ (${mm.playerName}) ทายแชมป์ถูก! ปิดเกมคว้าอันดับ 2 (+${reward.second} แต้ม) ทันที!`, 'win');
+      }
+    }
+    return;
+  }
+
+  const space = TRACKS[state.trackType][r.pos];
+  if (space) {
+    if (space.type === 'star') {
+      const p = state.players.find(x => x.id === r.playerId);
+      p.score += 1;
+      addLog(`⭐ ${r.playerName} หยุดช่องดาว รับเหรียญทองแดง +1 แต้ม!`);
+    } else if (space.type === 'trip') {
+      r.tripped = true;
+      addLog(`🪨 ${r.playerName} สะดุดหินบนสนาม ล้มลง!`);
+    } else if (space.type === 'arrow') {
+      addLog(`⏩ ${r.playerName} เหยียบลูกศรเด้ง ${space.val > 0 ? '+' : ''}${space.val} ช่อง!`);
+      r.pos = Math.max(0, Math.min(30, r.pos + space.val));
+      if (r.pos === 30) { checkLandingEffects(r); return; }
+    }
+  }
+
+  const sameSpaceOthers = state.racers.filter(o => o.playerId !== r.playerId && !o.eliminated && !o.finished && o.pos === r.pos);
+
+  const hugeBaby = sameSpaceOthers.find(o => hasPower(o, 'hugebaby'));
+  if (hugeBaby && r.pos > 0) {
+    r.pos = Math.max(0, r.pos - 1);
+    addLog(`👶 เด็กยักษ์ (${hugeBaby.playerName}) ตัวใหญ่เบียด ${r.playerName} ถอยไปช่อง ${r.pos}!`, 'power');
+    return;
+  }
+
+  if (hasPower(r, 'mouth') && sameSpaceOthers.length === 1) {
+    sameSpaceOthers[0].eliminated = true;
+    addLog(`👄 ปากเขมือบ (${r.playerName}) เขมือบ ${sameSpaceOthers[0].playerName} ตกรอบออกจากการแข่งขัน!`, 'power');
+    triggerScoochers(r);
+    return;
+  }
+
+  if (sameSpaceOthers.length > 0 && (hasPower(r, 'babayaga') || sameSpaceOthers.some(o => hasPower(o, 'babayaga')))) {
+    sameSpaceOthers.forEach(o => { if (hasPower(r, 'babayaga')) o.tripped = true; });
+    if (sameSpaceOthers.some(o => hasPower(o, 'babayaga'))) r.tripped = true;
+    addLog(`🏚️ แม่มดบาบายาก้าสาปให้นักวิ่งที่หยุดช่องเดียวกันล้มระเนระนาด!`, 'power');
+  }
+
+  if (sameSpaceOthers.length === 1) {
+    state.racers.forEach(rom => {
+      if (hasPower(rom, 'romantic') && !rom.finished) {
+        addLog(`💘 คนคลั่งรัก (${rom.playerName}) ฟินจัด เดินหน้า +2 ช่อง!`, 'power');
+        moveRacer(rom, 2, false);
+      }
+    });
+  }
+
+  const duelist = hasPower(r, 'duelist') ? r : sameSpaceOthers.find(o => hasPower(o, 'duelist'));
+  if (duelist && sameSpaceOthers.length > 0) {
+    const opp = duelist.playerId === r.playerId ? sameSpaceOthers[0] : r;
+    const d1 = Math.floor(Math.random() * 6) + 1;
+    const d2 = Math.floor(Math.random() * 6) + 1;
+    const winner = d1 >= d2 ? duelist : opp;
+    addLog(`⚔️ ท้าดวล! ${duelist.playerName} (${d1}) ดวลกับ ${opp.playerName} (${d2}) → ${winner.playerName} ชนะเดิน +2 ช่อง!`, 'power');
+    moveRacer(winner, 2, false);
+  }
+}
+
+function endTurn() {
+  if (state.phase !== 'race') return;
+
+  const activeRemaining = state.racers.filter(r => !r.eliminated && !r.finished);
+  if (state.finishedCount >= 2 || activeRemaining.length === 0) {
+    finishRace();
+    return;
+  }
+
+  const r = getActiveRacer();
+  if (r && !r.eliminated && !r.finished && Math.abs(r.pos - state.turnState.startPos) <= 1) {
+    state.racers.forEach(heck => {
+      if (heck.playerId !== r.playerId && hasPower(heck, 'heckler') && !heck.finished) {
+        addLog(`📢 นักแซวข้างสนาม (${heck.playerName}) หัวเราะเยาะคนเดินไม่ไปไหน เดิน +2 ช่อง!`, 'power');
+        moveRacer(heck, 2, false);
+      }
+    });
+  }
+
+  if (state.finishedCount >= 2) {
+    finishRace();
+    return;
+  }
+
+  if (state.turnState.extraTurn) {
+    state.turnState.extraTurn = false;
+    startTurn();
+    return;
+  }
+
+  advanceTurn();
+}
+
+function advanceTurn() {
+  state.turnIdx = (state.turnIdx + 1) % state.turnOrder.length;
+  startTurn();
+}
+
+function finishRace() {
+  state.racers.forEach(r => {
+    if (r.id === 'twin' && !r.twinUsed) {
+      const p = state.players.find(x => x.id === r.playerId);
+      p.used = (p.used || []).filter(id => id !== 'twin');
+      addLog(`👯 ฝาแฝด (${r.playerName}) กลับขึ้นมือพร้อมลงแข่งซ้ำได้อีกครั้ง!`, 'power');
+    }
+  });
+
+  if (state.raceNum >= 4) {
+    state.phase = 'gameover';
+    syncState();
+  } else {
+    addLog(`🎉 จบสนามที่ ${state.raceNum}! เตรียมตัวเลือกนักวิ่งสำหรับสนามถัดไป...`, 'win');
+    syncState();
+    setTimeout(() => startPickPhase(state.raceNum + 1), 2200);
+  }
+}
+
+/** ============================================================================
+ *  8. ความสามารถกดใช้งาน & บอท AI
+ *  ============================================================================ */
+function useCheerleader() {
+  const r = getActiveRacer();
+  const active = state.racers.filter(x => !x.eliminated && !x.finished);
+  const minPos = Math.min(...active.map(x => x.pos));
+  active.filter(x => x.pos === minPos).forEach(last => moveRacer(last, 2, false));
+  moveRacer(r, 1, false);
+  addLog(`📣 เชียร์ลีดเดอร์ (${r.playerName}) เชียร์อันดับสุดท้าย +2 และตัวเองเดิน +1!`, 'power');
+  triggerScoochers(r);
+  syncState();
+}
+
+function useHypnotist(targetPlayerId) {
+  const r = getActiveRacer();
+  const target = state.racers.find(x => x.playerId === targetPlayerId);
+  if (target) {
+    target.pos = r.pos;
+    addLog(`🌀 นักสะกดจิต (${r.playerName}) ดึง ${target.playerName} มาที่ช่อง ${r.pos}!`, 'power');
+    triggerScoochers(r);
+    syncState();
+  }
+}
+
+function useThirdWheel() {
+  const r = getActiveRacer();
+  for (let s = 29; s >= 0; s--) {
+    const count = state.racers.filter(x => x.playerId !== r.playerId && !x.eliminated && !x.finished && x.pos === s).length;
+    if (count >= 2) {
+      r.pos = s;
+      addLog(`🚲 ก้างขวางคอ (${r.playerName}) วาร์ปไปแทรกกลุ่มที่ช่อง ${s}!`, 'power');
+      triggerScoochers(r);
+      syncState();
+      return;
+    }
+  }
+}
+
+function runBotTurn(r) {
+  if (state.phase !== 'race' || getActiveRacer().playerId !== r.playerId) return;
+  const roll = Math.floor(Math.random() * 6) + 1;
+  const opts = {};
+  if (hasPower(r, 'legs')) opts.legsJog = true;
+  if (hasPower(r, 'alchemist') && (roll === 1 || roll === 2)) opts.alchemist4 = true;
+  if (hasPower(r, 'rocketscientist') && roll >= 4) opts.rocketDouble = true;
+  executeMainRoll(roll, opts);
+}
+
+/** ============================================================================
+ *  9. การแสดงผลหน้าจอ (UI RENDERING)
+ *  ============================================================================ */
+function render() {
+  ['lobbyScreen', 'draftScreen', 'pickScreen', 'raceScreen', 'gameOverScreen'].forEach(id => {
+    el(id).classList.toggle('hidden',
+      (id === 'lobbyScreen' && state.phase !== 'lobby') ||
+      (id === 'draftScreen' && state.phase !== 'draft') ||
+      (id === 'pickScreen' && state.phase !== 'pick') ||
+      (id === 'raceScreen' && state.phase !== 'race') ||
+      (id === 'gameOverScreen' && state.phase !== 'gameover')
+    );
+  });
+
+  if (state.phase === 'lobby') renderLobby();
+  if (state.phase === 'draft') renderDraft();
+  if (state.phase === 'pick') renderPick();
+  if (state.phase === 'race') renderRace();
+  if (state.phase === 'gameover') renderGameOver();
+}
+
+function renderLobby() {
+  el('lobbyCount').textContent = state.players.length;
+  el('lobbyControls').classList.toggle('hidden', state.players.length === 0);
+  if (state.players.length) {
+    el('lobbyPlayersList').innerHTML = state.players.map(p => `
+      <div style="display:flex; justify-content:space-between; padding:8px 12px; background:#1e293b; border-radius:8px; border-left:4px solid ${p.color};">
+        <strong>${p.name} ${p.isBot ? '🤖' : '👤'}</strong>
+        <span style="color:var(--muted); font-size:0.85rem;">${p.id === state.myId ? '(คุณ)' : ''}</span>
+      </div>
+    `).join('');
+  }
+}
+
+function renderDraft() {
+  const currentPid = state.draftOrder[state.draftIndex];
+  const currentPlayer = state.players.find(p => p.id === currentPid);
+  el('draftTurnBanner').textContent = `คิวของ: ${currentPlayer ? currentPlayer.name : ''} (เลือกใบที่ ${Math.floor(state.draftIndex / state.players.length) + 1} / 4)`;
+
+  el('draftStatusPills').innerHTML = state.players.map(p => `
+    <div class="player-pill ${p.id === currentPid ? 'active' : ''}" style="border-left:4px solid ${p.color};">
+      <strong>${p.name}</strong> (${(p.hand || []).length}/4)
+    </div>
+  `).join('');
+
+  const canClick = currentPlayer && !currentPlayer.isBot && (state.mode === 'local' || currentPid === state.myId);
+  el('draftPoolGrid').innerHTML = (state.draftPool || []).map(id => {
+    const r = getRacerDef(id);
+    return `
+      <div class="racer-card ${canClick ? 'selectable' : ''}" onclick="${canClick ? `pickDraftCard('${r.id}')` : ''}">
+        <div>
+          <div class="racer-head">
+            <div class="racer-icon">${r.icon}</div>
+            <div>
+              <div class="racer-title">${r.name}</div>
+              <div class="racer-sub">${r.power}</div>
+            </div>
+          </div>
+          <div class="racer-desc">${r.desc}</div>
+        </div>
+      </div>
+    `;
+  }).join('');
+}
+
+function renderPick() {
+  const reward = RACE_REWARDS[state.raceNum - 1];
+  const trackName = state.trackType === 'mild' ? 'สนามทางเรียบ' : 'สนามทางวิบาก';
+  el('pickRaceTitle').textContent = `🏟️ สนามที่ ${state.raceNum} / 4 — ${trackName}`;
+  el('pickRaceSubtitle').textContent = `รางวัลสนามนี้: ที่ 1 ได้ ${reward.first} แต้ม | ที่ 2 ได้ ${reward.second} แต้ม`;
+
+  el('pickScoreboard').innerHTML = state.players.map(p => `
+    <div class="player-pill" style="border-left:4px solid ${p.color};">
+      <div><strong>${p.name}</strong> • <span style="color:var(--accent);">${p.score} แต้ม</span></div>
+      <div style="font-size:0.78rem; color:${p.pickedRacerId ? 'var(--success)' : 'var(--muted)'};">
+        ${p.pickedRacerId ? '✅ เลือกตัวแข่งแล้ว' : '⏳ กำลังเลือก...'}
+      </div>
+    </div>
+  `).join('');
+
+  const me = state.players.find(p => p.id === state.myId) || state.players.find(p => !p.isBot);
+  if (!me) return;
+
+  el('myHandGrid').innerHTML = (me.hand || []).map(id => {
+    const r = getRacerDef(id);
+    const isUsed = (me.used || []).includes(id);
+    const isSel = selectedHandCard === id;
+    return `
+      <div class="racer-card ${isUsed ? 'used' : 'selectable'} ${isSel ? 'selected' : ''}"
+           onclick="${isUsed || me.pickedRacerId ? '' : `selectHandCard('${r.id}')`}">
+        <div>
+          <div class="racer-head">
+            <div class="racer-icon">${r.icon}</div>
+            <div>
+              <div class="racer-title">${r.name}</div>
+              <div class="racer-sub">${r.power}</div>
+            </div>
+          </div>
+          <div class="racer-desc">${r.desc}</div>
+        </div>
+        <div style="margin-top:8px; font-size:0.75rem; font-weight:700; color:${isUsed ? 'var(--danger)' : 'var(--success)'};">
+          ${isUsed ? '❌ ใช้แข่งไปแล้ว' : isSel ? '✅ เลือกตัวนี้' : 'คลิกเพื่อเลือก'}
+        </div>
+      </div>
+    `;
+  }).join('');
+
+  el('confirmPickBtn').disabled = !selectedHandCard || !!me.pickedRacerId;
+  el('pickWaitText').textContent = me.pickedRacerId ? 'กำลังรอผู้เล่นอื่นเลือกให้ครบ...' : '';
+}
+
+function renderRace() {
+  const activeRacer = getActiveRacer();
+  const trackName = state.trackType === 'mild' ? 'สนามทางเรียบ' : 'สนามทางวิบาก';
+  el('raceTrackBadge').textContent = `สนามที่ ${state.raceNum}/4 • ${trackName}`;
+
+  el('raceScoreboard').innerHTML = state.players.map(p => {
+    const r = state.racers.find(x => x.playerId === p.id);
+    const def = r ? getRacerDef(r.id) : null;
+    const isTurn = activeRacer && activeRacer.playerId === p.id;
+    return `
+      <div class="player-pill ${isTurn ? 'active' : ''}" style="border-left:4px solid ${p.color};">
+        <div style="display:flex; justify-content:space-between;">
+          <strong>${p.name}</strong>
+          <span style="color:var(--accent); font-weight:800;">${p.score} แต้ม</span>
+        </div>
+        <div style="font-size:0.8rem; color:#cbd5e1;">
+          ${def ? `${def.icon} ${def.name} (ช่อง ${r.pos})` : ''}
+          ${r?.tripped ? '💫 ล้ม' : ''} ${r?.eliminated ? '💀 ตกรอบ' : ''}
+        </div>
+      </div>
+    `;
+  }).join('');
+
+  const spaces = TRACKS[state.trackType];
+  el('trackGrid').innerHTML = spaces.map(sp => {
+    const here = state.racers.filter(r => r.pos === sp.index && !r.eliminated);
+    let tagHtml = '';
+    if (sp.index === 0) tagHtml = '<div class="space-tag" style="background:#0284c744;color:#7dd3fc;">เริ่มต้น</div>';
+    else if (sp.index === 30) tagHtml = '<div class="space-tag" style="background:#f59e0b44;color:#fde047;">🏁 เส้นชัย</div>';
+    else if (sp.index === 16) tagHtml = '<div class="space-tag" style="background:#9333ea44;color:#d8b4fe;">โค้ง 2</div>';
+    else if (sp.type === 'star') tagHtml = '<div class="space-tag tag-star">⭐ +1 แต้ม</div>';
+    else if (sp.type === 'trip') tagHtml = '<div class="space-tag tag-trip">🪨 ล้ม!</div>';
+    else if (sp.type === 'arrow') tagHtml = `<div class="space-tag tag-arrow">⏩ ${sp.val > 0 ? '+' : ''}${sp.val}</div>`;
+
+    return `
+      <div class="space ${sp.type} ${sp.index === 16 ? 'corner' : ''}">
+        <div class="space-num"><span>#${sp.index}</span></div>
+        <div class="tokens">
+          ${here.map(r => {
+            const def = getRacerDef(r.id);
+            return `<span class="token ${r.tripped ? 'tripped' : ''}" style="background:${r.color};" title="${r.playerName}: ${def.name}">${def.icon}</span>`;
+          }).join('')}
+        </div>
+        ${tagHtml || '<div style="height:14px;"></div>'}
+      </div>
+    `;
+  }).join('');
+
+  if (activeRacer) {
+    const def = getRacerDef(activeRacer.id);
+    const eff = getEffectiveRacer(activeRacer);
+    el('activeTurnName').textContent = `${activeRacer.playerName} — ${def.icon} ${def.name}`;
+    el('diceDisplay').textContent = state.turnState.lastRoll || '🎲';
+
+    el('activeRacerCardBox').innerHTML = `
+      <div class="racer-card">
+        <div class="racer-head">
+          <div class="racer-icon">${def.icon}</div>
+          <div>
+            <div class="racer-title">${def.name} ${eff.id !== def.id ? `(ก๊อปพลัง: ${eff.name})` : ''}</div>
+            <div class="racer-sub">${eff.power}</div>
+          </div>
+        </div>
+        <div class="racer-desc">${eff.desc}</div>
+      </div>
+    `;
+
+    const isMyControl = !activeRacer.isBot && (state.mode === 'local' || activeRacer.playerId === state.myId);
+    const area = el('actionButtonsArea');
+    area.innerHTML = '';
+
+    if (isMyControl && state.turnState.phase === 'pre_roll') {
+      area.innerHTML += `<button class="accent" onclick="executeMainRoll()">🎲 ทอยลูกเต๋าเดินหลัก</button>`;
+
+      if (hasPower(activeRacer, 'legs')) {
+        area.innerHTML += `<button class="success" onclick="executeMainRoll(null, {legsJog:true})">🦵 ใช้พลังขายาว: เดิน 5 ช่องเลย</button>`;
+      }
+      if (hasPower(activeRacer, 'alchemist')) {
+        area.innerHTML += `<button onclick="executeMainRoll(null, {alchemist4:true})">⚗️ ทอยเต๋า (ถ้าออก 1-2 เปลี่ยนเป็น 4)</button>`;
+      }
+      if (hasPower(activeRacer, 'rocketscientist')) {
+        area.innerHTML += `<button class="danger" onclick="executeMainRoll(null, {rocketDouble:true})">🚀 ทอย + คูณ 2 ระยะทาง (แล้วล้ม)</button>`;
+      }
+      if (hasPower(activeRacer, 'cheerleader')) {
+        area.innerHTML += `<button class="sm" onclick="useCheerleader()">📣 เชียร์อันดับสุดท้าย +2 (ฉัน +1)</button>`;
+      }
+      if (hasPower(activeRacer, 'thirdwheel')) {
+        area.innerHTML += `<button class="sm" onclick="useThirdWheel()">🚲 วาร์ปไปหาคู่ที่อยู่ช่องเดียวกัน</button>`;
+      }
+      if (hasPower(activeRacer, 'genius')) {
+        [1,2,3,4,5,6].forEach(n => {
+          area.innerHTML += `<button class="sm" onclick="state.turnState.predictedRoll=${n}; executeMainRoll();">🧠 ทาย ${n} แล้วทอย</button>`;
+        });
+      }
+      if (hasPower(activeRacer, 'flipflop')) {
+        state.racers.filter(o => o.playerId !== activeRacer.playerId && !o.eliminated && !o.finished).forEach(o => {
+          area.innerHTML += `<button class="sm" onclick="executeMainRoll(null, {flipFlopTargetId:'${o.playerId}'})">🔄 สลับช่องกับ ${o.playerName} (#${o.pos})</button>`;
+        });
+      }
+      if (hasPower(activeRacer, 'hypnotist')) {
+        state.racers.filter(o => o.playerId !== activeRacer.playerId && !o.eliminated && !o.finished && o.pos !== activeRacer.pos).forEach(o => {
+          area.innerHTML += `<button class="sm" onclick="useHypnotist('${o.playerId}')">🌀 ดึง ${o.playerName} มาช่องฉัน</button>`;
+        });
+      }
+    } else if (activeRacer.isBot) {
+      area.innerHTML = `<span style="color:var(--muted);">🤖 บอทกำลังทอยลูกเต๋า...</span>`;
+    } else if (!isMyControl) {
+      area.innerHTML = `<span style="color:var(--muted);">⏳ รอ ${activeRacer.playerName} เล่นเทิร์น...</span>`;
+    }
+  }
+
+  el('raceLogBox').innerHTML = (state.logs || []).map(l => `<div class="log-item ${l.cls}">${l.msg}</div>`).join('');
+}
+
+function renderGameOver() {
+  const sorted = [...state.players].sort((a, b) => b.score - a.score);
+  el('finalStandings').innerHTML = sorted.map((p, i) => `
+    <div class="player-pill ${i === 0 ? 'active' : ''}" style="border-left:5px solid ${p.color}; max-width:260px;">
+      <div style="font-size:1.2rem; font-weight:800;">${i === 0 ? '👑 ' : `#${i + 1} `}${p.name}</div>
+      <div style="font-size:1.5rem; color:var(--accent); font-weight:800;">${p.score} คะแนน</div>
+    </div>
+  `).join('');
+}
+
+function openRulesModal() {
+  el('allCardsGallery').innerHTML = RACERS_DB.map(r => `
+    <div class="racer-card">
+      <div>
+        <div class="racer-head">
+          <div class="racer-icon">${r.icon}</div>
+          <div>
+            <div class="racer-title">${r.name}</div>
+            <div class="racer-sub">${r.power}</div>
+          </div>
+        </div>
+        <div class="racer-desc">${r.desc}</div>
+      </div>
+    </div>
+  `).join('');
+  el('rulesModal').classList.remove('hidden');
+}
+
+function closeRulesModal() {
+  el('rulesModal').classList.add('hidden');
+}
+
+render();
+</script>
+</body>
+</html>
