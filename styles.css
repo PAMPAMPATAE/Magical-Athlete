@@ -518,3 +518,18 @@ input, select {
   background: #064e3b66;
   font-weight: 700;
 }
+/* เพิ่มต่อท้ายสุดของ styles.css */
+.char-artwork-stage canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+}
+
+.pawn-canvas {
+  width: 30px;
+  height: 30px;
+  border-radius: 6px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.65);
+  vertical-align: middle;
+}
