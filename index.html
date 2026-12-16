@@ -1057,26 +1057,56 @@ function addGameLog(text, type = '') {
 }
 
 function saveRoomState() {
-  if (game.mode === 'firestore' && game.roomCode) {
-    firestoreDb.collection('rooms').doc(game.roomCode).set(game, { merge: false }).catch(err => console.error(err));
-  }
   renderAll();
+  if (game.mode === 'firestore' && game.roomCode) {
+    firestoreDb.collection('rooms').doc(game.roomCode).set(game, { merge: false })
+      .catch(err => {
+        console.error('Firestore write failed:', err);
+        alert('บันทึกสถานะห้องไม่สำเร็จ: ' + (err.message || err.code));
+      });
+  }
 }
 
 function bindRoomListener(code) {
   if (unsubscribeRoom) unsubscribeRoom();
-  unsubscribeRoom = firestoreDb.collection('rooms').doc(code).onSnapshot(doc => {
-    if (!doc.exists) return;
-    const remote = doc.data();
-    remote.players = (remote.players || []).map(p => ({ ...p, hand: p.hand || [], used: p.used || [] }));
-    remote.draftPool = remote.draftPool || [];
-    remote.racers = remote.racers || [];
-    remote.trackSlots = remote.trackSlots || [];
-    remote.logs = remote.logs || [];
-    game = remote;
-    renderAll();
-    if (game.phase === 'pick') checkEveryonePicked();
-  });
+  unsubscribeRoom = firestoreDb.collection('rooms').doc(code).onSnapshot(
+    doc => {
+      if (!doc.exists) return;
+      const remote = doc.data() || {};
+      const localMyId = game.myId;
+      const localMode = game.mode;
+      const localRoomCode = game.roomCode;
+
+      game = {
+        ...game,
+        ...remote,
+        myId: localMyId || game.myId,
+        mode: localMode || remote.mode || 'firestore',
+        roomCode: localRoomCode || code,
+        players: (remote.players || []).map(p => ({ ...p, hand: p.hand || [], used: p.used || [] })),
+        draftPool: remote.draftPool || [],
+        racers: remote.racers || [],
+        trackSlots: remote.trackSlots || [],
+        logs: remote.logs || []
+      };
+
+      console.log('[Firestore sync] phase:', game.phase, 'players:', game.players.length);
+      renderAll();
+      if (game.phase === 'draft') maybeRunBotDraft();
+      if (game.phase === 'pick') checkEveryonePicked();
+    },
+    err => {
+      console.error('Firestore listener error:', err);
+    }
+  );
+}
+
+function startTwoRoundDraft() {
+  if (game.players.length < 2) addBotPlayer();
+  game.phase = 'draft';
+  game.draftRound = 1;
+  game.players.forEach(p => { p.hand = []; p.used = []; p.pickedRacerId = null; });
+  setupDraftRound(1);
 }
 
 function randomCode() {
