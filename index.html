@@ -1112,27 +1112,60 @@ function createRoom() {
 function joinFirestoreRoom() {
   const code = byId('roomCodeInput').value.trim().toUpperCase().replace(/[^A-Z0-9]/g, '');
   const name = byId('playerNameInput').value.trim() || 'ผู้เล่น';
-  if (code.length < 4) return alert('กรุณากรอกรหัสห้อง 4–8 ตัวอักษรครับ');
+  byId('roomCodeInput').value = code;
+
+  if (code.length < 4) {
+    alert('กรุณากรอกรหัสห้อง 4–8 ตัวอักษรครับ');
+    return;
+  }
 
   const ref = firestoreDb.collection('rooms').doc(code);
-  ref.get().then(doc => {
-    if (!doc.exists) return alert('ไม่พบห้องนี้ในระบบครับ');
-    const data = doc.data();
-    if (data.phase !== 'lobby' || (data.players || []).length >= 6) {
-      return alert('ห้องเต็มหรือเริ่มเกมไปแล้วครับ');
-    }
-    const newId = 'u_' + Math.random().toString(36).slice(2, 7);
-    game.mode = 'firestore';
-    game.roomCode = code;
-    game.myId = newId;
-    data.players.push({
-      id: newId, name, isBot: false, color: PLAYER_COLORS[data.players.length],
-      score: 0, hand: [], used: [], pickedRacerId: null
+  ref.get()
+    .then(doc => {
+      if (!doc.exists) {
+        alert(`ไม่พบห้องรหัส "${code}" กรุณาตรวจสอบว่าเจ้าของห้องกด "สร้างห้องใหม่" แล้วหรือยัง`);
+        return;
+      }
+      const data = doc.data() || {};
+      const players = Array.isArray(data.players) ? data.players : [];
+
+      if (data.phase !== 'lobby') {
+        alert('ห้องนี้เริ่มเกมไปแล้ว ไม่สามารถเข้าร่วมระหว่างแข่งได้');
+        return;
+      }
+      if (players.length >= 6) {
+        alert('ห้องเต็มแล้ว (สูงสุด 6 คน)');
+        return;
+      }
+
+      const newId = 'u_' + Math.random().toString(36).slice(2, 7);
+      const updatedPlayers = [
+        ...players,
+        {
+          id: newId,
+          name,
+          isBot: false,
+          color: PLAYER_COLORS[players.length % PLAYER_COLORS.length],
+          score: 0,
+          hand: [],
+          used: [],
+          pickedRacerId: null
+        }
+      ];
+
+      game.mode = 'firestore';
+      game.roomCode = code;
+      game.myId = newId;
+      byId('roomStatusText').textContent = `ห้องออนไลน์: ${code}`;
+
+      return ref.update({ players: updatedPlayers }).then(() => {
+        bindRoomListener(code);
+      });
+    })
+    .catch(err => {
+      console.error('joinFirestoreRoom error:', err);
+      alert('เข้าร่วมห้องไม่สำเร็จ: ' + (err.message || err.code || 'เกิดข้อผิดพลาดในการเชื่อมต่อ'));
     });
-    byId('roomStatusText').textContent = `ห้องออนไลน์: ${code}`;
-    ref.set(data);
-    bindRoomListener(code);
-  });
 }
 
 function addBotPlayer() {
