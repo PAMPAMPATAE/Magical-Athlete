@@ -162,7 +162,195 @@
 <!-- Firebase Compat SDK (รองรับ Cloud Firestore) -->
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+// วางไว้ด้านบนสุดของ <script> หลัก ก่อน const firebaseConfig = {
+function drawCharacter(canvas, racer, options = {}) {
+  if (!canvas || !racer) return;
+  const ctx = canvas.getContext('2d');
+  const w = canvas.width;
+  const h = canvas.height;
+  const scale = Math.min(w, h) / 160;
 
+  const [primary, secondary, bgDark] = racer.palette || ['#38bdf8', '#f59e0b', '#0f172a'];
+  const motif = racer.motif || 'runner';
+
+  ctx.clearRect(0, 0, w, h);
+
+  const bgGrad = ctx.createLinearGradient(0, 0, 0, h);
+  bgGrad.addColorStop(0, primary + '55');
+  bgGrad.addColorStop(1, bgDark || '#0f172a');
+  ctx.fillStyle = bgGrad;
+  ctx.fillRect(0, 0, w, h);
+
+  ctx.save();
+  ctx.beginPath();
+  ctx.arc(w / 2, h * 0.48, 52 * scale, 0, Math.PI * 2);
+  ctx.fillStyle = primary + '33';
+  ctx.fill();
+  ctx.restore();
+
+  ctx.save();
+  ctx.translate(w / 2, h * 0.56);
+  ctx.scale(scale, scale);
+
+  ctx.save();
+  ctx.shadowColor = 'rgba(0, 0, 0, 0.55)';
+  ctx.shadowBlur = 14;
+  ctx.shadowOffsetX = 0;
+  ctx.shadowOffsetY = 10;
+
+  ctx.beginPath();
+  if (motif === 'wizard') {
+    ctx.moveTo(-28, 42);
+    ctx.bezierCurveTo(-32, 6, -18, -6, 0, -6);
+    ctx.bezierCurveTo(18, -6, 32, 6, 28, 42);
+    ctx.quadraticCurveTo(0, 48, -28, 42);
+  } else if (motif === 'rocket') {
+    ctx.moveTo(-22, 42);
+    ctx.bezierCurveTo(-26, 12, -16, -8, 0, -8);
+    ctx.bezierCurveTo(16, -8, 26, 12, 22, 42);
+    ctx.closePath();
+  } else if (motif === 'royal') {
+    ctx.moveTo(-32, 44);
+    ctx.bezierCurveTo(-35, 8, -20, -4, 0, -4);
+    ctx.bezierCurveTo(20, -4, 35, 8, 32, 44);
+    ctx.closePath();
+  } else if (motif === 'vehicle') {
+    ctx.moveTo(-36, 32);
+    ctx.bezierCurveTo(-40, 8, -14, -4, 18, -2);
+    ctx.bezierCurveTo(36, 0, 42, 18, 34, 34);
+    ctx.closePath();
+  } else {
+    ctx.moveTo(-24, 42);
+    ctx.bezierCurveTo(-26, 10, -14, -4, 0, -4);
+    ctx.bezierCurveTo(14, -4, 26, 10, 24, 42);
+    ctx.closePath();
+  }
+  ctx.fillStyle = primary;
+  ctx.fill();
+  ctx.lineWidth = 3.5;
+  ctx.strokeStyle = '#090d16';
+  ctx.stroke();
+
+  ctx.beginPath();
+  ctx.moveTo(-23, 20);
+  ctx.quadraticCurveTo(0, 26, 23, 20);
+  ctx.lineTo(22, 30);
+  ctx.quadraticCurveTo(0, 36, -22, 30);
+  ctx.closePath();
+  ctx.fillStyle = secondary;
+  ctx.fill();
+  ctx.stroke();
+
+  ctx.beginPath();
+  ctx.arc(0, -26, 27, 0, Math.PI * 2);
+  ctx.fillStyle = motif === 'creature' ? primary : '#ffedd5';
+  ctx.fill();
+  ctx.lineWidth = 3.5;
+  ctx.strokeStyle = '#090d16';
+  ctx.stroke();
+  ctx.restore();
+
+  ctx.save();
+  ctx.lineWidth = 3;
+  ctx.strokeStyle = '#090d16';
+  if (motif === 'wizard') {
+    ctx.beginPath();
+    ctx.moveTo(-36, -42);
+    ctx.quadraticCurveTo(0, -34, 36, -42);
+    ctx.bezierCurveTo(22, -52, 12, -84, -8, -90);
+    ctx.bezierCurveTo(-2, -74, -18, -54, -36, -42);
+    ctx.closePath();
+    ctx.fillStyle = secondary;
+    ctx.fill();
+    ctx.stroke();
+  } else if (motif === 'royal') {
+    ctx.beginPath();
+    ctx.moveTo(-20, -48);
+    ctx.lineTo(-24, -70);
+    ctx.lineTo(-9, -58);
+    ctx.lineTo(0, -74);
+    ctx.lineTo(9, -58);
+    ctx.lineTo(24, -70);
+    ctx.lineTo(20, -48);
+    ctx.closePath();
+    ctx.fillStyle = '#facc15';
+    ctx.fill();
+    ctx.stroke();
+  } else if (motif === 'rocket') {
+    ctx.beginPath();
+    ctx.arc(0, -28, 29, Math.PI * 1.05, Math.PI * 1.95);
+    ctx.fillStyle = secondary;
+    ctx.fill();
+    ctx.stroke();
+  } else {
+    ctx.beginPath();
+    ctx.moveTo(-26, -34);
+    ctx.quadraticCurveTo(0, -42, 26, -34);
+    ctx.lineTo(24, -25);
+    ctx.quadraticCurveTo(0, -33, -24, -25);
+    ctx.closePath();
+    ctx.fillStyle = secondary;
+    ctx.fill();
+    ctx.stroke();
+  }
+  ctx.restore();
+
+  [-10, 10].forEach((ex, idx) => {
+    const ey = -24;
+    ctx.save();
+    ctx.beginPath();
+    ctx.ellipse(ex, ey, 7.2, 8.8, idx === 0 ? -0.06 : 0.06, 0, Math.PI * 2);
+    ctx.fillStyle = '#ffffff';
+    ctx.fill();
+    ctx.lineWidth = 2.5;
+    ctx.strokeStyle = '#090d16';
+    ctx.stroke();
+
+    ctx.beginPath();
+    ctx.arc(ex + (idx === 0 ? 1 : -1), ey + 1, 4.4, 0, Math.PI * 2);
+    ctx.fillStyle = '#0f172a';
+    ctx.fill();
+
+    ctx.beginPath();
+    ctx.arc(ex + 1.5, ey - 2.2, 1.8, 0, Math.PI * 2);
+    ctx.fillStyle = '#ffffff';
+    ctx.fill();
+    ctx.restore();
+
+    ctx.beginPath();
+    ctx.moveTo(ex - 6, ey - 11);
+    ctx.quadraticCurveTo(ex, ey - 15, ex + 6, ey - 10);
+    ctx.lineWidth = 2.6;
+    ctx.strokeStyle = '#090d16';
+    ctx.stroke();
+  });
+
+  ctx.beginPath();
+  ctx.moveTo(-7, -11);
+  ctx.bezierCurveTo(-4, -4, 4, -4, 7, -11);
+  ctx.lineWidth = 2.5;
+  ctx.strokeStyle = '#090d16';
+  ctx.stroke();
+
+  ctx.restore();
+
+  if (!options.compact) {
+    ctx.save();
+    ctx.font = '800 12px Kanit, sans-serif';
+    ctx.fillStyle = '#f8fafc';
+    ctx.fillText(racer.name.slice(0, 14), 10, h - 10);
+    ctx.restore();
+  }
+}
+
+function createCharacterCanvasHtml(racer, width = 280, height = 150, extraClass = '') {
+  const domId = 'cvs_' + racer.id + '_' + Math.random().toString(36).slice(2, 7);
+  setTimeout(() => {
+    const el = document.getElementById(domId);
+    if (el) drawCharacter(el, racer, { compact: width <= 64 });
+  }, 0);
+  return `<canvas id="${domId}" width="${width}" height="${height}" class="${extraClass}"></canvas>`;
+}
 <script>
 const firebaseConfig = {
   apiKey: "AIzaSyBAMcIPjGJEMRL0C77GIM-uYC_gfZ89ZLM",
@@ -177,20 +365,10 @@ firebase.initializeApp(firebaseConfig);
 const firestoreDb = firebase.firestore();
 
 function renderCharacterArt(racer) {
-  const [c1, c2, c3] = racer.palette || ['#38bdf8', '#f59e0b', '#1e293b'];
-  const motifs = {
-    wizard: `<circle cx="50" cy="54" r="22" fill="${c1}"/><polygon points="24,40 50,8 76,40" fill="${c2}"/><circle cx="42" cy="52" r="3.5" fill="#0f172a"/><circle cx="58" cy="52" r="3.5" fill="#0f172a"/><path d="M41,63 Q50,70 59,63" stroke="#0f172a" stroke-width="3" fill="none" stroke-linecap="round"/>`,
-    creature: `<ellipse cx="50" cy="55" rx="25" ry="20" fill="${c1}"/><circle cx="38" cy="48" r="4" fill="#fff"/><circle cx="62" cy="48" r="4" fill="#fff"/><circle cx="38" cy="48" r="2" fill="#0f172a"/><circle cx="62" cy="48" r="2" fill="#0f172a"/><path d="M36,64 L44,69 L50,63 L56,69 L64,64" stroke="${c2}" stroke-width="3" fill="none"/>`,
-    vehicle: `<rect x="20" y="34" width="60" height="32" rx="14" fill="${c1}"/><circle cx="34" cy="70" r="9" fill="${c2}" stroke="#0f172a" stroke-width="3"/><circle cx="66" cy="70" r="9" fill="${c2}" stroke="#0f172a" stroke-width="3"/><polygon points="82,42 96,50 82,58" fill="${c2}"/>`,
-    rocket: `<path d="M50,12 C66,28 66,58 50,72 C34,58 34,28 50,12 Z" fill="${c1}"/><circle cx="50" cy="40" r="8" fill="${c2}"/><polygon points="34,56 20,72 36,68" fill="${c2}"/><polygon points="66,56 80,72 64,68" fill="${c2}"/><path d="M43,74 L50,92 L57,74 Z" fill="#ef4444"/>`,
-    royal: `<circle cx="50" cy="56" r="21" fill="${c1}"/><polygon points="28,36 36,16 50,30 64,16 72,36" fill="${c2}"/><circle cx="42" cy="54" r="3" fill="#0f172a"/><circle cx="58" cy="54" r="3" fill="#0f172a"/>`,
-    trickster: `<circle cx="50" cy="52" r="22" fill="${c1}"/><path d="M26,38 Q50,18 74,38" stroke="${c2}" stroke-width="7" fill="none" stroke-linecap="round"/><circle cx="42" cy="50" r="3.5" fill="#0f172a"/><circle cx="58" cy="50" r="3.5" fill="#0f172a"/><path d="M40,62 Q50,55 60,62" stroke="${c2}" stroke-width="3" fill="none"/>`,
-    runner: `<circle cx="50" cy="30" r="12" fill="${c2}"/><path d="M50,42 L44,64 L28,78 M44,64 L64,76 M50,48 L68,42 M50,48 L34,56" stroke="${c1}" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>`
-  };
   return `
-    <div class="char-artwork-stage" style="background: radial-gradient(circle at 50% 35%, ${c1}33, ${c3} 85%);">
+    <div class="char-artwork-stage">
       <span class="char-set-tag">${racer.setTag}</span>
-      <svg viewBox="0 0 100 100" aria-label="${racer.name}">${motifs[racer.motif] || motifs.runner}</svg>
+      ${createCharacterCanvasHtml(racer, 280, 150)}
     </div>
   `;
 }
@@ -809,7 +987,7 @@ function renderDraft() {
       <article class="char-card-big ${canPick ? 'selectable' : ''}" onclick="${canPick ? `chooseDraftCard('${r.id}')` : ''}">
         ${renderCharacterArt(r)}
         <div class="char-card-body">
-          <div class="char-name">${r.icon} ${r.name}</div>
+          <div class="char-name"> ${r.name}</div>
           <div class="char-power-badge">${r.power}</div>
           <div class="char-desc">${r.desc}</div>
         </div>
@@ -845,7 +1023,7 @@ function renderPick() {
                onclick="${used || me.pickedRacerId ? '' : `selectMyCard('${r.id}')`}">
         ${renderCharacterArt(r)}
         <div class="char-card-body">
-          <div class="char-name">${r.icon} ${r.name}</div>
+          <div class="char-name"> ${r.name}</div>
           <div class="char-power-badge">${r.power}</div>
           <div class="char-desc">${r.desc}</div>
           <div style="margin-top:6px; font-size:0.78rem; font-weight:700; color:${used ? 'var(--danger-red)' : 'var(--success-green)'};">
@@ -885,7 +1063,7 @@ function renderTileHtml(tile, isBridgeTop, isBridgeBottom) {
           const def = getRacerById(r.racerId);
           const hopClass = game.lastHoppedRacerId === r.playerId ? 'hopping' : '';
           const tripClass = r.tripped ? 'tripped' : '';
-          return `<span class="runner-pawn ${hopClass} ${tripClass}" style="background:${r.color};" title="${r.playerName}: ${def.name}">${def.icon}</span>`;
+          return `<span class="runner-pawn ${hopClass} ${tripClass}" style="background:${r.color};" title="${r.playerName}: ${def.name}">${createCharacterCanvasHtml(def, 44, 44, 'pawn-canvas')}</span>`;
         }).join('')}
       </div>
       ${tag || '<div style="height:14px;"></div>'}
@@ -991,7 +1169,7 @@ function openDeckModal() {
     <article class="char-card-big">
       ${renderCharacterArt(r)}
       <div class="char-card-body">
-        <div class="char-name">${r.icon} ${r.name}</div>
+        <div class="char-name">${r.name}</div>
         <div class="char-power-badge">${r.power}</div>
         <div class="char-desc">${r.desc}</div>
       </div>
