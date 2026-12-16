@@ -33,7 +33,7 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding: 14px 22px;
+      padding: 12px 22px;
       background: rgba(15, 23, 42, 0.92);
       border-bottom: 1px solid var(--border-subtle);
       position: sticky;
@@ -44,7 +44,7 @@
 
     .game-header h1 {
       margin: 0;
-      font-size: 1.35rem;
+      font-size: 1.3rem;
       display: flex;
       align-items: center;
       gap: 10px;
@@ -61,17 +61,17 @@
     }
 
     .game-container {
-      max-width: 1380px;
+      max-width: 1640px;
       margin: 0 auto;
-      padding: 18px;
+      padding: 14px 18px;
     }
 
     .panel-box {
       background: rgba(17, 24, 39, 0.93);
       border: 1px solid var(--border-subtle);
       border-radius: 16px;
-      padding: 18px;
-      margin-bottom: 18px;
+      padding: 16px;
+      margin-bottom: 16px;
       box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
     }
 
@@ -120,7 +120,7 @@
       border: 1px solid var(--border-subtle);
       border-radius: 12px;
       padding: 8px 12px;
-      min-width: 155px;
+      min-width: 165px;
     }
 
     .score-chip.turn-now {
@@ -200,13 +200,13 @@
     .mode-auto { background: rgba(34, 197, 94, 0.2); color: #bbf7d0; border: 1px solid #22c55e; }
     .char-desc { font-size: 0.82rem; color: #cbd5e1; line-height: 1.35; }
 
-    /* สนามแข่งขนาดใหญ่ สีสันละมุนสดใสทุกช่อง */
+    /* สนามแข่งเต็มจอ ไม่ต้องเลื่อนซ้าย-ขวา ช่องใหญ่ชัดเจน */
     .race-arena-hero {
       background: linear-gradient(180deg, rgba(15, 23, 42, 0.96), rgba(9, 13, 22, 0.98));
       border: 2px solid rgba(251, 191, 36, 0.35);
       border-radius: 18px;
-      padding: 16px;
-      margin-bottom: 18px;
+      padding: 14px 16px;
+      margin-bottom: 16px;
       box-shadow: 0 16px 40px rgba(0, 0, 0, 0.5);
     }
 
@@ -216,15 +216,15 @@
       align-items: center;
       flex-wrap: wrap;
       gap: 10px;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
     }
 
     .step-flow-bar {
       display: flex;
       flex-wrap: wrap;
       gap: 8px;
-      margin-bottom: 12px;
-      padding: 8px 10px;
+      margin-bottom: 10px;
+      padding: 7px 10px;
       background: rgba(15, 23, 42, 0.85);
       border-radius: 12px;
       border: 1px solid var(--border-subtle);
@@ -246,32 +246,33 @@
       border-color: #fbbf24;
     }
 
-    .board-track-frame {
-      overflow-x: auto;
-      padding-bottom: 6px;
-    }
-
-    .track-rows-pair {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      min-width: 1320px;
-    }
-
-    .track-row-15 {
+    .board-track-grid {
       display: grid;
-      grid-template-columns: repeat(15, minmax(84px, 1fr));
-      gap: 8px;
+      grid-template-columns: repeat(10, minmax(0, 1fr));
+      gap: 10px;
+      width: 100%;
+    }
+
+    @media (max-width: 1100px) {
+      .board-track-grid {
+        grid-template-columns: repeat(6, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 680px) {
+      .board-track-grid {
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+      }
     }
 
     .tile-cell {
-      min-height: 100px;
+      min-height: 118px;
       border-radius: 14px;
-      padding: 7px 6px;
+      padding: 8px 7px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      border: 2px solid rgba(255, 255, 255, 0.22);
+      border: 2px solid rgba(255, 255, 255, 0.2);
       position: relative;
       transition: transform 0.28s ease;
     }
@@ -280,42 +281,46 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      font-size: 0.8rem;
+      font-size: 0.86rem;
       font-weight: 900;
       color: #ffffff;
       text-shadow: 0 1px 3px rgba(0, 0, 0, 0.75);
     }
 
-    .bridge-15 { border-color: #fde047 !important; box-shadow: inset 0 0 0 2px rgba(253, 224, 71, 0.6); }
-    .bridge-16 { border-color: #67e8f9 !important; box-shadow: inset 0 0 0 2px rgba(103, 232, 249, 0.6); }
-
-    /* โทนสีสวยงามสบายตาแต่มีมิติทุกช่อง */
+    /* ช่องปกติ vs ช่องพิเศษที่สุ่มกระจายแต่ละรอบ */
+    .tile-normal { background: linear-gradient(155deg, #1e293b, #0f172a); border-color: rgba(148, 163, 184, 0.28); }
     .tile-star { background: linear-gradient(155deg, #eab308, #a16207); }
     .tile-boost { background: linear-gradient(155deg, #10b981, #047857); }
     .tile-back { background: linear-gradient(155deg, #fb7185, #be123c); }
     .tile-trip { background: linear-gradient(155deg, #fb923c, #c2410c); }
-    .tile-twist { background: linear-gradient(155deg, #c084fc, #6d28d9); }
+    .tile-twist { background: linear-gradient(155deg, #c084fc, #6d28d9); box-shadow: 0 0 14px rgba(192, 132, 252, 0.35); }
     .tile-turbo { background: linear-gradient(155deg, #38bdf8, #1d4ed8); }
     .tile-finish { background: linear-gradient(155deg, #fcd34d, #d97706); border-color: #fef9c3 !important; }
 
     .tile-effect {
-      font-size: 0.72rem;
+      font-size: 0.75rem;
       font-weight: 800;
       text-align: center;
-      padding: 2px 5px;
+      padding: 3px 6px;
       border-radius: 7px;
-      background: rgba(15, 23, 42, 0.65);
+      background: rgba(15, 23, 42, 0.68);
       color: #f8fafc;
       line-height: 1.2;
+    }
+
+    .tile-normal .tile-effect {
+      background: rgba(15, 23, 42, 0.42);
+      color: #94a3b8;
+      font-weight: 600;
     }
 
     .tile-racers {
       display: flex;
       flex-wrap: wrap;
-      gap: 4px;
+      gap: 5px;
       justify-content: center;
       align-items: center;
-      min-height: 36px;
+      min-height: 44px;
     }
 
     .runner-pawn {
@@ -323,14 +328,21 @@
       align-items: center;
       justify-content: center;
       padding: 2px;
-      border-radius: 8px;
+      border-radius: 9px;
       border: 2px solid #ffffff;
       box-shadow: 0 5px 12px rgba(0, 0, 0, 0.65);
-      transition: transform 0.34s ease;
+      transition: transform 0.34s ease, box-shadow 0.2s ease;
+      cursor: pointer;
+    }
+
+    .runner-pawn:hover {
+      transform: scale(1.16);
+      box-shadow: 0 0 14px #fde047;
+      z-index: 5;
     }
 
     .runner-pawn.hopping {
-      transform: translateY(-12px) scale(1.14);
+      transform: translateY(-13px) scale(1.16);
     }
 
     .runner-pawn.tripped {
@@ -339,8 +351,8 @@
     }
 
     .pawn-canvas {
-      width: 32px;
-      height: 32px;
+      width: 40px;
+      height: 40px;
       border-radius: 6px;
       display: block;
     }
@@ -380,27 +392,27 @@
       100% { transform: rotate(-10deg) scale(1.04); }
     }
 
-    /* Popup แจ้งเตือนเมื่อสกิลเลือกใช้ได้หรือทำงาน */
-    .skill-popup-backdrop {
+    /* Modal Popups */
+    .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(2, 6, 23, 0.76);
+      background: rgba(2, 6, 23, 0.78);
       display: flex;
       align-items: center;
       justify-content: center;
-      z-index: 85;
+      z-index: 88;
       padding: 16px;
       backdrop-filter: blur(4px);
     }
 
-    .skill-popup-card {
-      max-width: 470px;
+    .modal-card-box {
+      max-width: 460px;
       width: 100%;
       background: #111827;
       border: 2px solid #a855f7;
       border-radius: 18px;
       padding: 20px;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.7);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.75);
     }
 
     .log-feed {
@@ -426,7 +438,7 @@
 <body>
 
 <header class="game-header">
-  <h1>วิ่งสู้ฟาสท์ <span class="badge-gold">72 นักวิ่ง + 13 การ์ดพลิกเกม + สเต็ปสกิล & ป๊อปอัปเลือกใช้</span></h1>
+  <h1>วิ่งสู้ฟาสท์ <span class="badge-gold">72 นักวิ่ง + 13 การ์ดพลิกเกม + สกิลเลือกใช้ได้รอบละ 1 ครั้ง</span></h1>
   <div id="roomStatusText" style="font-size:0.88rem; color:#cbd5e1;">พร้อมสร้างห้อง</div>
 </header>
 
@@ -436,7 +448,7 @@
   <section id="lobbyView" class="panel-box">
     <h2 style="margin-top:0;">สร้างห้องหรือเข้าร่วมการแข่งขัน</h2>
     <p style="color:var(--text-muted); font-size:0.92rem;">
-      รองรับผู้เล่น 2–6 คน • ดราฟต์ 2 รอบ (สุ่มการ์ด 2 เท่าของจำนวนผู้เล่นต่อรอบ ผลัดกันเลือกไป-กลับจนครบคนละ 4 ใบ) • แข่งขัน 4 สนาม (1→15 และ 16→30 ต่อเนื่องกัน ทุกช่องมีเอฟเฟกต์พิเศษ!)
+      รองรับผู้เล่น 2–6 คน • ดราฟต์ 2 รอบ (สุ่มการ์ด 2 เท่าของจำนวนผู้เล่นต่อรอบ ผลัดกันเลือกไป-กลับจนครบคนละ 4 ใบ) • แข่งขัน 4 สนาม (คลิกที่ตัวนักวิ่งบนสนามเพื่อดูสกิลได้ตลอดเวลา)
     </p>
 
     <div class="grid-2">
@@ -512,7 +524,7 @@
       <div class="arena-top-bar">
         <div>
           <span class="badge-gold" id="raceTrackBadge">สนามที่ 1 • สนามสีรุ้งเร่งสปีด</span>
-          <strong style="margin-left:8px; font-size:0.95rem;">ช่อง 1–30 พิเศษทุกช่อง • เส้นชัย: ช่อง 30 (เข้าครบ 2 อันดับแรก จบสนามทันที)</strong>
+          <strong style="margin-left:8px; font-size:0.95rem;">ช่อง 1–30 (สุ่มช่องพิเศษใหม่ทุกรอบ • คลิกตัวนักวิ่งบนช่องเพื่อดูสกิล)</strong>
         </div>
         <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
           <span id="activeTwistBanner" class="badge-gold" style="background:#a855f7; color:#fff;">การ์ดพลิกเกม: -</span>
@@ -524,20 +536,16 @@
       <div id="turnStepFlowBar" class="step-flow-bar">
         <span class="step-pill" data-step="ROLL_DICE">1. ทอยลูกเต๋า</span>
         <span class="step-pill" data-step="CONSIDER_SKILLS">2. พิจารณาสกิล & โกลบอลพาสซีฟ</span>
-        <span class="step-pill" data-step="CHOICE_POPUP">3. เลือกใช้สกิล (ถ้ามี)</span>
+        <span class="step-pill" data-step="CHOICE_POPUP">3. เลือกใช้สกิล (1 ครั้ง/รอบ)</span>
         <span class="step-pill" data-step="MOVE_STEP">4. เคลื่อนที่ & เอฟเฟกต์ช่อง</span>
-        <span class="step-pill" data-step="NEXT_TURN">5. ถัดไป</span>
+        <span class="step-pill" data-step="TWIST_POPUP">5. เอฟเฟกต์พลิกเกม (ถ้าตกช่อง)</span>
+        <span class="step-pill" data-step="NEXT_TURN">6. ถัดไป</span>
       </div>
 
       <div id="raceScoreboard" class="scoreboard-row" style="margin-bottom:12px;"></div>
 
-      <!-- สนามแข่ง 1 -> 15 ด้านบน และ 16 -> 30 ด้านล่าง (15 อยู่ติด 16) -->
-      <div class="board-track-frame">
-        <div class="track-rows-pair">
-          <div id="trackRowTop" class="track-row-15"></div>
-          <div id="trackRowBottom" class="track-row-15"></div>
-        </div>
-      </div>
+      <!-- สนามแข่งเต็มจอ 30 ช่องใหญ่ชัดเจน ไม่ต้องเลื่อน -->
+      <div id="boardTrackGrid" class="board-track-grid"></div>
     </div>
 
     <div class="controls-log-grid">
@@ -561,13 +569,36 @@
     </div>
   </section>
 
-  <!-- Popup แจ้งเตือนสกิลที่เลือกใช้ได้ -->
-  <div id="skillChoicePopup" class="skill-popup-backdrop hidden">
-    <div class="skill-popup-card">
-      <div style="font-size:0.78rem; font-weight:800; color:#d8b4fe; margin-bottom:4px;">แจ้งเตือนสกิลที่สามารถเลือกใช้ได้</div>
+  <!-- Popup 1: แจ้งเตือนสกิลที่เลือกใช้ได้ (1 ครั้ง/รอบ) -->
+  <div id="skillChoicePopup" class="modal-backdrop hidden">
+    <div class="modal-card-box">
+      <div style="font-size:0.78rem; font-weight:800; color:#d8b4fe; margin-bottom:4px;">เลือกใช้สกิลพิเศษ (จำกัด 1 ครั้งต่อรอบสนาม)</div>
       <h3 id="popupSkillTitle" style="margin:0 0 6px; font-size:1.2rem; color:#fde047;">-</h3>
       <p id="popupSkillDesc" style="margin:0 0 14px; font-size:0.9rem; color:#e2e8f0; line-height:1.45;"></p>
       <div id="popupSkillButtons" style="display:flex; gap:8px; flex-wrap:wrap;"></div>
+    </div>
+  </div>
+
+  <!-- Popup 2: แจ้งเตือนเอฟเฟกต์เมื่อหยุดที่ช่อง 'พลิกเกม!' -->
+  <div id="twistTilePopup" class="modal-backdrop hidden">
+    <div class="modal-card-box" style="border-color:#fbbf24;">
+      <div style="font-size:0.78rem; font-weight:800; color:#fde047; margin-bottom:4px;">หยุดที่ช่องพลิกเกม!</div>
+      <h3 id="twistPopupTitle" style="margin:0 0 6px; font-size:1.25rem; color:#c084fc;">-</h3>
+      <p id="twistPopupDesc" style="margin:0 0 16px; font-size:0.95rem; color:#f8fafc; line-height:1.45;"></p>
+      <div id="twistPopupButtons" style="display:flex; gap:8px;">
+        <button class="btn-gold" onclick="acknowledgeTwistTilePopup()">รับทราบ & ดำเนินการต่อ</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Popup 3: ดูสกิลของนักวิ่งเมื่อคลิกบนสนาม -->
+  <div id="inspectRacerModal" class="modal-backdrop hidden" onclick="if(event.target===this) closeInspectModal()">
+    <div class="modal-card-box" style="border-color:#38bdf8; max-width:390px;">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+        <strong style="color:#7dd3fc;">ข้อมูลนักวิ่งในสนาม</strong>
+        <button class="btn-red btn-sm" onclick="closeInspectModal()">ปิด</button>
+      </div>
+      <div id="inspectRacerBody"></div>
     </div>
   </div>
 
@@ -611,13 +642,11 @@ const firebaseConfig = {
 firebase.initializeApp(firebaseConfig);
 const firestoreDb = firebase.firestore();
 
-// สกิลที่เปิด Popup ให้ผู้เล่นเลือกใช้ได้เองเมื่อเงื่อนไขตรง
 const CHOICE_ABILITY_IDS = new Set([
   'alchemist', 'flipflop', 'genius', 'hypnotist', 'legs',
   'rocketscientist', 'thirdwheel', 'twinflame', 'switcharoo', 'timekeeper', 'magician'
 ]);
 
-// สกิลที่ส่งผลแบบ Global Passive บนกระดาน (พิจารณาในขั้น CONSIDER_SKILLS)
 const GLOBAL_PASSIVE_IDS = new Set([
   'gunk', 'saboteur', 'inchworm', 'lackey', 'gremlin', 'stunner', 'copycat', 'scoocher', 'skipper', 'cheerleader', 'dragon'
 ]);
@@ -628,8 +657,6 @@ function isChoiceAbility(racerId) {
 
 /**
  * วาดตัวละครสไตล์การ์ตูน 2D เกมมือถือบน HTML5 Canvas
- * ใช้ arc, bezierCurveTo, quadraticCurveTo, fill และเงาตกกระทบ (drop shadow)
- * ไม่ใช้ Emoji
  */
 function drawCharacter(canvas, racer, options = {}) {
   if (!canvas || !racer) return;
@@ -660,7 +687,6 @@ function drawCharacter(canvas, racer, options = {}) {
   ctx.translate(w / 2, h * 0.56);
   ctx.scale(scale, scale);
 
-  // เงาตกกระทบใต้ตัวละคร
   ctx.save();
   ctx.shadowColor = 'rgba(0, 0, 0, 0.62)';
   ctx.shadowBlur = 14;
@@ -846,8 +872,17 @@ const TWIST_CARDS = [
   { id: 'tw_final_sprint', name: 'เร่งเครื่องเข้าเส้นชัย', code: 'TW-13', effect: 'ทอยได้เลขคี่เดิน +2 ช่อง', oddBonus: 2 }
 ];
 
+// เอฟเฟกต์สุ่มเมื่อหยุดลงบนช่อง 'พลิกเกม!'
+const TWIST_TILE_EVENTS = [
+  { title: 'ขุมทรัพย์ลับกลางสนาม!', desc: 'คุณได้รับโบนัส +2 แต้มสะสมทันที!', type: 'points', val: 2 },
+  { title: 'จรวดติดเทอร์โบ!', desc: 'คุณพุ่งทะยานไปข้างหน้าอีก +3 ช่องทันที!', type: 'forward', val: 3 },
+  { title: 'สายลมสกัดผู้นำ!', desc: 'นักวิ่งที่อยู่หน้าสุดถูกพัดถอยหลัง 2 ช่อง!', type: 'push_leader_back', val: 2 },
+  { title: 'ประตูมิติสลับตำแหน่ง!', desc: 'คุณสลับตำแหน่งกับนักวิ่งที่อยู่ข้างหน้าคุณ!', type: 'swap_ahead', val: 1 },
+  { title: 'พรแห่งชัยชนะ!', desc: 'รับ +1 แต้มสะสม และเดินหน้าเพิ่มอีก +1 ช่อง!', type: 'combo', val: 1 }
+];
+
 const BASE_36_RACERS = [
-  { id: 'alchemist', name: 'นักเล่นแร่แปรธาตุ', power: 'แปรธาตุเร่งสปีด', motif: 'wizard', palette: ['#38bdf8', '#fbbf24', '#0f172a'], desc: '[เลือกใช้ได้] ทอยได้ 1 หรือ 2 เปิดป๊อปอัปเลือกเดิน 4 ช่องแทนได้' },
+  { id: 'alchemist', name: 'นักเล่นแร่แปรธาตุ', power: 'แปรธาตุเร่งสปีด', motif: 'wizard', palette: ['#38bdf8', '#fbbf24', '#0f172a'], desc: '[เลือกใช้ได้ 1 ครั้ง/รอบ] ทอยได้ 1 หรือ 2 เปิดป๊อปอัปเลือกเดิน 4 ช่องแทนได้' },
   { id: 'babayaga', name: 'แม่มดบาบายาก้า', power: 'ขาไก่วิ่งหนี', motif: 'creature', palette: ['#a855f7', '#f97316', '#1e1b4b'], desc: 'ทำให้นักวิ่งที่อยู่ช่องเดียวกับฉันล้มเมื่อจบเทิร์น' },
   { id: 'banana', name: 'กล้วยหอมจอมลื่น', power: 'เปลือกกล้วยมรณะ', motif: 'trickster', palette: ['#facc15', '#84cc16', '#1a2e05'], desc: 'นักวิ่งคนอื่นที่เดินผ่าน/แซงช่องของฉันจะล้มทันที' },
   { id: 'blimp', name: 'เรือเหาะยักษ์', power: 'พองลมเต็มพิกัด', motif: 'vehicle', palette: ['#f43f5e', '#fde047', '#31102f'], desc: 'เริ่มเทิร์นก่อนช่อง 16 เดินหลัก +3 แต่ถ้าช่อง >= 16 เดินหลัก -1' },
@@ -858,30 +893,30 @@ const BASE_36_RACERS = [
   { id: 'dicemonger', name: 'พ่อค้าลูกเต๋า', power: 'ดีลเต๋านำโชค', motif: 'trickster', palette: ['#60a5fa', '#fbbf24', '#0f172a'], desc: 'ทอยได้ 1 หรือ 6 ได้โบนัสเดินเพิ่ม +1 ช่อง' },
   { id: 'duelist', name: 'นักดวลดาบ', power: 'ท้าดวลตัวต่อตัว!', motif: 'runner', palette: ['#ef4444', '#e2e8f0', '#2a0909'], desc: 'หยุดช่องเดียวกับคู่แข่ง ชนะดวลเดินเพิ่ม +2 ช่อง' },
   { id: 'egg', name: 'ไข่ปริศนา', power: 'ฟักร่างสุ่ม', motif: 'creature', palette: ['#fef08a', '#f97316', '#1e293b'], desc: 'ฟักพลังโบนัส +1 เดินหลักและ +1 แต้มเมื่อเริ่มแข่ง' },
-  { id: 'flipflop', name: 'จอมสลับร่าง', power: 'สลับที่ทันใจ', motif: 'trickster', palette: ['#2dd4bf', '#f472b6', '#042f2e'], desc: '[เลือกใช้ได้] เปิดป๊อปอัปเลือกสลับตำแหน่งช่องกับนักวิ่งอื่น' },
-  { id: 'genius', name: 'อัจฉริยะ', power: 'คำนวณล่วงหน้า', motif: 'wizard', palette: ['#818cf8', '#34d399', '#1e1b4b'], desc: '[เลือกใช้ได้] เปิดป๊อปอัปทายเลขเต๋า (1–6) ถ้าถูกได้ +1 แต้ม' },
+  { id: 'flipflop', name: 'จอมสลับร่าง', power: 'สลับที่ทันใจ', motif: 'trickster', palette: ['#2dd4bf', '#f472b6', '#042f2e'], desc: '[เลือกใช้ได้ 1 ครั้ง/รอบ] เปิดป๊อปอัปเลือกสลับตำแหน่งช่องกับผู้นำ' },
+  { id: 'genius', name: 'อัจฉริยะ', power: 'คำนวณล่วงหน้า', motif: 'wizard', palette: ['#818cf8', '#34d399', '#1e1b4b'], desc: '[เลือกใช้ได้ 1 ครั้ง/รอบ] เปิดป๊อปอัปทายเลขเต๋า ลุ้น +1 แต้ม' },
   { id: 'gunk', name: 'ก้อนเมือกหนืด', power: 'เมือกเหนียวหนึบ', motif: 'creature', palette: ['#4ade80', '#a3e635', '#052e16'], desc: '[โกลบอล] คู่แข่งที่เดินผ่านช่องของฉันถูกลด 1 ช่อง' },
   { id: 'hare', name: 'กระต่ายผู้หยิ่งผยอง', power: 'ประมาทเกินไป', motif: 'creature', palette: ['#f8fafc', '#fb7185', '#1e293b'], desc: 'ได้ +2 เดินหลัก แต่ถ้านำเดี่ยวหน้าสุดจะงีบหลับ 1 เทิร์น' },
   { id: 'heckler', name: 'นักแซวข้างสนาม', power: 'สมน้ำหน้าฮ่าๆ', motif: 'trickster', palette: ['#f97316', '#fde047', '#291506'], desc: 'เมื่อมีคู่แข่งล้ม ฉันเดินหน้าเพิ่ม +2 ช่องทันที' },
   { id: 'hugebaby', name: 'เด็กยักษ์', power: 'ตัวใหญ่คับซอย', motif: 'royal', palette: ['#fda4af', '#fbbf24', '#2c0b16'], desc: 'ผลักคู่แข่งที่อยู่ช่องเดียวกับฉันถอยหลัง 1 ช่อง' },
-  { id: 'hypnotist', name: 'นักสะกดจิต', power: 'จงเดินมาหาข้า', motif: 'wizard', palette: ['#c084fc', '#38bdf8', '#1f1035'], desc: '[เลือกใช้ได้] เปิดป๊อปอัปเลือกดึงคู่แข่งมาอยู่ช่องเดียวกับฉัน' },
+  { id: 'hypnotist', name: 'นักสะกดจิต', power: 'จงเดินมาหาข้า', motif: 'wizard', palette: ['#c084fc', '#38bdf8', '#1f1035'], desc: '[เลือกใช้ได้ 1 ครั้ง/รอบ] เปิดป๊อปอัปเลือกวาร์ปไปหาผู้นำ' },
   { id: 'inchworm', name: 'หนอนคืบ', power: 'กระดึ๊บช้าๆ', motif: 'creature', palette: ['#84cc16', '#fde047', '#1a2e05'], desc: '[โกลบอล] เมื่อใครทอยได้ 1 ฉันได้โบนัส +1 ช่อง' },
   { id: 'lackey', name: 'ลูกสมุนผู้ซื่อสัตย์', power: 'ยอดเยี่ยมครับนายท่าน', motif: 'runner', palette: ['#94a3b8', '#fbbf24', '#0f172a'], desc: '[โกลบอล] เมื่อคู่แข่งทอยได้ 6 ฉันเดินหน้าเพิ่ม +1 ช่อง' },
   { id: 'leapfrog', name: 'กบกระโดดข้าม', power: 'กระโดดข้ามหัว', motif: 'creature', palette: ['#22c55e', '#bef264', '#052e16'], desc: 'กระโดดข้ามช่องที่มีคนยืนอยู่ได้ +1 ช่องพิเศษ' },
-  { id: 'legs', name: 'ขายาวก้าวไว', power: 'ก้าวยาวสม่ำเสมอ', motif: 'runner', palette: ['#38bdf8', '#f97316', '#0c2d48'], desc: '[เลือกใช้ได้] เปิดป๊อปอัปเลือกเดิน 5 ช่องเลยหรือทอยเต๋า' },
+  { id: 'legs', name: 'ขายาวก้าวไว', power: 'ก้าวยาวสม่ำเสมอ', motif: 'runner', palette: ['#38bdf8', '#f97316', '#0c2d48'], desc: '[เลือกใช้ได้ 1 ครั้ง/รอบ] เปิดป๊อปอัปเลือกเดิน 5 ช่องเลย' },
   { id: 'lovableloser', name: 'ผู้แพ้ที่น่ารัก', power: 'น่าสงสารจัง', motif: 'royal', palette: ['#f472b6', '#fde047', '#2e1024'], desc: 'เริ่มเทิร์นโดยอยู่อันดับสุดท้ายคนเดียว รับ +1 แต้มทันที' },
-  { id: 'magician', name: 'นักมายากล', power: 'กลเสกแต้มเต๋า', motif: 'wizard', palette: ['#a855f7', '#f8fafc', '#18102b'], desc: '[เลือกใช้ได้] หลังทอยเต๋า เปิดป๊อปอัปเลือกทอยใหม่ได้ 1 ครั้ง' },
+  { id: 'magician', name: 'นักมายากล', power: 'กลเสกแต้มเต๋า', motif: 'wizard', palette: ['#a855f7', '#f8fafc', '#18102b'], desc: '[เลือกใช้ได้ 1 ครั้ง/รอบ] หลังทอยเต๋า เปิดป๊อปอัปเลือกทอยใหม่ได้' },
   { id: 'mastermind', name: 'จอมบงการ', power: 'รู้ทันทุกอย่าง', motif: 'wizard', palette: ['#64748b', '#f59e0b', '#0f172a'], desc: 'ได้โบนัส +1 แต้มเมื่อผ่านช่อง 15' },
   { id: 'mouth', name: 'ปากเขมือบ', power: 'งั่มคำเดียวหาย!', motif: 'creature', palette: ['#f43f5e', '#fff1f2', '#2b0712'], desc: 'เมื่อหยุดช่องเดียวกับคู่แข่ง ส่งคู่แข่งถอยหลัง 3 ช่อง!' },
   { id: 'partyanimal', name: 'สายปาร์ตี้', power: 'แรงดึงดูดปาร์ตี้', motif: 'trickster', palette: ['#f59e0b', '#ec4899', '#271224'], desc: 'ได้ +1 เดินหลักต่อคู่แข่งที่อยู่ร่วมช่องเดียวกับฉัน' },
-  { id: 'rocketscientist', name: 'นักวิทย์จรวด', power: 'จุดระเบิดท่อไอพ่น!', motif: 'rocket', palette: ['#ef4444', '#fbbf24', '#1f0d0d'], desc: '[เลือกใช้ได้] หลังทอยเต๋า เปิดป๊อปอัปเลือกคูณ 2 ระยะเดิน (แล้วล้ม)' },
+  { id: 'rocketscientist', name: 'นักวิทย์จรวด', power: 'จุดระเบิดท่อไอพ่น!', motif: 'rocket', palette: ['#ef4444', '#fbbf24', '#1f0d0d'], desc: '[เลือกใช้ได้ 1 ครั้ง/รอบ] หลังทอยเต๋า เลือกคูณ 2 ระยะเดิน (แล้วล้ม)' },
   { id: 'romantic', name: 'คนคลั่งรัก', power: 'จุ๊บๆ หวานแหวว', motif: 'runner', palette: ['#fb7185', '#fde047', '#330c18'], desc: 'เมื่อมีคู่แข่งอยู่ร่วมช่องเดียวกัน ฉันได้ +2 เดินหลัก' },
   { id: 'scoocher', name: 'จอมกระดึ๊บ', power: 'เนียนตามน้ำ', motif: 'vehicle', palette: ['#38bdf8', '#fbbf24', '#0b253a'], desc: '[โกลบอล] ได้โบนัส +1 เดินหลักเมื่อทอยได้เลขคู่' },
   { id: 'sisyphus', name: 'ซิซีฟัสเข็นหิน', power: 'หินกลิ้งทับ', motif: 'runner', palette: ['#78716c', '#fbbf24', '#1c1917'], desc: 'เริ่มแข่งพร้อม +4 แต้ม แต่ถ้าทอยได้ 6 ถอยกลับ 3 ช่องและเสีย 1 แต้ม' },
   { id: 'skipper', name: 'กัปตันลัดคิว', power: 'ขอแซงคิวหน่อย', motif: 'vehicle', palette: ['#0ea5e9', '#fef08a', '#082f49'], desc: '[โกลบอล] ทอยได้ 1 ได้โบนัสพุ่งเพิ่ม +2 ช่อง' },
   { id: 'stickler', name: 'คนเจ้าระเบียบ', power: 'ต้องเป๊ะตามกฎ', motif: 'runner', palette: ['#6366f1', '#fbbf24', '#17194a'], desc: 'ทอยได้เลขคู่รับโบนัส +1 แต้มเมื่อหยุดช่องพิเศษ' },
   { id: 'suckerfish', name: 'ปลาเหาฉลาม', power: 'เกาะติดไปด้วยคน', motif: 'creature', palette: ['#06b6d4', '#fde047', '#083344'], desc: 'เกาะตามผู้นำหน้าสุดเพิ่ม +1 เดินหลัก' },
-  { id: 'thirdwheel', name: 'ก้างขวางคอ', power: 'ขอแจมด้วยคนสิ', motif: 'vehicle', palette: ['#eab308', '#a855f7', '#261836'], desc: '[เลือกใช้ได้] เปิดป๊อปอัปเลือกวาร์ปไปหาผู้นำหน้าสุดได้' },
+  { id: 'thirdwheel', name: 'ก้างขวางคอ', power: 'ขอแจมด้วยคนสิ', motif: 'vehicle', palette: ['#eab308', '#a855f7', '#261836'], desc: '[เลือกใช้ได้ 1 ครั้ง/รอบ] เปิดป๊อปอัปเลือกวาร์ปไปหาผู้นำหน้าสุดได้' },
   { id: 'twin', name: 'ฝาแฝด', power: 'ลงแข่งซ้ำสอง', motif: 'runner', palette: ['#ec4899', '#38bdf8', '#291126'], desc: 'จบสนามแล้วกลับขึ้นมือเพื่อลงแข่งซ้ำได้อีก 1 ครั้ง' }
 ];
 
@@ -892,10 +927,10 @@ const SECOND_WIND_36_RACERS = [
   { id: 'flexomancer', name: 'จอมเวทย์ยืดหยุ่น', power: 'พลิกแพลงตามเต๋า', motif: 'wizard', palette: ['#2dd4bf', '#fbbf24', '#06282b'], desc: 'ทอยได้ 1 เดิน 7 / ทอยได้ 4 ได้ +1 แต้ม / ทอยได้ 5 เดินเพิ่ม +2' },
   { id: 'grudgematch', name: 'คู่แค้นท้าชน', power: 'แต้มซ้ำเดินตาม!', motif: 'runner', palette: ['#ef4444', '#fde047', '#2b0a0a'], desc: 'ทอยได้แต้มเดียวกับที่ทอยครั้งก่อนได้ +2 เดินหลัก' },
   { id: 'tummytime', name: 'คว่ำพุงไถล', power: 'ล้มแล้วพุ่งแรง', motif: 'trickster', palette: ['#fbbf24', '#34d399', '#1e293b'], desc: 'ตอนล้มอยู่จะไถลเดินหน้า +3 ช่องแทนข้ามเทิร์น!' },
-  { id: 'twinflame', name: 'เปลวไฟแฝด', power: 'วาปหาคู่เป้าหมาย', motif: 'wizard', palette: ['#f97316', '#fef08a', '#2c1206'], desc: '[เลือกใช้ได้] เปิดป๊อปอัปเลือกวาร์ปไปอยู่ช่องเดียวกับผู้นำ' },
+  { id: 'twinflame', name: 'เปลวไฟแฝด', power: 'วาปหาคู่เป้าหมาย', motif: 'wizard', palette: ['#f97316', '#fef08a', '#2c1206'], desc: '[เลือกใช้ได้ 1 ครั้ง/รอบ] เปิดป๊อปอัปเลือกวาร์ปไปอยู่ช่องเดียวกับผู้นำ' },
   { id: 'terminalvelocity', name: 'ความเร็วเกินต้าน', power: 'แต้มเยอะยิ่งไว', motif: 'rocket', palette: ['#38bdf8', '#f472b6', '#0c243b'], desc: 'ได้ +1 เดินหลักต่อทุก 2 คะแนนที่มี' },
   { id: 'stunner', name: 'จอมสตั๊น', power: 'ห้ามขยับแรง', motif: 'wizard', palette: ['#facc15', '#60a5fa', '#1e293b'], desc: '[โกลบอล] ทอยได้เลขคู่ลดคู่แข่งที่อยู่ข้างหน้า 1 ช่อง' },
-  { id: 'switcharoo', name: 'จอมสลับตัว', power: 'สลับนักวิ่งกันเลย', motif: 'trickster', palette: ['#10b981', '#fbbf24', '#052e22'], desc: '[เลือกใช้ได้] เปิดป๊อปอัปเลือกสลับตำแหน่งกับคู่แข่ง' },
+  { id: 'switcharoo', name: 'จอมสลับตัว', power: 'สลับนักวิ่งกันเลย', motif: 'trickster', palette: ['#10b981', '#fbbf24', '#052e22'], desc: '[เลือกใช้ได้ 1 ครั้ง/รอบ] เปิดป๊อปอัปเลือกสลับตำแหน่งกับคู่แข่ง' },
   { id: 'icarus', name: 'อิคารัสปีกขี้ผึ้ง', power: 'ระวังทอยได้ 6!', motif: 'creature', palette: ['#fde047', '#ef4444', '#291d07'], desc: 'บินเร็ว +2 ช่อง แต่ถ้าทอยได้ 6 ปีกจะละลายและล้มคว่ำ' },
   { id: 'walrus', name: 'วอลรัสจอมพลัง', power: 'ดันกระเด็น', motif: 'creature', palette: ['#94a3b8', '#38bdf8', '#1e293b'], desc: 'หยุดช่องเดียวกับคู่แข่ง ดันคู่แข่งถอยหลัง 2 ช่อง' },
   { id: 'stepdad', name: 'คุณพ่อบุญธรรม', power: 'ดูแลลูกทีม', motif: 'runner', palette: ['#60a5fa', '#fbbf24', '#172554'], desc: 'ได้ +1 แต้มเมื่อเดินถึงครึ่งทาง (ช่อง 15)' },
@@ -904,7 +939,7 @@ const SECOND_WIND_36_RACERS = [
   { id: 'acrobat', name: 'นักกายกรรม', power: 'ตีลังกาข้ามสิ่งกีดขวาง', motif: 'runner', palette: ['#f472b6', '#fde047', '#2e1024'], desc: 'ไม่ล้มจากช่องล้ม/หิน และเดินผ่านช่องล้มได้ +1 ช่อง' },
   { id: 'phantom', name: 'ภูตพราย', power: 'ทะลุผ่านร่าง', motif: 'wizard', palette: ['#e2e8f0', '#818cf8', '#1e1b4b'], desc: 'ไม่ติดกับดักล้มทุกชนิดบนสนาม' },
   { id: 'brawler', name: 'นักมวยหมัดหนัก', power: 'หมัดฮุคส่งกลับ', motif: 'runner', palette: ['#ef4444', '#fbbf24', '#2a0909'], desc: 'หยุดช่องเดียวกับคู่แข่ง ส่งถอย 2 ช่องและรับ +1 แต้ม' },
-  { id: 'timekeeper', name: 'ผู้คุมเวลา', power: 'ย้อนเวลาเดิน', motif: 'wizard', palette: ['#fbbf24', '#38bdf8', '#1e293b'], desc: '[เลือกใช้ได้] หลังทอยเต๋า เปิดป๊อปอัปเลือกทอยซ้ำได้ 1 ครั้ง' },
+  { id: 'timekeeper', name: 'ผู้คุมเวลา', power: 'ย้อนเวลาเดิน', motif: 'wizard', palette: ['#fbbf24', '#38bdf8', '#1e293b'], desc: '[เลือกใช้ได้ 1 ครั้ง/รอบ] หลังทอยเต๋า เปิดป๊อปอัปเลือกทอยซ้ำได้' },
   { id: 'jester', name: 'ตัวตลกคณะละคร', power: 'สร้างเสียงหัวเราะ', motif: 'trickster', palette: ['#ec4899', '#facc15', '#2d0f22'], desc: 'เมื่อมีใครล้ม ฉันเดินหน้าเพิ่ม +1 ช่องทันที' },
   { id: 'dragon', name: 'มังกรพ่นไฟ', power: 'พ่นไฟไล่คู่แข่ง', motif: 'creature', palette: ['#ef4444', '#fb923c', '#2c0c06'], desc: '[โกลบอล] พ่นไฟไล่คู่แข่งข้างหน้าถอย 1 ช่อง' },
   { id: 'mermaid', name: 'นางเงือก', power: 'เสียงเพลงสะกด', motif: 'creature', palette: ['#2dd4bf', '#f472b6', '#042f2e'], desc: 'รับ +1 แต้มเมื่อหยุดช่องดาวหรือช่องพลิกเกม' },
@@ -938,25 +973,42 @@ const RACE_REWARDS = [
 ];
 
 const ROUND_THEMES = [
-  { name: 'สนามสีรุ้งเร่งสปีด', pattern: ['boost', 'star', 'turbo', 'twist', 'trip'] },
-  { name: 'สนามพายุเทอร์โบ', pattern: ['turbo', 'star', 'trip', 'boost', 'twist'] },
-  { name: 'สนามขุมทรัพย์พลิกเกม', pattern: ['twist', 'boost', 'star', 'back', 'turbo'] },
-  { name: 'สนามชิงชัยรอบชิงชนะเลิศ', pattern: ['star', 'turbo', 'twist', 'boost', 'trip'] }
+  { name: 'สนามสีรุ้งเร่งสปีด' },
+  { name: 'สนามพายุเทอร์โบ' },
+  { name: 'สนามขุมทรัพย์พลิกเกม' },
+  { name: 'สนามชิงชัยรอบชิงชนะเลิศ' }
 ];
 
-function buildEverySlotSpecialTrack(roundNum) {
-  const theme = ROUND_THEMES[(roundNum - 1) % ROUND_THEMES.length];
-  return Array.from({ length: 31 }, (_, idx) => {
+/* สุ่มกระจายช่องพิเศษแยกในแต่ละรอบ (ไม่พิเศษทุกช่องแล้ว) */
+function buildRandomizedTrack(roundNum) {
+  const slots = Array.from({ length: 31 }, (_, idx) => {
     if (idx === 0) return { index: 0, type: 'start', label: 'START', cls: 'tile-turbo', val: 0 };
     if (idx === 30) return { index: 30, type: 'finish', label: 'เส้นชัย', cls: 'tile-finish', val: 0 };
-    const kind = theme.pattern[(idx - 1) % theme.pattern.length];
-    if (kind === 'star') return { index: idx, type: 'star', label: 'ดาว +1 แต้ม', cls: 'tile-star', val: 1 };
-    if (kind === 'boost') return { index: idx, type: 'boost', label: 'พุ่ง +2 ช่อง', cls: 'tile-boost', val: 2 };
-    if (kind === 'turbo') return { index: idx, type: 'turbo', label: 'เทอร์โบ +1', cls: 'tile-turbo', val: 1 };
-    if (kind === 'twist') return { index: idx, type: 'twist', label: 'พลิกเกม!', cls: 'tile-twist', val: 1 };
-    if (kind === 'back') return { index: idx, type: 'back', label: 'ย้อน -1 ช่อง', cls: 'tile-back', val: -1 };
-    return { index: idx, type: 'trip', label: 'ทางขรุขระ', cls: 'tile-trip', val: 0 };
+    return { index: idx, type: 'normal', label: 'ช่องปกติ', cls: 'tile-normal', val: 0 };
   });
+
+  const specialPool = [
+    { type: 'star', label: 'ดาว +1 แต้ม', cls: 'tile-star', val: 1 },
+    { type: 'star', label: 'ดาว +1 แต้ม', cls: 'tile-star', val: 1 },
+    { type: 'boost', label: 'พุ่ง +2 ช่อง', cls: 'tile-boost', val: 2 },
+    { type: 'boost', label: 'พุ่ง +2 ช่อง', cls: 'tile-boost', val: 2 },
+    { type: 'turbo', label: 'เทอร์โบ +1', cls: 'tile-turbo', val: 1 },
+    { type: 'twist', label: 'พลิกเกม!', cls: 'tile-twist', val: 1 },
+    { type: 'twist', label: 'พลิกเกม!', cls: 'tile-twist', val: 1 },
+    { type: 'twist', label: 'พลิกเกม!', cls: 'tile-twist', val: 1 },
+    { type: 'trip', label: 'ทางขรุขระ', cls: 'tile-trip', val: 0 },
+    { type: 'trip', label: 'ทางขรุขระ', cls: 'tile-trip', val: 0 },
+    { type: 'back', label: 'ย้อน -1 ช่อง', cls: 'tile-back', val: -1 }
+  ];
+
+  // สุ่มตำแหน่ง 11 ช่องจากช่อง 2..29
+  const candidateIndices = Array.from({ length: 28 }, (_, i) => i + 2).sort(() => Math.random() - 0.5);
+  specialPool.forEach((sp, i) => {
+    const slotIdx = candidateIndices[i];
+    slots[slotIdx] = { index: slotIdx, ...sp };
+  });
+
+  return slots;
 }
 
 let game = {
@@ -983,6 +1035,7 @@ let game = {
   prevRoll: null,
   pendingRollData: null,
   popupData: null,
+  twistPopupData: null,
   logs: []
 };
 
@@ -1152,9 +1205,10 @@ function maybeRunBotDraft() {
 
 function startRacePick(raceNum) {
   game.raceNum = raceNum;
-  game.trackSlots = buildEverySlotSpecialTrack(raceNum);
+  game.trackSlots = buildRandomizedTrack(raceNum);
   game.phase = 'pick';
   game.popupData = null;
+  game.twistPopupData = null;
   game.pendingRollData = null;
   selectedCardId = null;
 
@@ -1208,13 +1262,14 @@ function beginRace() {
   game.prevRoll = null;
   game.pendingRollData = null;
   game.popupData = null;
-  game.trackSlots = buildEverySlotSpecialTrack(game.raceNum);
+  game.twistPopupData = null;
+  game.trackSlots = buildRandomizedTrack(game.raceNum);
   game.activeTwist = TWIST_CARDS[Math.floor(Math.random() * TWIST_CARDS.length)];
   game.logs = [];
 
   const theme = ROUND_THEMES[(game.raceNum - 1) % ROUND_THEMES.length];
-  addGameLog(`เริ่มแข่งขันสนามที่ ${game.raceNum}/4 (${theme.name})!`, 'win');
-  addGameLog(`การ์ดพลิกเกม: [${game.activeTwist.code}] ${game.activeTwist.name} — ${game.activeTwist.effect}`, 'power');
+  addGameLog(`เริ่มแข่งขันสนามที่ ${game.raceNum}/4 (${theme.name}) — สุ่มช่องพิเศษใหม่ประจำรอบแล้ว!`, 'win');
+  addGameLog(`การ์ดพลิกเกมประจำสนาม: [${game.activeTwist.code}] ${game.activeTwist.name} — ${game.activeTwist.effect}`, 'power');
 
   game.racers = game.players.map(p => {
     const def = getRacerById(p.pickedRacerId);
@@ -1228,7 +1283,8 @@ function beginRace() {
 
     return {
       playerId: p.id, playerName: p.name, color: p.color, isBot: p.isBot,
-      racerId: def.id, pos: 0, tripped: false, finished: false, rank: 0, rerollUsed: false
+      racerId: def.id, pos: 0, tripped: false, finished: false, rank: 0,
+      choiceUsedThisRound: false
     };
   });
 
@@ -1256,10 +1312,42 @@ function canPlayerAct(r) {
   return game.mode === 'local' || r.playerId === game.myId;
 }
 
-/* ขั้นตอนที่ 1 ของเทิร์น: เริ่มเทิร์นและรอทอยเต๋า */
+/* คลิกนักวิ่งบนสนามเพื่อเปิดดูความสามารถ */
+function inspectRacerOnField(playerId) {
+  const r = game.racers.find(x => x.playerId === playerId);
+  if (!r) return;
+  const def = getRacerById(r.racerId);
+  const usageNote = isChoiceAbility(def.id)
+    ? (r.choiceUsedThisRound ? 'ใช้สกิลเลือกใช้ไปแล้วในรอบนี้ (0/1)' : 'ยังไม่ได้ใช้สกิลเลือกใช้ในรอบนี้ (1/1)')
+    : 'ทำงานอัตโนมัติตามเงื่อนไข';
+
+  byId('inspectRacerBody').innerHTML = `
+    <div class="char-card-big" style="border:none;">
+      ${renderCharacterArt(def)}
+      <div class="char-card-body">
+        <div style="font-size:0.8rem; color:#fde047; font-weight:700;">ผู้เล่น: ${r.playerName} • ช่องปัจจุบัน: #${r.pos}</div>
+        <div class="char-name">${def.name}</div>
+        <div style="display:flex; gap:6px; flex-wrap:wrap;">
+          <span class="char-power-badge">${def.power}</span>
+          ${renderModeBadge(def.id)}
+        </div>
+        <div class="char-desc">${def.desc}</div>
+        <div style="margin-top:6px; font-size:0.8rem; font-weight:700; color:#7dd3fc;">สถานะสกิล: ${usageNote}</div>
+      </div>
+    </div>
+  `;
+  byId('inspectRacerModal').classList.remove('hidden');
+}
+
+function closeInspectModal() {
+  byId('inspectRacerModal').classList.add('hidden');
+}
+
+/* Step 1: เริ่มเทิร์นและรอทอยเต๋า */
 function startNextTurn() {
   if (game.phase !== 'race') return;
   game.popupData = null;
+  game.twistPopupData = null;
   game.pendingRollData = null;
   game.turnStep = 'ROLL_DICE';
 
@@ -1269,7 +1357,6 @@ function startNextTurn() {
     return;
   }
 
-  r.rerollUsed = false;
   const def = getRacerById(r.racerId);
   const playerObj = game.players.find(p => p.id === r.playerId);
 
@@ -1320,7 +1407,7 @@ function startNextTurn() {
   }
 }
 
-/* Step 1: ทอยลูกเต๋า -> เข้าสู่ Step 2 พิจารณาสกิลและโกลบอลพาสซีฟ */
+/* Step 1 -> 2: ทอยลูกเต๋า */
 function executeRollDice() {
   if (game.isAnimating || game.phase !== 'race' || game.turnStep !== 'ROLL_DICE') return;
   const r = currentTurnRacer();
@@ -1351,7 +1438,7 @@ function executeRollDice() {
   }, 140);
 }
 
-/* Step 2: พิจารณาสกิลของตัวผู้เล่น + โกลบอลพาสซีฟของทุกคนในสนาม */
+/* Step 2: พิจารณาสกิล & โกลบอลพาสซีฟ -> เปิด Popup หากยังไม่ได้ใช้สิทธิ์ 1 ครั้ง/รอบ */
 function considerSkillsAndGlobalPassives(r, finalDie) {
   if (game.phase !== 'race') return;
   const def = getRacerById(r.racerId);
@@ -1360,9 +1447,9 @@ function considerSkillsAndGlobalPassives(r, finalDie) {
   let bonusPoints = 0;
   let forceTrip = false;
 
-  addGameLog(`กำลังพิจารณาสกิลของ [${def.name}] และโกลบอลพาสซีฟ (แต้มเต๋า ${finalDie})...`, 'power');
+  addGameLog(`พิจารณาสกิล [${def.name}] และโกลบอลพาสซีฟ (แต้มเต๋า ${finalDie})...`, 'power');
 
-  // 2A. โกลบอลพาสซีฟจากผู้เล่นอื่นในสนาม
+  // โกลบอลพาสซีฟ
   game.racers.forEach(other => {
     if (other.playerId === r.playerId || other.finished) return;
     const oDef = getRacerById(other.racerId);
@@ -1372,39 +1459,39 @@ function considerSkillsAndGlobalPassives(r, finalDie) {
     }
     if (oDef.id === 'inchworm' && finalDie === 1) {
       other.pos = Math.min(30, other.pos + 1);
-      addGameLog(`[โกลบอลพาสซีฟ] หนอนคืบ (${other.playerName}) ได้เดินเพิ่ม +1 ช่องเมื่อมีคนทอยได้ 1!`, 'power');
+      addGameLog(`[โกลบอลพาสซีฟ] หนอนคืบ (${other.playerName}) ได้เดินเพิ่ม +1 ช่อง!`, 'power');
     }
     if (oDef.id === 'lackey' && finalDie === 6) {
       other.pos = Math.min(30, other.pos + 1);
-      addGameLog(`[โกลบอลพาสซีฟ] ลูกสมุน (${other.playerName}) ได้เดินเพิ่ม +1 ช่องเมื่อมีคนทอยได้ 6!`, 'power');
+      addGameLog(`[โกลบอลพาสซีฟ] ลูกสมุน (${other.playerName}) ได้เดินเพิ่ม +1 ช่อง!`, 'power');
     }
     if (oDef.id === 'gremlin' && (finalDie === 4 || finalDie === 5)) {
       steps = Math.max(-2, steps - 1);
-      addGameLog(`[โกลบอลพาสซีฟ] เกรนลิน (${other.playerName}) ป่วนระยะเดินลดลง 1 ช่อง!`, 'power');
+      addGameLog(`[โกลบอลพาสซีฟ] เกรนลิน (${other.playerName}) ลดระยะเดิน 1 ช่อง!`, 'power');
     }
     if (oDef.id === 'stunner' && finalDie % 2 === 0 && other.pos > r.pos) {
       other.pos = Math.max(0, other.pos - 1);
-      addGameLog(`[โกลบอลพาสซีฟ] จอมสตั๊น (${other.playerName}) สตั๊นให้คู่แข่งข้างหน้าถอย 1 ช่อง!`, 'power');
+      addGameLog(`[โกลบอลพาสซีฟ] จอมสตั๊น (${other.playerName}) สตั๊นคู่แข่งข้างหน้าถอย 1 ช่อง!`, 'power');
     }
     if (oDef.id === 'scoocher' && finalDie % 2 === 0) {
       other.pos = Math.min(30, other.pos + 1);
-      addGameLog(`[โกลบอลพาสซีฟ] จอมกระดึ๊บ (${other.playerName}) กระดึ๊บเดินหน้า +1 ช่อง!`, 'power');
+      addGameLog(`[โกลบอลพาสซีฟ] จอมกระดึ๊บ (${other.playerName}) เดินหน้า +1 ช่อง!`, 'power');
     }
     if (oDef.id === 'skipper' && finalDie === 1) {
       other.pos = Math.min(30, other.pos + 2);
-      addGameLog(`[โกลบอลพาสซีฟ] กัปตันลัดคิว (${other.playerName}) พุ่งแซงเพิ่ม +2 ช่อง!`, 'power');
+      addGameLog(`[โกลบอลพาสซีฟ] กัปตันลัดคิว (${other.playerName}) พุ่งแซง +2 ช่อง!`, 'power');
     }
     if (oDef.id === 'cheerleader') {
       const minPos = Math.min(...game.racers.filter(x => !x.finished).map(x => x.pos));
       if (r.pos === minPos) {
         steps += 2;
         other.pos = Math.min(30, other.pos + 1);
-        addGameLog(`[โกลบอลพาสซีฟ] เชียร์ลีดเดอร์ (${other.playerName}) เชียร์ผู้ตามหลังสุด +2 ช่อง!`, 'power');
+        addGameLog(`[โกลบอลพาสซีฟ] เชียร์ลีดเดอร์ (${other.playerName}) ดันผู้ตามหลังสุด +2 ช่อง!`, 'power');
       }
     }
   });
 
-  // 2B. สกิลอัตโนมัติตามเงื่อนไขของผู้เล่นปัจจุบัน
+  // สกิลอัตโนมัติตามเงื่อนไข
   if (def.id === 'hare' || def.id === 'icarus' || def.id === 'hogknight') steps += 2;
   if (def.id === 'blimp') steps += (r.pos < 16 ? 3 : -1);
   if (def.id === 'sprinter' && r.pos < 15) steps += 2;
@@ -1456,28 +1543,30 @@ function considerSkillsAndGlobalPassives(r, finalDie) {
     forceTrip
   };
 
-  // 2C. ตรวจว่ามีสกิลที่สามารถเลือกใช้ได้ (Choice Popup) หรือไม่
+  // สกิลที่เลือกใช้ได้ (จำกัด 1 ครั้งต่อรอบสนามเท่านั้น)
   const choiceOptions = [];
-  if (def.id === 'alchemist' && (finalDie === 1 || finalDie === 2)) {
-    choiceOptions.push({ key: 'alchemist_4', label: 'ใช้สกิลแปรธาตุ: เดิน 4 ช่องแทน' });
-  }
-  if (def.id === 'rocketscientist' && !forceTrip) {
-    choiceOptions.push({ key: 'rocket_2x', label: `ใช้สกิลจรวด: คูณ 2 เป็น ${steps * 2} ช่อง (หลังเดินล้ม)` });
-  }
-  if ((def.id === 'timekeeper' || def.id === 'magician') && !r.rerollUsed) {
-    choiceOptions.push({ key: 'reroll', label: 'ใช้สกิลย้อนเวลา/มายากล: ทอยลูกเต๋าซ้ำ' });
-  }
-  if (def.id === 'legs') {
-    choiceOptions.push({ key: 'legs_5', label: 'ใช้สกิลขายาว: เดิน 5 ช่องเลย' });
-  }
-  if (def.id === 'flipflop' || def.id === 'switcharoo') {
-    choiceOptions.push({ key: 'swap_pos', label: 'ใช้สกิลสลับที่: สลับตำแหน่งกับผู้นำ' });
-  }
-  if (def.id === 'hypnotist' || def.id === 'thirdwheel' || def.id === 'twinflame') {
-    choiceOptions.push({ key: 'warp_leader', label: 'ใช้สกิลวาร์ป: วาร์ปไปหาผู้นำก่อนเดิน' });
-  }
-  if (def.id === 'genius') {
-    choiceOptions.push({ key: 'genius_lucky', label: 'ใช้สกิลอัจฉริยะ: ลุ้นโบนัส +1 แต้มทันที' });
+  if (!r.choiceUsedThisRound) {
+    if (def.id === 'alchemist' && (finalDie === 1 || finalDie === 2)) {
+      choiceOptions.push({ key: 'alchemist_4', label: 'ใช้สกิลแปรธาตุ: เดิน 4 ช่องแทน (1 ครั้ง/รอบ)' });
+    }
+    if (def.id === 'rocketscientist' && !forceTrip) {
+      choiceOptions.push({ key: 'rocket_2x', label: `ใช้สกิลจรวด: คูณ 2 เป็น ${steps * 2} ช่อง (1 ครั้ง/รอบ)` });
+    }
+    if (def.id === 'timekeeper' || def.id === 'magician') {
+      choiceOptions.push({ key: 'reroll', label: 'ใช้สกิลทอยลูกเต๋าซ้ำ (1 ครั้ง/รอบ)' });
+    }
+    if (def.id === 'legs') {
+      choiceOptions.push({ key: 'legs_5', label: 'ใช้สกิลขายาว: เดิน 5 ช่องเลย (1 ครั้ง/รอบ)' });
+    }
+    if (def.id === 'flipflop' || def.id === 'switcharoo') {
+      choiceOptions.push({ key: 'swap_pos', label: 'ใช้สกิลสลับที่กับผู้นำ (1 ครั้ง/รอบ)' });
+    }
+    if (def.id === 'hypnotist' || def.id === 'thirdwheel' || def.id === 'twinflame') {
+      choiceOptions.push({ key: 'warp_leader', label: 'ใช้สกิลวาร์ปไปหาผู้นำ (1 ครั้ง/รอบ)' });
+    }
+    if (def.id === 'genius') {
+      choiceOptions.push({ key: 'genius_lucky', label: 'ใช้สกิลอัจฉริยะลุ้น +1 แต้ม (1 ครั้ง/รอบ)' });
+    }
   }
 
   if (choiceOptions.length > 0) {
@@ -1501,7 +1590,7 @@ function considerSkillsAndGlobalPassives(r, finalDie) {
   proceedToMoveStep(r, steps, forceTrip);
 }
 
-/* Step 3: จัดการคำตอบจาก Popup เลือกใช้สกิล */
+/* Step 3: จัดการคำตอบจาก Popup เลือกใช้สกิล (บันทึกว่าใช้สิทธิ์ 1 ครั้ง/รอบแล้ว) */
 function resolveSkillPopupChoice(choiceKey) {
   if (!game.popupData || !game.pendingRollData) return;
   const r = currentTurnRacer();
@@ -1512,10 +1601,13 @@ function resolveSkillPopupChoice(choiceKey) {
   game.popupData = null;
   game.pendingRollData = null;
 
+  if (choiceKey !== 'skip') {
+    r.choiceUsedThisRound = true;
+  }
+
   if (choiceKey === 'reroll') {
-    r.rerollUsed = true;
     game.turnStep = 'ROLL_DICE';
-    addGameLog(`${r.playerName} เลือกใช้สกิลทอยลูกเต๋าซ้ำ!`, 'power');
+    addGameLog(`${r.playerName} ใช้สิทธิ์สกิลทอยลูกเต๋าซ้ำ (1/1 ของรอบนี้)!`, 'power');
     saveRoomState();
     setTimeout(() => executeRollDice(), 700);
     return;
@@ -1526,43 +1618,43 @@ function resolveSkillPopupChoice(choiceKey) {
 
   if (choiceKey === 'alchemist_4') {
     finalSteps = 4;
-    addGameLog(`${r.playerName} เลือกใช้สกิลแปรธาตุ เดิน 4 ช่อง!`, 'power');
+    addGameLog(`${r.playerName} ใช้สิทธิ์สกิลแปรธาตุ เดิน 4 ช่อง!`, 'power');
   } else if (choiceKey === 'rocket_2x') {
     finalSteps = pending.steps * 2;
     forceTrip = true;
-    addGameLog(`${r.playerName} เลือกใช้สกิลจรวด คูณ 2 เป็น ${finalSteps} ช่อง (แล้วล้ม)!`, 'power');
+    addGameLog(`${r.playerName} ใช้สิทธิ์สกิลจรวด คูณ 2 เป็น ${finalSteps} ช่อง (แล้วล้ม)!`, 'power');
   } else if (choiceKey === 'legs_5') {
     finalSteps = 5;
-    addGameLog(`${r.playerName} เลือกใช้สกิลขายาว เดิน 5 ช่อง!`, 'power');
+    addGameLog(`${r.playerName} ใช้สิทธิ์สกิลขายาว เดิน 5 ช่อง!`, 'power');
   } else if (choiceKey === 'swap_pos') {
     const target = [...game.racers].filter(x => x.playerId !== r.playerId && !x.finished).sort((a, b) => b.pos - a.pos)[0];
     if (target) {
       const tmp = r.pos;
       r.pos = target.pos;
       target.pos = tmp;
-      addGameLog(`${r.playerName} สลับตำแหน่งกับ ${target.playerName} ที่ช่อง ${r.pos}!`, 'power');
+      addGameLog(`${r.playerName} ใช้สิทธิ์สลับตำแหน่งกับ ${target.playerName} ที่ช่อง ${r.pos}!`, 'power');
     }
   } else if (choiceKey === 'warp_leader') {
     const leader = [...game.racers].filter(x => !x.finished).sort((a, b) => b.pos - a.pos)[0];
     if (leader && leader.playerId !== r.playerId) {
       r.pos = leader.pos;
-      addGameLog(`${r.playerName} วาร์ปไปอยู่ช่องเดียวกับ ${leader.playerName} ที่ช่อง ${r.pos}!`, 'power');
+      addGameLog(`${r.playerName} ใช้สิทธิ์วาร์ปไปอยู่ช่องเดียวกับ ${leader.playerName} ที่ช่อง ${r.pos}!`, 'power');
     }
   } else if (choiceKey === 'genius_lucky') {
     if (Math.random() < 0.5) {
       playerObj.score += 1;
-      addGameLog(`${r.playerName} ใช้สกิลอัจฉริยะทายถูก รับโบนัส +1 แต้ม!`, 'win');
+      addGameLog(`${r.playerName} ใช้สิทธิ์อัจฉริยะทายถูก รับโบนัส +1 แต้ม!`, 'win');
     } else {
-      addGameLog(`${r.playerName} ใช้สกิลอัจฉริยะทายพลาดรอบนี้ เดินตามปกติ`);
+      addGameLog(`${r.playerName} ใช้สิทธิ์อัจฉริยะทายพลาดรอบนี้ เดินตามปกติ`);
     }
   } else {
-    addGameLog(`${r.playerName} เลือกไม่ใช้สกิลเพิ่มเติม เดินตามระยะ ${finalSteps} ช่อง`);
+    addGameLog(`${r.playerName} เลือกเก็บสิทธิ์สกิลไว้ก่อน เดินตามระยะ ${finalSteps} ช่อง`);
   }
 
   proceedToMoveStep(r, finalSteps, forceTrip);
 }
 
-/* Step 4: เคลื่อนที่ทีละก้าว (ความเร็วครึ่งหนึ่งของเดิม) + เอฟเฟกต์ทุกช่อง */
+/* Step 4: เคลื่อนที่ทีละก้าว + เอฟเฟกต์ช่อง */
 function proceedToMoveStep(racer, steps, forceTrip = false) {
   game.turnStep = 'MOVE_STEP';
   game.isAnimating = true;
@@ -1605,7 +1697,6 @@ function walkStepByStep(racer, remainingSteps) {
     return;
   }
 
-  // ความเร็วช้าลงครึ่งหนึ่ง (440ms ต่อ 1 ก้าว)
   setTimeout(() => {
     game.lastHoppedRacerId = null;
     walkStepByStep(racer, remainingSteps - direction);
@@ -1615,6 +1706,7 @@ function walkStepByStep(racer, remainingSteps) {
 function finishTurnAfterSteps(racer) {
   const playerObj = game.players.find(p => p.id === racer.playerId);
   const def = getRacerById(racer.racerId);
+  let openedTwistPopup = false;
 
   if (racer._tripAfterMove) {
     racer._tripAfterMove = false;
@@ -1633,7 +1725,7 @@ function finishTurnAfterSteps(racer) {
     addGameLog(`${racer.playerName} เข้าเส้นชัยอันดับที่ ${racer.rank}! รับ +${pts} แต้ม!`, 'win');
   } else {
     const tile = game.trackSlots[racer.pos];
-    if (tile && tile.index > 0) {
+    if (tile && tile.index > 0 && tile.type !== 'normal') {
       if (tile.type === 'star') {
         const extra = (def.id === 'mermaid') ? 2 : 1;
         playerObj.score += extra;
@@ -1648,9 +1740,42 @@ function finishTurnAfterSteps(racer) {
           addGameLog(`${racer.playerName} เจอกระแสย้อนที่ช่อง #${tile.index} ถอยไปช่อง ${racer.pos}!`, 'power');
         }
       } else if (tile.type === 'twist') {
-        playerObj.score += 1;
-        racer.pos = Math.min(30, racer.pos + 1);
-        addGameLog(`${racer.playerName} กดสวิตช์พลิกเกมที่ช่อง #${tile.index} รับ +1 แต้มและเดินต่อ +1!`, 'power');
+        const ev = TWIST_TILE_EVENTS[Math.floor(Math.random() * TWIST_TILE_EVENTS.length)];
+        if (ev.type === 'points') {
+          playerObj.score += ev.val;
+        } else if (ev.type === 'forward') {
+          racer.pos = Math.min(30, racer.pos + ev.val);
+        } else if (ev.type === 'push_leader_back') {
+          const leader = [...game.racers].filter(x => !x.finished).sort((a, b) => b.pos - a.pos)[0];
+          if (leader && getRacerById(leader.racerId).id !== 'golem') {
+            leader.pos = Math.max(0, leader.pos - ev.val);
+          }
+        } else if (ev.type === 'swap_ahead') {
+          const ahead = game.racers.find(x => x.playerId !== racer.playerId && !x.finished && x.pos > racer.pos);
+          if (ahead) {
+            const tmp = racer.pos;
+            racer.pos = ahead.pos;
+            ahead.pos = tmp;
+          } else {
+            racer.pos = Math.min(30, racer.pos + 2);
+          }
+        } else if (ev.type === 'combo') {
+          playerObj.score += 1;
+          racer.pos = Math.min(30, racer.pos + 1);
+        }
+
+        if (def.id === 'mermaid') playerObj.score += 1;
+
+        openedTwistPopup = true;
+        game.turnStep = 'TWIST_POPUP';
+        game.twistPopupData = {
+          playerId: racer.playerId,
+          playerName: racer.playerName,
+          tileIndex: tile.index,
+          title: ev.title,
+          desc: `${racer.playerName} หยุดที่ช่อง #${tile.index} (พลิกเกม!): ${ev.desc}`
+        };
+        addGameLog(`[ช่องพลิกเกม #${tile.index}] ${racer.playerName} ได้รับผล: ${ev.title} — ${ev.desc}`, 'win');
       } else if (tile.type === 'trip') {
         if (def.id === 'phoenix') {
           racer.pos = Math.min(30, racer.pos + 1);
@@ -1679,13 +1804,35 @@ function finishTurnAfterSteps(racer) {
   }
 
   game.isAnimating = false;
+
+  if (openedTwistPopup) {
+    saveRoomState();
+    if (racer.isBot) {
+      setTimeout(() => acknowledgeTwistTilePopup(), 1400);
+    }
+    return;
+  }
+
   game.turnStep = 'NEXT_TURN';
   saveRoomState();
 
   if (game.finishedCount >= 2) {
-    setTimeout(concludeRace, 1800);
+    setTimeout(concludeRace, 1600);
   } else {
-    setTimeout(advanceTurnIndex, 1200);
+    setTimeout(advanceTurnIndex, 1100);
+  }
+}
+
+function acknowledgeTwistTilePopup() {
+  if (!game.twistPopupData) return;
+  game.twistPopupData = null;
+  game.turnStep = 'NEXT_TURN';
+  saveRoomState();
+
+  if (game.finishedCount >= 2) {
+    setTimeout(concludeRace, 1400);
+  } else {
+    setTimeout(advanceTurnIndex, 900);
   }
 }
 
@@ -1719,7 +1866,7 @@ function concludeRace() {
   } else {
     addGameLog(`จบสนามที่ ${game.raceNum}! เตรียมเลือกนักวิ่งสนามถัดไป...`, 'win');
     saveRoomState();
-    setTimeout(() => startRacePick(game.raceNum + 1), 2200);
+    setTimeout(() => startRacePick(game.raceNum + 1), 2000);
   }
 }
 
@@ -1755,7 +1902,7 @@ function renderLobby() {
 function renderModeBadge(racerId) {
   const parts = [];
   if (isChoiceAbility(racerId)) {
-    parts.push(`<span class="mode-pill mode-choice">ป๊อปอัปเลือกใช้ได้</span>`);
+    parts.push(`<span class="mode-pill mode-choice">เลือกใช้ได้ (1 ครั้ง/รอบ)</span>`);
   } else {
     parts.push(`<span class="mode-pill mode-auto">ทำงานตามเงื่อนไข</span>`);
   }
@@ -1845,26 +1992,25 @@ function renderPick() {
   byId('pickWaitLabel').textContent = me.pickedRacerId ? 'กำลังรอผู้เล่นอื่นเลือกให้ครบ...' : '';
 }
 
-function renderTileHtml(tile, isBridgeTop, isBridgeBottom) {
+function renderTileHtml(tile) {
   const here = game.racers.filter(r => r.pos === tile.index);
-  const bridgeClass = isBridgeTop ? 'bridge-15' : (isBridgeBottom ? 'bridge-16' : '');
 
   return `
-    <div class="tile-cell ${tile.cls || ''} ${bridgeClass}">
+    <div class="tile-cell ${tile.cls || 'tile-normal'}">
       <div class="tile-num">
         <span>#${tile.index}</span>
-        ${isBridgeTop ? '<span style="color:#fef9c3;">↔16</span>' : ''}
-        ${isBridgeBottom ? '<span style="color:#cffafe;">15↔</span>' : ''}
+        ${tile.index === 15 ? '<span style="color:#fde047; font-size:0.72rem;">ครึ่งทาง</span>' : ''}
+        ${tile.index === 30 ? '<span style="color:#fef9c3; font-size:0.72rem;">GOAL</span>' : ''}
       </div>
       <div class="tile-racers">
         ${here.map(r => {
           const def = getRacerById(r.racerId);
           const hopClass = game.lastHoppedRacerId === r.playerId ? 'hopping' : '';
           const tripClass = r.tripped ? 'tripped' : '';
-          return `<span class="runner-pawn ${hopClass} ${tripClass}" style="background:${r.color};" title="${r.playerName}: ${def.name}">${createCharacterCanvasHtml(def, 44, 44, 'pawn-canvas')}</span>`;
+          return `<span class="runner-pawn ${hopClass} ${tripClass}" style="background:${r.color};" onclick="inspectRacerOnField('${r.playerId}')" title="คลิกเพื่อดูสกิลของ ${def.name}">${createCharacterCanvasHtml(def, 52, 52, 'pawn-canvas')}</span>`;
         }).join('')}
       </div>
-      <div class="tile-effect">${tile.label || ''}</div>
+      <div class="tile-effect">${tile.label || 'ช่องปกติ'}</div>
     </div>
   `;
 }
@@ -1887,14 +2033,17 @@ function renderRace() {
     const r = game.racers.find(x => x.playerId === p.id);
     const def = r ? getRacerById(r.racerId) : null;
     const isNow = curRacer && curRacer.playerId === p.id;
+    const skillQuota = def && isChoiceAbility(def.id)
+      ? (r.choiceUsedThisRound ? ' • สกิล 0/1' : ' • สกิล 1/1')
+      : '';
     return `
-      <div class="score-chip ${isNow ? 'turn-now' : ''}" style="border-left:4px solid ${p.color};">
+      <div class="score-chip ${isNow ? 'turn-now' : ''}" style="border-left:4px solid ${p.color}; cursor:pointer;" onclick="inspectRacerOnField('${p.id}')">
         <div style="display:flex; justify-content:space-between;">
           <strong>${p.name}</strong>
           <span style="color:var(--accent-gold); font-weight:800;">${p.score} แต้ม</span>
         </div>
         <div style="font-size:0.8rem; color:#cbd5e1;">
-          ${def ? `${def.name} • ช่อง ${r.pos}` : ''}
+          ${def ? `${def.name} • ช่อง ${r.pos}${skillQuota}` : ''}
           ${r?.tripped ? ' • ล้ม' : ''}
         </div>
       </div>
@@ -1903,21 +2052,25 @@ function renderRace() {
 
   const layout = game.trackSlots && game.trackSlots.length === 31
     ? game.trackSlots
-    : buildEverySlotSpecialTrack(game.raceNum);
-  byId('trackRowTop').innerHTML = layout.slice(1, 16).map((t, i) => renderTileHtml(t, i === 14, false)).join('');
-  byId('trackRowBottom').innerHTML = layout.slice(16, 31).map((t, i) => renderTileHtml(t, false, i === 0)).join('');
+    : buildRandomizedTrack(game.raceNum);
+  byId('boardTrackGrid').innerHTML = layout.slice(1, 31).map(t => renderTileHtml(t)).join('');
 
   if (curRacer) {
     const def = getRacerById(curRacer.racerId);
+    const quotaBadge = isChoiceAbility(def.id)
+      ? `<span class="mode-pill mode-choice">${curRacer.choiceUsedThisRound ? 'ใช้สกิลไปแล้วในรอบนี้ (0/1)' : 'สิทธิ์ใช้สกิลพร้อมใช้งาน (1/1)'}</span>`
+      : '';
+
     byId('turnPlayerLabel').textContent = `${curRacer.playerName} — ${def.name}`;
     byId('activeRacerShowcase').innerHTML = `
-      <div class="char-card-big" style="max-width:360px;">
+      <div class="char-card-big" style="max-width:390px;">
         ${renderCharacterArt(def)}
         <div class="char-card-body">
           <div class="char-name">${def.name}</div>
           <div style="display:flex; gap:6px; flex-wrap:wrap;">
             <span class="char-power-badge">${def.power}</span>
             ${renderModeBadge(def.id)}
+            ${quotaBadge}
           </div>
           <div class="char-desc">${def.desc}</div>
         </div>
@@ -1934,6 +2087,8 @@ function renderRace() {
       btnArea.innerHTML = `<span style="color:#7dd3fc; font-weight:700;">กำลังพิจารณาสกิลและโกลบอลพาสซีฟ...</span>`;
     } else if (game.turnStep === 'CHOICE_POPUP') {
       btnArea.innerHTML = `<span style="color:#e9d5ff; font-weight:700;">เปิดหน้าต่างเลือกใช้สกิลอยู่...</span>`;
+    } else if (game.turnStep === 'TWIST_POPUP') {
+      btnArea.innerHTML = `<span style="color:#fde047; font-weight:700;">แสดงผลเอฟเฟกต์ช่องพลิกเกม...</span>`;
     } else if (game.isAnimating || game.turnStep === 'MOVE_STEP') {
       btnArea.innerHTML = `<span style="color:var(--accent-gold); font-weight:700;">กำลังเคลื่อนที่ทีละก้าว...</span>`;
     } else if (curRacer.isBot) {
@@ -1943,7 +2098,7 @@ function renderRace() {
     }
   }
 
-  // แสดง Popup เลือกใช้สกิลเมื่อถึงขั้น CHOICE_POPUP
+  // Popup 1: เลือกใช้สกิล (1 ครั้ง/รอบ)
   const popupEl = byId('skillChoicePopup');
   if (game.phase === 'race' && game.turnStep === 'CHOICE_POPUP' && game.popupData) {
     const canChoose = canPlayerAct(curRacer) && curRacer.playerId === game.popupData.playerId;
@@ -1953,11 +2108,25 @@ function renderRace() {
       ${(game.popupData.options || []).map(o => `
         <button class="btn-purple" ${canChoose ? '' : 'disabled'} onclick="resolveSkillPopupChoice('${o.key}')">${o.label}</button>
       `).join('')}
-      <button class="btn-sm" ${canChoose ? '' : 'disabled'} onclick="resolveSkillPopupChoice('skip')">ไม่ใช้สกิล (เดินตามปกติ)</button>
+      <button class="btn-sm" ${canChoose ? '' : 'disabled'} onclick="resolveSkillPopupChoice('skip')">เก็บสิทธิ์ไว้ก่อน (ไม่ใช้รอบนี้)</button>
     `;
     popupEl.classList.remove('hidden');
   } else {
     popupEl.classList.add('hidden');
+  }
+
+  // Popup 2: เอฟเฟกต์ช่อง 'พลิกเกม!'
+  const twistPopupEl = byId('twistTilePopup');
+  if (game.phase === 'race' && game.turnStep === 'TWIST_POPUP' && game.twistPopupData) {
+    const canAck = canPlayerAct(curRacer) && curRacer.playerId === game.twistPopupData.playerId;
+    byId('twistPopupTitle').textContent = game.twistPopupData.title;
+    byId('twistPopupDesc').textContent = game.twistPopupData.desc;
+    byId('twistPopupButtons').innerHTML = `
+      <button class="btn-gold" ${canAck ? '' : 'disabled'} onclick="acknowledgeTwistTilePopup()">รับทราบ & ดำเนินการต่อ</button>
+    `;
+    twistPopupEl.classList.remove('hidden');
+  } else {
+    twistPopupEl.classList.add('hidden');
   }
 
   byId('raceLogFeed').innerHTML = (game.logs || []).map(l => `<div class="log-entry ${l.type}">${l.text}</div>`).join('');
