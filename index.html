@@ -10,7 +10,7 @@
 <body>
 
 <header class="game-header">
-  <h1>🏁 วิ่งสู้ฟาสท์ <span class="badge-gold">72 นักวิ่ง + 13 การ์ดพลิกเกม</span></h1>
+  <h1>วิ่งสู้ฟาสท์ <span class="badge-gold">72 นักวิ่ง + 13 การ์ดพลิกเกม</span></h1>
   <div id="roomStatusText" style="font-size:0.88rem; color:#cbd5e1;">พร้อมสร้างห้อง</div>
 </header>
 
@@ -41,7 +41,7 @@
 
         <div style="display:flex; gap:8px; flex-wrap:wrap;">
           <button class="btn-gold" onclick="createRoom()">สร้างห้องใหม่</button>
-          <button class="btn-sm" onclick="openDeckModal()">🃏 ดูการ์ดนักวิ่ง & พลิกเกมทั้งหมด</button>
+          <button class="btn-sm" onclick="openDeckModal()">ดูการ์ดนักวิ่ง & พลิกเกมทั้งหมด</button>
         </div>
       </div>
 
@@ -52,7 +52,7 @@
         </div>
         <div id="lobbyActionRow" class="hidden" style="display:flex; gap:8px; flex-wrap:wrap;">
           <button class="btn-sm" onclick="addBotPlayer()">+ เพิ่มบอท AI</button>
-          <button class="btn-green" onclick="startTwoRoundDraft()">เริ่มดราฟต์ 2 รอบ 🚀</button>
+          <button class="btn-green" onclick="startTwoRoundDraft()">เริ่มดราฟต์ 2 รอบ</button>
         </div>
       </div>
     </div>
@@ -62,7 +62,7 @@
   <section id="draftView" class="hidden">
     <div class="panel-box" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
       <div>
-        <h2 style="margin:0;" id="draftRoundTitle">🃏 ดราฟต์รอบที่ 1 / 2</h2>
+        <h2 style="margin:0;" id="draftRoundTitle">ดราฟต์รอบที่ 1 / 2</h2>
         <div id="draftTurnText" style="color:var(--accent-gold); font-weight:700; margin-top:4px;">กำลังเตรียมการ์ด...</div>
       </div>
       <div id="draftPlayersRow" class="scoreboard-row"></div>
@@ -84,7 +84,7 @@
       <h3>เลือกนักวิ่ง 1 ตัวจากมือของคุณ (4 ใบ) เพื่อลงแข่งในสนามนี้</h3>
       <div id="myHandCardsGrid" class="big-cards-grid"></div>
       <div style="margin-top:14px; display:flex; gap:10px; align-items:center; flex-wrap:wrap;">
-        <button id="confirmPickBtn" class="btn-green" disabled onclick="confirmPick()">ยืนยันส่งนักวิ่งลงสนาม ✅</button>
+        <button id="confirmPickBtn" class="btn-green" disabled onclick="confirmPick()">ยืนยันส่งนักวิ่งลงสนาม</button>
         <span id="pickWaitLabel" style="color:var(--text-muted); font-size:0.9rem;"></span>
       </div>
     </div>
@@ -100,7 +100,7 @@
         </div>
         <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
           <span id="activeTwistBanner" class="badge-gold hidden" style="background:#ec4899; color:#fff;">การ์ดพลิกเกม: -</span>
-          <button class="btn-sm" onclick="openDeckModal()">📖 ดูการ์ดทั้งหมด</button>
+          <button class="btn-sm" onclick="openDeckModal()">ดูการ์ดทั้งหมด</button>
         </div>
       </div>
 
@@ -122,7 +122,7 @@
             <div style="font-size:0.8rem; color:var(--text-muted);">เทิร์นของผู้เล่น</div>
             <div id="turnPlayerLabel" style="font-size:1.25rem; font-weight:800; color:var(--accent-gold);">-</div>
           </div>
-          <div id="diceAnimBox" class="dice-stage">🎲</div>
+          <div id="diceAnimBox" class="dice-stage">D6</div>
         </div>
 
         <div id="activeRacerShowcase" style="margin-bottom:12px;"></div>
@@ -130,7 +130,7 @@
       </div>
 
       <div class="panel-box" style="margin-bottom:0;">
-        <h3 style="margin-top:0; font-size:1rem;">📜 บันทึกการแข่งขัน</h3>
+        <h3 style="margin-top:0; font-size:1rem;">บันทึกการแข่งขัน</h3>
         <div id="raceLogFeed" class="log-feed"></div>
       </div>
     </div>
@@ -138,9 +138,9 @@
 
   <!-- หน้าสรุปผลรวม 4 สนาม -->
   <section id="gameOverView" class="hidden panel-box" style="text-align:center;">
-    <h1>🏆 จบการแข่งขันทั้งหมด 4 สนาม!</h1>
+    <h1>จบการแข่งขันทั้งหมด 4 สนาม!</h1>
     <div id="finalRankingRow" class="scoreboard-row" style="justify-content:center; margin:20px 0;"></div>
-    <button class="btn-gold" onclick="location.reload()">เริ่มเกมใหม่ 🔄</button>
+    <button class="btn-gold" onclick="location.reload()">เริ่มเกมใหม่</button>
   </section>
 
 </main>
@@ -149,8 +149,8 @@
 <div id="deckModal" class="hidden" style="position:fixed; inset:0; background:rgba(0,0,0,0.85); z-index:90; overflow-y:auto; padding:16px;">
   <div class="panel-box" style="max-width:1120px; margin:0 auto; background:var(--bg-card);">
     <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
-      <h2 style="margin:0;">🃏 ทำเนียบการ์ดนักวิ่ง (72 ตัว) & การ์ดพลิกเกม (13 ใบ)</h2>
-      <button class="btn-red btn-sm" onclick="closeDeckModal()">ปิด ✕</button>
+      <h2 style="margin:0;">ทำเนียบการ์ดนักวิ่ง (72 ตัว) & การ์ดพลิกเกม (13 ใบ)</h2>
+      <button class="btn-red btn-sm" onclick="closeDeckModal()">ปิด</button>
     </div>
     <h3>การ์ดพลิกเกม (Twist Cards - 13 ใบ)</h3>
     <div id="twistCardsGrid" class="big-cards-grid" style="margin-bottom:20px;"></div>
@@ -162,7 +162,25 @@
 <!-- Firebase Compat SDK (รองรับ Cloud Firestore) -->
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
-// วางไว้ด้านบนสุดของ <script> หลัก ก่อน const firebaseConfig = {
+
+<script>
+const firebaseConfig = {
+  apiKey: "AIzaSyBAMcIPjGJEMRL0C77GIM-uYC_gfZ89ZLM",
+  authDomain: "magical-athlete-a3b12.firebaseapp.com",
+  projectId: "magical-athlete-a3b12",
+  storageBucket: "magical-athlete-a3b12.firebasestorage.app",
+  messagingSenderId: "258514990280",
+  appId: "1:258514990280:web:79f53acd56467273afe1fd"
+};
+
+firebase.initializeApp(firebaseConfig);
+const firestoreDb = firebase.firestore();
+
+/**
+ * วาดตัวละครสไตล์การ์ตูน 2D เกมมือถือบน HTML5 Canvas
+ * ใช้ arc, bezierCurveTo, quadraticCurveTo, fill และเงาตกกระทบ (drop shadow)
+ * ไม่ใช้ Emoji
+ */
 function drawCharacter(canvas, racer, options = {}) {
   if (!canvas || !racer) return;
   const ctx = canvas.getContext('2d');
@@ -175,12 +193,14 @@ function drawCharacter(canvas, racer, options = {}) {
 
   ctx.clearRect(0, 0, w, h);
 
+  // พื้นหลังไล่เฉดสีสไตล์เกมมือถือ
   const bgGrad = ctx.createLinearGradient(0, 0, 0, h);
   bgGrad.addColorStop(0, primary + '55');
   bgGrad.addColorStop(1, bgDark || '#0f172a');
   ctx.fillStyle = bgGrad;
   ctx.fillRect(0, 0, w, h);
 
+  // แสงวงกลมด้านหลังตัวละคร
   ctx.save();
   ctx.beginPath();
   ctx.arc(w / 2, h * 0.48, 52 * scale, 0, Math.PI * 2);
@@ -192,12 +212,14 @@ function drawCharacter(canvas, racer, options = {}) {
   ctx.translate(w / 2, h * 0.56);
   ctx.scale(scale, scale);
 
+  // เงาตกกระทบใต้ตัวละคร
   ctx.save();
-  ctx.shadowColor = 'rgba(0, 0, 0, 0.55)';
+  ctx.shadowColor = 'rgba(0, 0, 0, 0.58)';
   ctx.shadowBlur = 14;
   ctx.shadowOffsetX = 0;
   ctx.shadowOffsetY = 10;
 
+  // ชุดและลำตัวตามสายอาชีพ / คาแรกเตอร์
   ctx.beginPath();
   if (motif === 'wizard') {
     ctx.moveTo(-28, 42);
@@ -231,6 +253,7 @@ function drawCharacter(canvas, racer, options = {}) {
   ctx.strokeStyle = '#090d16';
   ctx.stroke();
 
+  // แถบชุด / เข็มขัด
   ctx.beginPath();
   ctx.moveTo(-23, 20);
   ctx.quadraticCurveTo(0, 26, 23, 20);
@@ -241,6 +264,7 @@ function drawCharacter(canvas, racer, options = {}) {
   ctx.fill();
   ctx.stroke();
 
+  // ศีรษะทรงการ์ตูน 2D
   ctx.beginPath();
   ctx.arc(0, -26, 27, 0, Math.PI * 2);
   ctx.fillStyle = motif === 'creature' ? primary : '#ffedd5';
@@ -250,6 +274,7 @@ function drawCharacter(canvas, racer, options = {}) {
   ctx.stroke();
   ctx.restore();
 
+  // หมวก / เครื่องประดับหัวเฉพาะตัว
   ctx.save();
   ctx.lineWidth = 3;
   ctx.strokeStyle = '#090d16';
@@ -295,6 +320,7 @@ function drawCharacter(canvas, racer, options = {}) {
   }
   ctx.restore();
 
+  // ดวงตากลมโตมีมิติ
   [-10, 10].forEach((ex, idx) => {
     const ey = -24;
     ctx.save();
@@ -325,6 +351,7 @@ function drawCharacter(canvas, racer, options = {}) {
     ctx.stroke();
   });
 
+  // ปากยิ้มการ์ตูน
   ctx.beginPath();
   ctx.moveTo(-7, -11);
   ctx.bezierCurveTo(-4, -4, 4, -4, 7, -11);
@@ -338,7 +365,7 @@ function drawCharacter(canvas, racer, options = {}) {
     ctx.save();
     ctx.font = '800 12px Kanit, sans-serif';
     ctx.fillStyle = '#f8fafc';
-    ctx.fillText(racer.name.slice(0, 14), 10, h - 10);
+    ctx.fillText(racer.name.slice(0, 16), 10, h - 10);
     ctx.restore();
   }
 }
@@ -351,18 +378,6 @@ function createCharacterCanvasHtml(racer, width = 280, height = 150, extraClass 
   }, 0);
   return `<canvas id="${domId}" width="${width}" height="${height}" class="${extraClass}"></canvas>`;
 }
-<script>
-const firebaseConfig = {
-  apiKey: "AIzaSyBAMcIPjGJEMRL0C77GIM-uYC_gfZ89ZLM",
-  authDomain: "magical-athlete-a3b12.firebaseapp.com",
-  projectId: "magical-athlete-a3b12",
-  storageBucket: "magical-athlete-a3b12.firebasestorage.app",
-  messagingSenderId: "258514990280",
-  appId: "1:258514990280:web:79f53acd56467273afe1fd"
-};
-
-firebase.initializeApp(firebaseConfig);
-const firestoreDb = firebase.firestore();
 
 function renderCharacterArt(racer) {
   return `
@@ -374,97 +389,97 @@ function renderCharacterArt(racer) {
 }
 
 const TWIST_CARDS = [
-  { id: 'tw_turbo', name: 'พายุลมส่งท้าย', icon: '🌪️', effect: 'ทุกคนเดินหน้าเพิ่มอีก +2 ช่องเมื่อการ์ดทำงาน', oddBonus: 2 },
-  { id: 'tw_slippery', name: 'พื้นสนามลื่นหัวทิ่ม', icon: '🧊', effect: 'นักวิ่งที่อยู่ช่องเลขคู่ล้มลง 1 ครั้ง', tripEven: true },
-  { id: 'tw_goldrush', name: 'ฝนเหรียญทองคำ', icon: '🪙', effect: 'ผู้เล่นที่นักวิ่งอยู่อันดับ 1 รับ +2 แต้มเมื่อจบสนาม', leaderBonus: 2 },
-  { id: 'tw_reverse_wind', name: 'กระแสลมย้อนศร', icon: '↩️', effect: 'ผู้นำอันดับ 1 ถอยหลัง 3 ช่องเมื่อเริ่มสนาม', leaderBack: 3 },
-  { id: 'tw_last_push', name: 'ฮึดสู้เฮือกสุดท้าย', icon: '🔥', effect: 'ผู้ที่อยู่อันดับสุดท้ายเดินหน้า +3 ช่อง', lastPush: 3 },
-  { id: 'tw_swap_top_bot', name: 'สลับขั้วหัวท้าย', icon: '⚖️', effect: 'เพิ่มความปั่นให้ทุกเทิร์นที่ทอยเต๋า', oddBonus: 1 },
-  { id: 'tw_dice_chaos', name: 'เต๋าผันผวน', icon: '🎲', effect: 'ทอยได้เลขคี่เดิน +2', oddBonus: 2 },
-  { id: 'tw_star_shower', name: 'ดาวตกนำโชค', icon: '🌠', effect: 'ผู้เล่นทุกคนรับ +1 แต้มพิเศษตอนเริ่มสนาม', allPoints: 1 },
-  { id: 'tw_rock_slide', name: 'หินถล่มกลางสนาม', icon: '⛰️', effect: 'ผู้ที่อยู่ช่วงกลางสนามมีโอกาสสะดุดหิน', tripMid: true },
-  { id: 'tw_magnet_pack', name: 'แรงดึงดูดฝูงชน', icon: '🧲', effect: 'ดึงนักวิ่งให้ไล่ตามกันสูสีขึ้น', oddBonus: 1 },
-  { id: 'tw_speed_lane', name: 'ช่องทางด่วนพิเศษ', icon: '⚡', effect: 'เพิ่มโอกาสลุ้นแต้มพิเศษเมื่อหยุดช่องพลิกเกม', allPoints: 1 },
-  { id: 'tw_freeze_top', name: 'แช่แข็งผู้นำ', icon: '❄️', effect: 'ชะลอจังหวะผู้นำช่วงท้ายสนาม', oddBonus: 1 },
-  { id: 'tw_final_sprint', name: 'เร่งเครื่องเข้าเส้นชัย', icon: '🏁', effect: 'เร่งสปีดช่วงเข้าเส้นชัยให้ดุเดือดยิ่งขึ้น', oddBonus: 2 }
+  { id: 'tw_turbo', name: 'พายุลมส่งท้าย', code: 'TW-01', effect: 'ทุกคนเดินหน้าเพิ่มอีก +2 ช่องเมื่อการ์ดทำงาน', oddBonus: 2 },
+  { id: 'tw_slippery', name: 'พื้นสนามลื่นหัวทิ่ม', code: 'TW-02', effect: 'นักวิ่งที่อยู่ช่องเลขคู่ล้มลง 1 ครั้ง', tripEven: true },
+  { id: 'tw_goldrush', name: 'ฝนเหรียญทองคำ', code: 'TW-03', effect: 'ผู้เล่นที่นักวิ่งอยู่อันดับ 1 รับ +2 แต้มเมื่อจบสนาม', leaderBonus: 2 },
+  { id: 'tw_reverse_wind', name: 'กระแสลมย้อนศร', code: 'TW-04', effect: 'ผู้นำอันดับ 1 ถอยหลัง 3 ช่องเมื่อเริ่มสนาม', leaderBack: 3 },
+  { id: 'tw_last_push', name: 'ฮึดสู้เฮือกสุดท้าย', code: 'TW-05', effect: 'ผู้ที่อยู่อันดับสุดท้ายเดินหน้า +3 ช่อง', lastPush: 3 },
+  { id: 'tw_swap_top_bot', name: 'สลับขั้วหัวท้าย', code: 'TW-06', effect: 'เพิ่มความปั่นให้ทุกเทิร์นที่ทอยเต๋า', oddBonus: 1 },
+  { id: 'tw_dice_chaos', name: 'เต๋าผันผวน', code: 'TW-07', effect: 'ทอยได้เลขคี่เดิน +2', oddBonus: 2 },
+  { id: 'tw_star_shower', name: 'ดาวตกนำโชค', code: 'TW-08', effect: 'ผู้เล่นทุกคนรับ +1 แต้มพิเศษตอนเริ่มสนาม', allPoints: 1 },
+  { id: 'tw_rock_slide', name: 'หินถล่มกลางสนาม', code: 'TW-09', effect: 'ผู้ที่อยู่ช่วงกลางสนามมีโอกาสสะดุดหิน', tripMid: true },
+  { id: 'tw_magnet_pack', name: 'แรงดึงดูดฝูงชน', code: 'TW-10', effect: 'ดึงนักวิ่งให้ไล่ตามกันสูสีขึ้น', oddBonus: 1 },
+  { id: 'tw_speed_lane', name: 'ช่องทางด่วนพิเศษ', code: 'TW-11', effect: 'เพิ่มโอกาสลุ้นแต้มพิเศษเมื่อหยุดช่องพลิกเกม', allPoints: 1 },
+  { id: 'tw_freeze_top', name: 'แช่แข็งผู้นำ', code: 'TW-12', effect: 'ชะลอจังหวะผู้นำช่วงท้ายสนาม', oddBonus: 1 },
+  { id: 'tw_final_sprint', name: 'เร่งเครื่องเข้าเส้นชัย', code: 'TW-13', effect: 'เร่งสปีดช่วงเข้าเส้นชัยให้ดุเดือดยิ่งขึ้น', oddBonus: 2 }
 ];
 
 const BASE_36_RACERS = [
-  { id: 'alchemist', name: 'นักเล่นแร่แปรธาตุ', power: 'แปรธาตุเร่งสปีด', icon: '⚗️', motif: 'wizard', palette: ['#38bdf8', '#fbbf24', '#0f172a'], desc: 'เมื่อทอยเดินหลักได้ 1 หรือ 2 สามารถเลือกเดิน 4 ช่องแทนได้' },
-  { id: 'babayaga', name: 'แม่มดบาบายาก้า', power: 'ขาไก่วิ่งหนี', icon: '🏚️', motif: 'creature', palette: ['#a855f7', '#f97316', '#1e1b4b'], desc: 'ทำให้นักวิ่งที่หยุดช่องเดียวกับฉัน (หรือฉันไปหยุดช่องเขา) ล้มทันที' },
-  { id: 'banana', name: 'กล้วยหอมจอมลื่น', power: 'เปลือกกล้วยมรณะ', icon: '🍌', motif: 'trickster', palette: ['#facc15', '#84cc16', '#1a2e05'], desc: 'นักวิ่งคนใดก็ตามที่เดินแซงผ่านช่องของฉัน จะล้มทันที' },
-  { id: 'blimp', name: 'เรือเหาะยักษ์', power: 'พองลมเต็มพิกัด', icon: '🎈', motif: 'vehicle', palette: ['#f43f5e', '#fde047', '#31102f'], desc: 'ถ้าเริ่มเทิร์นก่อนช่อง 16 เดินหลัก +3 แต่ถ้าถึง/เลยช่อง 16 แล้ว เดินหลัก -1' },
-  { id: 'centaur', name: 'เซนทอร์', power: 'ดีดกีบม้า', icon: '🐎', motif: 'creature', palette: ['#d97706', '#fef3c7', '#27170a'], desc: 'เมื่อฉันเดินแซงผ่านนักวิ่งคนไหน ถีบคนนั้นถอยหลัง 2 ช่อง' },
-  { id: 'cheerleader', name: 'เชียร์ลีดเดอร์', power: 'สู้เขาพวกเรา!', icon: '📣', motif: 'runner', palette: ['#ec4899', '#fde047', '#3b0724'], desc: 'เริ่มเทิร์น สั่งให้นักวิ่งที่อยู่อันดับสุดท้ายเดิน 2 ช่อง และฉันเดินตาม 1 ช่อง' },
-  { id: 'coach', name: 'โค้ชจอมกระตุ้น', power: 'เร่งฝีเท้าหน่อย!', icon: '🧢', motif: 'runner', palette: ['#22c55e', '#f8fafc', '#052e16'], desc: 'ทุกคนที่อยู่ช่องเดียวกับฉัน (รวมตัวฉันด้วย) ได้ +1 การเดินหลัก' },
-  { id: 'copycat', name: 'เจ้าเหมียวก๊อปปี้', power: 'เลียนแบบเป๊ะ', icon: '🐱', motif: 'creature', palette: ['#fb923c', '#38bdf8', '#1e1b2e'], desc: 'ฉันมีความสามารถของนักวิ่งที่นำเป็นอันดับ 1 ในขณะนั้น' },
-  { id: 'dicemonger', name: 'พ่อค้าลูกเต๋า', power: 'ดีลเต๋านำโชค', icon: '🎲', motif: 'trickster', palette: ['#60a5fa', '#fbbf24', '#0f172a'], desc: 'ทุกคนทอยเดินหลักใหม่ได้เทิร์นละ 1 ครั้ง เมื่อคนอื่นทอยใหม่ ฉันเดิน 1 ช่อง' },
-  { id: 'duelist', name: 'นักดวลดาบ', power: 'ท้าดวลตัวต่อตัว!', icon: '⚔️', motif: 'runner', palette: ['#ef4444', '#e2e8f0', '#2a0909'], desc: 'เมื่อมีคนหยุดช่องเดียวกับฉัน ท้าดวลทอยเต๋า คนชนะเดิน 2 ช่อง (ฉันชนะถ้าเสมอ)' },
-  { id: 'egg', name: 'ไข่ปริศนา', power: 'ฟักร่างสุ่ม', icon: '🥚', motif: 'creature', palette: ['#fef08a', '#f97316', '#1e293b'], desc: 'ก่อนเริ่มแข่ง สุ่มการ์ดนักวิ่ง 1 ใบ ฉันจะได้รับความสามารถนั้นตลอดสนาม' },
-  { id: 'flipflop', name: 'จอมสลับร่าง', power: 'สลับที่ทันใจ', icon: '🔄', motif: 'trickster', palette: ['#2dd4bf', '#f472b6', '#042f2e'], desc: 'สามารถข้ามการทอยเดินหลัก แล้วสลับตำแหน่งช่องกับนักวิ่งคนอื่นแทนได้' },
-  { id: 'genius', name: 'อัจฉริยะ', power: 'คำนวณล่วงหน้า', icon: '🧠', motif: 'wizard', palette: ['#818cf8', '#34d399', '#1e1b4b'], desc: 'ทายเลขเต๋าที่จะออกก่อนทอยเดินหลัก ถ้าทายถูก ได้เล่นเพิ่มอีก 1 เทิร์นทันที' },
-  { id: 'gunk', name: 'ก้อนเมือกหนืด', power: 'เมือกเหนียวหนึบ', icon: '🟢', motif: 'creature', palette: ['#4ade80', '#a3e635', '#052e16'], desc: 'นักวิ่งคนอื่นทุกคนถูก -1 การเดินหลัก' },
-  { id: 'hare', name: 'กระต่ายผู้หยิ่งผยอง', power: 'ประมาทเกินไป', icon: '🐇', motif: 'creature', palette: ['#f8fafc', '#fb7185', '#1e293b'], desc: 'ฉันได้ +2 การเดินหลัก แต่ถ้าเริ่มเทิร์นโดยนำเดี่ยวอยู่หน้าสุด ฉันจะงีบหลับข้ามการเดินหลัก' },
-  { id: 'heckler', name: 'นักแซวข้างสนาม', power: 'สมน้ำหน้าฮ่าๆ', icon: '📢', motif: 'trickster', palette: ['#f97316', '#fde047', '#291506'], desc: 'เมื่อนักวิ่งคนไหนจบเทิร์นห่างจากจุดเริ่มต้นเทิร์นไม่เกิน 1 ช่อง ฉันเดิน 2 ช่อง' },
-  { id: 'hugebaby', name: 'เด็กยักษ์', power: 'ตัวใหญ่คับซอย', icon: '👶', motif: 'royal', palette: ['#fda4af', '#fbbf24', '#2c0b16'], desc: 'ห้ามใครหยุดช่องเดียวกับฉัน (ยกเว้นจุดเริ่มต้น) ใครเข้ามาจะถูกดันไปอยู่ช่องหลังฉัน 1 ช่อง' },
-  { id: 'hypnotist', name: 'นักสะกดจิต', power: 'จงเดินมาหาข้า', icon: '🌀', motif: 'wizard', palette: ['#c084fc', '#38bdf8', '#1f1035'], desc: 'เริ่มเทิร์น ฉันสามารถวาร์ปนักวิ่ง 1 คนให้มาอยู่ช่องเดียวกับฉันได้' },
-  { id: 'inchworm', name: 'หนอนคืบ', power: 'กระดึ๊บช้าๆ', icon: '🐛', motif: 'creature', palette: ['#84cc16', '#fde047', '#1a2e05'], desc: 'เมื่อนักวิ่งคนอื่นทอยเดินหลักได้ 1 เขาจะอดเดินเทิร์นนั้น และฉันเดิน 1 ช่อง' },
-  { id: 'lackey', name: 'ลูกสมุนผู้ซื่อสัตย์', power: 'ยอดเยี่ยมครับนายท่าน', icon: '🙇', motif: 'runner', palette: ['#94a3b8', '#fbbf24', '#0f172a'], desc: 'เมื่อนักวิ่งคนอื่นทอยเดินหลักได้ 6 ฉันเดิน 2 ช่อง' },
-  { id: 'leapfrog', name: 'กบกระโดดข้าม', power: 'กระโดดข้ามหัว', icon: '🐸', motif: 'creature', palette: ['#22c55e', '#bef264', '#052e16'], desc: 'เวลาฉันเดิน ฉันจะกระโดดข้ามช่องที่มีนักวิ่งคนอื่นยืนอยู่ (ไม่นับเป็นระยะทาง)' },
-  { id: 'legs', name: 'ขายาวก้าวไว', power: 'ก้าวยาวสม่ำเสมอ', icon: '🦵', motif: 'runner', palette: ['#38bdf8', '#f97316', '#0c2d48'], desc: 'ฉันสามารถเลือกไม่ทอยเต๋าเดินหลัก แล้วเดิน 5 ช่องแทนได้เลย' },
-  { id: 'lovableloser', name: 'ผู้แพ้ที่น่ารัก', power: 'น่าสงสารจัง', icon: '🥺', motif: 'royal', palette: ['#f472b6', '#fde047', '#2e1024'], desc: 'ถ้าเริ่มเทิร์นโดยอยู่อันดับสุดท้ายคนเดียว ฉันได้รับ 1 แต้มทันที' },
-  { id: 'magician', name: 'นักมายากล', power: 'กลเสกแต้มเต๋า', icon: '🎩', motif: 'wizard', palette: ['#a855f7', '#f8fafc', '#18102b'], desc: 'ฉันสามารถทอยลูกเต๋าเดินหลักใหม่ได้สูงสุด 2 ครั้งต่อเทิร์น' },
-  { id: 'mastermind', name: 'จอมบงการ', power: 'รู้ทันทุกอย่าง', icon: '🕵️', motif: 'wizard', palette: ['#64748b', '#f59e0b', '#0f172a'], desc: 'เริ่มเทิร์นแรก ทำนายว่าใครจะเข้าที่ 1 ถ้าทายถูก เกมจบทันทีและฉันเข้าที่ 2!' },
-  { id: 'mouth', name: 'ปากเขมือบ', power: 'งั่มคำเดียวหาย!', icon: '👄', motif: 'creature', palette: ['#f43f5e', '#fff1f2', '#2b0712'], desc: 'เมื่อฉันหยุดลงช่องที่มีนักวิ่งคนอื่นอยู่พอดี 1 คน เขมือบคนนั้นตกรอบทันที!' },
-  { id: 'partyanimal', name: 'สายปาร์ตี้', power: 'แรงดึงดูดปาร์ตี้', icon: '🥳', motif: 'trickster', palette: ['#f59e0b', '#ec4899', '#271224'], desc: 'เริ่มเทิร์น ทุกคนขยับเข้าหาฉัน 1 ช่อง และฉันได้ +1 เดินหลักต่อทุกคนที่อยู่ช่องเดียวกับฉัน' },
-  { id: 'rocketscientist', name: 'นักวิทย์จรวด', power: 'จุดระเบิดท่อไอพ่น!', icon: '🚀', motif: 'rocket', palette: ['#ef4444', '#fbbf24', '#1f0d0d'], desc: 'หลังทอยเดินหลัก ฉันสามารถคูณ 2 ระยะเดินได้ แต่หลังจากเดินเสร็จฉันจะล้ม' },
-  { id: 'romantic', name: 'คนคลั่งรัก', power: 'จุ๊บๆ หวานแหวว', icon: '💘', motif: 'runner', palette: ['#fb7185', '#fde047', '#330c18'], desc: 'เมื่อมีใครก็ตามหยุดลงช่องที่มีนักวิ่งคนอื่นอยู่พอดี 1 คน ฉันเดิน 2 ช่อง' },
-  { id: 'scoocher', name: 'จอมกระดึ๊บ', power: 'เนียนตามน้ำ', icon: '🛷', motif: 'vehicle', palette: ['#38bdf8', '#fbbf24', '#0b253a'], desc: 'ทุกครั้งที่ความสามารถของนักวิ่งคนอื่นทำงาน ฉันกระดึ๊บเดินหน้า 1 ช่อง' },
-  { id: 'sisyphus', name: 'ซิซีฟัสเข็นหิน', power: 'หินกลิ้งทับ', icon: '🪨', motif: 'runner', palette: ['#78716c', '#fbbf24', '#1c1917'], desc: 'เริ่มแข่งพร้อมเหรียญ 4 แต้ม แต่เมื่อไหร่ที่ทอยเดินหลักได้ 6 จะวาร์ปกลับจุดเริ่มต้นและเสีย 1 แต้ม' },
-  { id: 'skipper', name: 'กัปตันลัดคิว', power: 'ขอแซงคิวหน่อย', icon: '⚓', motif: 'vehicle', palette: ['#0ea5e9', '#fef08a', '#082f49'], desc: 'เมื่อใครก็ตามทอยเดินหลักได้ 1 ฉันจะได้เล่นเป็นคนถัดไปทันที!' },
-  { id: 'stickler', name: 'คนเจ้าระเบียบ', power: 'ต้องเป๊ะตามกฎ', icon: '📏', motif: 'runner', palette: ['#6366f1', '#fbbf24', '#17194a'], desc: 'นักวิ่งคนอื่นจะเข้าเส้นชัยได้ ต้องทอย/เดินให้ลงช่อง 30 พอดีเป๊ะเท่านั้น' },
-  { id: 'suckerfish', name: 'ปลาเหาฉลาม', power: 'เกาะติดไปด้วยคน', icon: '🐟', motif: 'creature', palette: ['#06b6d4', '#fde047', '#083344'], desc: 'เมื่อนักวิ่งที่อยู่ช่องเดียวกับฉันเริ่มเดิน ฉันจะเกาะติดไปลงช่องเดียวกับเขาด้วย' },
-  { id: 'thirdwheel', name: 'ก้างขวางคอ', power: 'ขอแจมด้วยคนสิ', icon: '🚲', motif: 'vehicle', palette: ['#eab308', '#a855f7', '#261836'], desc: 'เริ่มเทิร์น สามารถวาร์ปไปช่องที่มีนักวิ่งยืนอยู่ด้วยกัน 2 คนขึ้นไปได้' },
-  { id: 'twin', name: 'ฝาแฝด', power: 'ลงแข่งซ้ำสอง', icon: '👯', motif: 'runner', palette: ['#ec4899', '#38bdf8', '#291126'], desc: 'หลังแข่งจบสนาม ฉันสามารถกลับขึ้นมือเพื่อลงแข่งซ้ำได้อีก 1 ครั้ง' }
+  { id: 'alchemist', name: 'นักเล่นแร่แปรธาตุ', power: 'แปรธาตุเร่งสปีด', motif: 'wizard', palette: ['#38bdf8', '#fbbf24', '#0f172a'], desc: 'เมื่อทอยเดินหลักได้ 1 หรือ 2 สามารถเลือกเดิน 4 ช่องแทนได้' },
+  { id: 'babayaga', name: 'แม่มดบาบายาก้า', power: 'ขาไก่วิ่งหนี', motif: 'creature', palette: ['#a855f7', '#f97316', '#1e1b4b'], desc: 'ทำให้นักวิ่งที่หยุดช่องเดียวกับฉัน (หรือฉันไปหยุดช่องเขา) ล้มทันที' },
+  { id: 'banana', name: 'กล้วยหอมจอมลื่น', power: 'เปลือกกล้วยมรณะ', motif: 'trickster', palette: ['#facc15', '#84cc16', '#1a2e05'], desc: 'นักวิ่งคนใดก็ตามที่เดินแซงผ่านช่องของฉัน จะล้มทันที' },
+  { id: 'blimp', name: 'เรือเหาะยักษ์', power: 'พองลมเต็มพิกัด', motif: 'vehicle', palette: ['#f43f5e', '#fde047', '#31102f'], desc: 'ถ้าเริ่มเทิร์นก่อนช่อง 16 เดินหลัก +3 แต่ถ้าถึง/เลยช่อง 16 แล้ว เดินหลัก -1' },
+  { id: 'centaur', name: 'เซนทอร์', power: 'ดีดกีบม้า', motif: 'creature', palette: ['#d97706', '#fef3c7', '#27170a'], desc: 'เมื่อฉันเดินแซงผ่านนักวิ่งคนไหน ถีบคนนั้นถอยหลัง 2 ช่อง' },
+  { id: 'cheerleader', name: 'เชียร์ลีดเดอร์', power: 'สู้เขาพวกเรา!', motif: 'runner', palette: ['#ec4899', '#fde047', '#3b0724'], desc: 'เริ่มเทิร์น สั่งให้นักวิ่งที่อยู่อันดับสุดท้ายเดิน 2 ช่อง และฉันเดินตาม 1 ช่อง' },
+  { id: 'coach', name: 'โค้ชจอมกระตุ้น', power: 'เร่งฝีเท้าหน่อย!', motif: 'runner', palette: ['#22c55e', '#f8fafc', '#052e16'], desc: 'ทุกคนที่อยู่ช่องเดียวกับฉัน (รวมตัวฉันด้วย) ได้ +1 การเดินหลัก' },
+  { id: 'copycat', name: 'เจ้าเหมียวก๊อปปี้', power: 'เลียนแบบเป๊ะ', motif: 'creature', palette: ['#fb923c', '#38bdf8', '#1e1b2e'], desc: 'ฉันมีความสามารถของนักวิ่งที่นำเป็นอันดับ 1 ในขณะนั้น' },
+  { id: 'dicemonger', name: 'พ่อค้าลูกเต๋า', power: 'ดีลเต๋านำโชค', motif: 'trickster', palette: ['#60a5fa', '#fbbf24', '#0f172a'], desc: 'ทุกคนทอยเดินหลักใหม่ได้เทิร์นละ 1 ครั้ง เมื่อคนอื่นทอยใหม่ ฉันเดิน 1 ช่อง' },
+  { id: 'duelist', name: 'นักดวลดาบ', power: 'ท้าดวลตัวต่อตัว!', motif: 'runner', palette: ['#ef4444', '#e2e8f0', '#2a0909'], desc: 'เมื่อมีคนหยุดช่องเดียวกับฉัน ท้าดวลทอยเต๋า คนชนะเดิน 2 ช่อง (ฉันชนะถ้าเสมอ)' },
+  { id: 'egg', name: 'ไข่ปริศนา', power: 'ฟักร่างสุ่ม', motif: 'creature', palette: ['#fef08a', '#f97316', '#1e293b'], desc: 'ก่อนเริ่มแข่ง สุ่มการ์ดนักวิ่ง 1 ใบ ฉันจะได้รับความสามารถนั้นตลอดสนาม' },
+  { id: 'flipflop', name: 'จอมสลับร่าง', power: 'สลับที่ทันใจ', motif: 'trickster', palette: ['#2dd4bf', '#f472b6', '#042f2e'], desc: 'สามารถข้ามการทอยเดินหลัก แล้วสลับตำแหน่งช่องกับนักวิ่งคนอื่นแทนได้' },
+  { id: 'genius', name: 'อัจฉริยะ', power: 'คำนวณล่วงหน้า', motif: 'wizard', palette: ['#818cf8', '#34d399', '#1e1b4b'], desc: 'ทายเลขเต๋าที่จะออกก่อนทอยเดินหลัก ถ้าทายถูก ได้เล่นเพิ่มอีก 1 เทิร์นทันที' },
+  { id: 'gunk', name: 'ก้อนเมือกหนืด', power: 'เมือกเหนียวหนึบ', motif: 'creature', palette: ['#4ade80', '#a3e635', '#052e16'], desc: 'นักวิ่งคนอื่นทุกคนถูก -1 การเดินหลัก' },
+  { id: 'hare', name: 'กระต่ายผู้หยิ่งผยอง', power: 'ประมาทเกินไป', motif: 'creature', palette: ['#f8fafc', '#fb7185', '#1e293b'], desc: 'ฉันได้ +2 การเดินหลัก แต่ถ้าเริ่มเทิร์นโดยนำเดี่ยวอยู่หน้าสุด ฉันจะงีบหลับข้ามการเดินหลัก' },
+  { id: 'heckler', name: 'นักแซวข้างสนาม', power: 'สมน้ำหน้าฮ่าๆ', motif: 'trickster', palette: ['#f97316', '#fde047', '#291506'], desc: 'เมื่อนักวิ่งคนไหนจบเทิร์นห่างจากจุดเริ่มต้นเทิร์นไม่เกิน 1 ช่อง ฉันเดิน 2 ช่อง' },
+  { id: 'hugebaby', name: 'เด็กยักษ์', power: 'ตัวใหญ่คับซอย', motif: 'royal', palette: ['#fda4af', '#fbbf24', '#2c0b16'], desc: 'ห้ามใครหยุดช่องเดียวกับฉัน (ยกเว้นจุดเริ่มต้น) ใครเข้ามาจะถูกดันไปอยู่ช่องหลังฉัน 1 ช่อง' },
+  { id: 'hypnotist', name: 'นักสะกดจิต', power: 'จงเดินมาหาข้า', motif: 'wizard', palette: ['#c084fc', '#38bdf8', '#1f1035'], desc: 'เริ่มเทิร์น ฉันสามารถวาร์ปนักวิ่ง 1 คนให้มาอยู่ช่องเดียวกับฉันได้' },
+  { id: 'inchworm', name: 'หนอนคืบ', power: 'กระดึ๊บช้าๆ', motif: 'creature', palette: ['#84cc16', '#fde047', '#1a2e05'], desc: 'เมื่อนักวิ่งคนอื่นทอยเดินหลักได้ 1 เขาจะอดเดินเทิร์นนั้น และฉันเดิน 1 ช่อง' },
+  { id: 'lackey', name: 'ลูกสมุนผู้ซื่อสัตย์', power: 'ยอดเยี่ยมครับนายท่าน', motif: 'runner', palette: ['#94a3b8', '#fbbf24', '#0f172a'], desc: 'เมื่อนักวิ่งคนอื่นทอยเดินหลักได้ 6 ฉันเดิน 2 ช่อง' },
+  { id: 'leapfrog', name: 'กบกระโดดข้าม', power: 'กระโดดข้ามหัว', motif: 'creature', palette: ['#22c55e', '#bef264', '#052e16'], desc: 'เวลาฉันเดิน ฉันจะกระโดดข้ามช่องที่มีนักวิ่งคนอื่นยืนอยู่ (ไม่นับเป็นระยะทาง)' },
+  { id: 'legs', name: 'ขายาวก้าวไว', power: 'ก้าวยาวสม่ำเสมอ', motif: 'runner', palette: ['#38bdf8', '#f97316', '#0c2d48'], desc: 'ฉันสามารถเลือกไม่ทอยเต๋าเดินหลัก แล้วเดิน 5 ช่องแทนได้เลย' },
+  { id: 'lovableloser', name: 'ผู้แพ้ที่น่ารัก', power: 'น่าสงสารจัง', motif: 'royal', palette: ['#f472b6', '#fde047', '#2e1024'], desc: 'ถ้าเริ่มเทิร์นโดยอยู่อันดับสุดท้ายคนเดียว ฉันได้รับ 1 แต้มทันที' },
+  { id: 'magician', name: 'นักมายากล', power: 'กลเสกแต้มเต๋า', motif: 'wizard', palette: ['#a855f7', '#f8fafc', '#18102b'], desc: 'ฉันสามารถทอยลูกเต๋าเดินหลักใหม่ได้สูงสุด 2 ครั้งต่อเทิร์น' },
+  { id: 'mastermind', name: 'จอมบงการ', power: 'รู้ทันทุกอย่าง', motif: 'wizard', palette: ['#64748b', '#f59e0b', '#0f172a'], desc: 'เริ่มเทิร์นแรก ทำนายว่าใครจะเข้าที่ 1 ถ้าทายถูก เกมจบทันทีและฉันเข้าที่ 2!' },
+  { id: 'mouth', name: 'ปากเขมือบ', power: 'งั่มคำเดียวหาย!', motif: 'creature', palette: ['#f43f5e', '#fff1f2', '#2b0712'], desc: 'เมื่อฉันหยุดลงช่องที่มีนักวิ่งคนอื่นอยู่พอดี 1 คน เขมือบคนนั้นตกรอบทันที!' },
+  { id: 'partyanimal', name: 'สายปาร์ตี้', power: 'แรงดึงดูดปาร์ตี้', motif: 'trickster', palette: ['#f59e0b', '#ec4899', '#271224'], desc: 'เริ่มเทิร์น ทุกคนขยับเข้าหาฉัน 1 ช่อง และฉันได้ +1 เดินหลักต่อทุกคนที่อยู่ช่องเดียวกับฉัน' },
+  { id: 'rocketscientist', name: 'นักวิทย์จรวด', power: 'จุดระเบิดท่อไอพ่น!', motif: 'rocket', palette: ['#ef4444', '#fbbf24', '#1f0d0d'], desc: 'หลังทอยเดินหลัก ฉันสามารถคูณ 2 ระยะเดินได้ แต่หลังจากเดินเสร็จฉันจะล้ม' },
+  { id: 'romantic', name: 'คนคลั่งรัก', power: 'จุ๊บๆ หวานแหวว', motif: 'runner', palette: ['#fb7185', '#fde047', '#330c18'], desc: 'เมื่อมีใครก็ตามหยุดลงช่องที่มีนักวิ่งคนอื่นอยู่พอดี 1 คน ฉันเดิน 2 ช่อง' },
+  { id: 'scoocher', name: 'จอมกระดึ๊บ', power: 'เนียนตามน้ำ', motif: 'vehicle', palette: ['#38bdf8', '#fbbf24', '#0b253a'], desc: 'ทุกครั้งที่ความสามารถของนักวิ่งคนอื่นทำงาน ฉันกระดึ๊บเดินหน้า 1 ช่อง' },
+  { id: 'sisyphus', name: 'ซิซีฟัสเข็นหิน', power: 'หินกลิ้งทับ', motif: 'runner', palette: ['#78716c', '#fbbf24', '#1c1917'], desc: 'เริ่มแข่งพร้อมเหรียญ 4 แต้ม แต่เมื่อไหร่ที่ทอยเดินหลักได้ 6 จะวาร์ปกลับจุดเริ่มต้นและเสีย 1 แต้ม' },
+  { id: 'skipper', name: 'กัปตันลัดคิว', power: 'ขอแซงคิวหน่อย', motif: 'vehicle', palette: ['#0ea5e9', '#fef08a', '#082f49'], desc: 'เมื่อใครก็ตามทอยเดินหลักได้ 1 ฉันจะได้เล่นเป็นคนถัดไปทันที!' },
+  { id: 'stickler', name: 'คนเจ้าระเบียบ', power: 'ต้องเป๊ะตามกฎ', motif: 'runner', palette: ['#6366f1', '#fbbf24', '#17194a'], desc: 'นักวิ่งคนอื่นจะเข้าเส้นชัยได้ ต้องทอย/เดินให้ลงช่อง 30 พอดีเป๊ะเท่านั้น' },
+  { id: 'suckerfish', name: 'ปลาเหาฉลาม', power: 'เกาะติดไปด้วยคน', motif: 'creature', palette: ['#06b6d4', '#fde047', '#083344'], desc: 'เมื่อนักวิ่งที่อยู่ช่องเดียวกับฉันเริ่มเดิน ฉันจะเกาะติดไปลงช่องเดียวกับเขาด้วย' },
+  { id: 'thirdwheel', name: 'ก้างขวางคอ', power: 'ขอแจมด้วยคนสิ', motif: 'vehicle', palette: ['#eab308', '#a855f7', '#261836'], desc: 'เริ่มเทิร์น สามารถวาร์ปไปช่องที่มีนักวิ่งยืนอยู่ด้วยกัน 2 คนขึ้นไปได้' },
+  { id: 'twin', name: 'ฝาแฝด', power: 'ลงแข่งซ้ำสอง', motif: 'runner', palette: ['#ec4899', '#38bdf8', '#291126'], desc: 'หลังแข่งจบสนาม ฉันสามารถกลับขึ้นมือเพื่อลงแข่งซ้ำได้อีก 1 ครั้ง' }
 ];
 
 const SECOND_WIND_36_RACERS = [
-  { id: 'blunderdog', name: 'บลองเดอร์ด็อก', power: 'วิ่งถอยหลังซิ่ง', icon: '🐕', motif: 'creature', palette: ['#f97316', '#38bdf8', '#1e1b2e'], desc: 'เมื่ออยู่อันดับสุดท้ายคูณ 3 แต้มเดินหลัก แต่ถ้าไม่อยู่อันดับสุดท้ายจะถอยหลังแทน' },
-  { id: 'hogknight', name: 'อัศวินขี่หมู', power: 'หมูซิ่งแย่งขี่ได้', icon: '🐗', motif: 'vehicle', palette: ['#ec4899', '#fbbf24', '#2d0f22'], desc: 'เริ่มบนหมูที่ให้ +2 เดินหลัก และใครหยุดบนช่องหมูสามารถแย่งหมูไปขี่ได้' },
-  { id: 'saboteur', name: 'สายก่อกวน', power: 'เลข 3 ถอยหลัง!', icon: '🕵️‍♂️', motif: 'trickster', palette: ['#a855f7', '#f87171', '#1f1235'], desc: 'เมื่อนักวิ่งคนอื่นทอยเดินหลักได้ 3 เขาจะถอยหลังแทนเดินหน้า' },
-  { id: 'flexomancer', name: 'จอมเวทย์ยืดหยุ่น', power: 'พลิกแพลงตามเต๋า', icon: '🔮', motif: 'wizard', palette: ['#2dd4bf', '#fbbf24', '#06282b'], desc: 'ทอยได้ 1 เดิน 7 / ทอยได้ 4 เดิน 4 และได้เทิร์นเพิ่ม / ทอยได้ 5 ผู้นำถอย 5' },
-  { id: 'grudgematch', name: 'คู่แค้นท้าชน', power: 'แต้มซ้ำเดินตาม!', icon: '🥊', motif: 'runner', palette: ['#ef4444', '#fde047', '#2b0a0a'], desc: 'เมื่อคนอื่นทอยเดินหลักแล้วได้แต้มเดียวกับที่ฉันทอยเทียบ ฉันเดินตามระยะนั้น' },
-  { id: 'tummytime', name: 'คว่ำพุงไถล', power: 'ล้มแล้วพุ่งแรง', icon: '🤸', motif: 'trickster', palette: ['#fbbf24', '#34d399', '#1e293b'], desc: 'เมื่อมีคนแซงผ่านฉันจะล้ม แต่ตอนล้มอยู่จะคูณ 2 การเดินหลักแทนข้ามเทิร์น' },
-  { id: 'twinflame', name: 'เปลวไฟแฝด', power: 'วาปหาคู่เป้าหมาย', icon: '🔥', motif: 'wizard', palette: ['#f97316', '#fef08a', '#2c1206'], desc: 'เมื่อเริ่มเทิร์นอยู่ห่างจากนักวิ่งเป้าหมายไม่เกิน 5 ช่อง วาปไปอยู่ช่องเดียวกับเขา' },
-  { id: 'terminalvelocity', name: 'ความเร็วเกินต้าน', power: 'แต้มเยอะยิ่งไว', icon: '☄️', motif: 'rocket', palette: ['#38bdf8', '#f472b6', '#0c243b'], desc: 'ได้ +1 เดินหลักต่อทุกคะแนนที่มี แต่ถ้าเริ่มเทิร์นนำห่าง 4+ ช่องจะตกรอบ' },
-  { id: 'stunner', name: 'จอมสตั๊น', power: 'ห้ามขยับแรง', icon: '⚡', motif: 'wizard', palette: ['#facc15', '#60a5fa', '#1e293b'], desc: 'นักวิ่งที่อยู่ห่างจากฉันไม่เกิน 1 ช่อง จะทอยได้เพียง 1 เสมอ' },
-  { id: 'switcharoo', name: 'จอมสลับตัว', power: 'สลับนักวิ่งกันเลย', icon: '🔀', motif: 'trickster', palette: ['#10b981', '#fbbf24', '#052e22'], desc: 'เมื่อจบเทิร์นอยู่ห่างจากนักวิ่งอื่นไม่เกิน 1 ช่อง สามารถสลับตัวนักวิ่งกันได้' },
-  { id: 'icarus', name: 'อิคารัสปีกขี้ผึ้ง', power: 'ระวังทอยได้ 6!', icon: '🪽', motif: 'creature', palette: ['#fde047', '#ef4444', '#291d07'], desc: 'บินเร็ว +2 ช่อง แต่ถ้าทอยเดินหลักได้ 6 ปีกจะละลายและล้มคว่ำ' },
-  { id: 'walrus', name: 'วอลรัสจอมพลัง', power: 'ดันกระเด็น', icon: '🦭', motif: 'creature', palette: ['#94a3b8', '#38bdf8', '#1e293b'], desc: 'เมื่อเดินไปหยุดช่องที่มีคนอยู่ ดันนักวิ่งอื่นถอยหลังไป 1 ช่อง' },
-  { id: 'stepdad', name: 'คุณพ่อบุญธรรม', power: 'ดูแลลูกทีม', icon: '🧔', motif: 'runner', palette: ['#60a5fa', '#fbbf24', '#172554'], desc: 'นักวิ่งที่ตามหลังฉันอยู่ได้ +1 เดินหลัก และฉันได้ +1 แต้มเมื่อช่วยดึงทีม' },
-  { id: 'whirlwind', name: 'พายุหมุน', power: 'ปั่นป่วนทั่วสนาม', icon: '🌀', motif: 'wizard', palette: ['#a855f7', '#38bdf8', '#1e1035'], desc: 'เมื่อเริ่มเทิร์น นักวิ่งที่อยู่ห่างจากฉัน 2 ช่องถูกดูดเข้าหา 1 ช่อง' },
-  { id: 'gremlin', name: 'เกรมลินจอมแสบ', power: 'ป่วนแต้มลูกเต๋า', icon: '😈', motif: 'creature', palette: ['#84cc16', '#ef4444', '#1a2e05'], desc: 'เมื่อคนอื่นทอยเดินหลักได้ 4 หรือ 5 ลดระยะเดินของเขาลง 1 ช่อง' },
-  { id: 'acrobat', name: 'นักกายกรรม', power: 'ตีลังกาข้ามสิ่งกีดขวาง', icon: '🤸‍♂️', motif: 'runner', palette: ['#f472b6', '#fde047', '#2e1024'], desc: 'ไม่ล้มจากช่องหินบนสนาม และเดินผ่านช่องหินได้โดยไม่ถูกขัดจังหวะ' },
-  { id: 'phantom', name: 'ภูตพราย', power: 'ทะลุผ่านร่าง', icon: '👻', motif: 'wizard', palette: ['#e2e8f0', '#818cf8', '#1e1b4b'], desc: 'เดินผ่านนักวิ่งคนอื่นได้โดยไม่ถูกผลกระทบระหว่างทาง' },
-  { id: 'brawler', name: 'นักมวยหมัดหนัก', power: 'หมัดฮุคส่งกลับ', icon: '🥊', motif: 'runner', palette: ['#ef4444', '#fbbf24', '#2a0909'], desc: 'เมื่อหยุดช่องเดียวกับนักวิ่งอื่น ส่งเขาถอยหลัง 2 ช่องและฉันได้ +1 แต้ม' },
-  { id: 'timekeeper', name: 'ผู้คุมเวลา', power: 'ย้อนเวลาเดิน', icon: '⏳', motif: 'wizard', palette: ['#fbbf24', '#38bdf8', '#1e293b'], desc: 'สามารถเลือกทอยเต๋าซ้ำได้ 1 ครั้งหากไม่พอใจแต้มแรก' },
-  { id: 'jester', name: 'ตัวตลกคณะละคร', power: 'สร้างเสียงหัวเราะ', icon: '🤡', motif: 'trickster', palette: ['#ec4899', '#facc15', '#2d0f22'], desc: 'เมื่อมีนักวิ่งคนใดล้ม ฉันเดินหน้าเพิ่มอีก +1 ช่องทันที' },
-  { id: 'dragon', name: 'มังกรพ่นไฟ', power: 'พ่นไฟไล่คู่แข่ง', icon: '🐉', motif: 'creature', palette: ['#ef4444', '#fb923c', '#2c0c06'], desc: 'เมื่อเริ่มเทิร์น นักวิ่งที่อยู่ข้างหน้าฉัน 1 ช่องถูกผลักถอยหลัง 1 ช่อง' },
-  { id: 'mermaid', name: 'นางเงือก', power: 'เสียงเพลงสะกด', icon: '🧜‍♀️', motif: 'creature', palette: ['#2dd4bf', '#f472b6', '#042f2e'], desc: 'นักวิ่งที่อยู่ช่องเดียวกับฉันลดระยะเดินหลักลง 1 ช่อง' },
-  { id: 'ninja', name: 'นินจาเงา', power: 'หายตัวล่องหน', icon: '🥷', motif: 'runner', palette: ['#475569', '#ef4444', '#090d16'], desc: 'เดินหน้า +1 ช่องเสมอเมื่อทอยได้เลขคี่' },
-  { id: 'pirate', name: 'โจรสลัด', power: 'ปล้นแต้มกลางทาง', icon: '🏴‍☠️', motif: 'vehicle', palette: ['#1e293b', '#fbbf24', '#090d16'], desc: 'เมื่อเดินแซงผู้นำอันดับ 1 ได้รับ +1 แต้ม' },
-  { id: 'yeti', name: 'เยติหิมะ', power: 'หิมะถล่ม', icon: '❄️', motif: 'creature', palette: ['#bae6fd', '#38bdf8', '#0c2d48'], desc: 'เมื่อทอยได้ 1 หรือ 2 นักวิ่งที่อยู่ข้างหลังฉันถูกชะลอ 1 ช่อง' },
-  { id: 'phoenix', name: 'นกฟีนิกซ์', power: 'เกิดใหม่จากเถ้าถ่าน', icon: '🔥', motif: 'creature', palette: ['#f97316', '#fde047', '#2c1206'], desc: 'หากถูกทำให้ล้ม จะลุกขึ้นทันทีและเดินหน้า +1 ช่อง' },
-  { id: 'gambler', name: 'นักพนัน', power: 'ทุ่มสุดตัว', icon: '🎰', motif: 'trickster', palette: ['#10b981', '#fbbf24', '#052e16'], desc: 'หากทอยได้ 6 ได้รับ +1 แต้ม และเดินเพิ่มอีก +1 ช่อง' },
-  { id: 'gladiator', name: 'นักสู้โคลอสเซียม', power: 'ไม่ยอมแพ้ง่ายๆ', icon: '🛡️', motif: 'runner', palette: ['#d97706', '#ef4444', '#27170a'], desc: 'เมื่ออยู่ในอันดับ 3 ลงไป ได้รับ +1 การเดินหลัก' },
-  { id: 'sprinter', name: 'นักวิ่งลมกรด', power: 'ออกตัวพุ่งทะยาน', icon: '👟', motif: 'runner', palette: ['#38bdf8', '#a3e635', '#082f49'], desc: 'ในช่วงครึ่งแรกของสนาม (ช่อง < 15) ได้รับ +2 การเดินหลัก' },
-  { id: 'alpinist', name: 'นักปีนเขา', power: 'ปีนป่ายไม่รู้จักเหนื่อย', icon: '🧗', motif: 'runner', palette: ['#6366f1', '#34d399', '#17194a'], desc: 'เมื่อผ่านโค้งที่ 2 (ช่อง >= 16) ได้รับ +2 การเดินหลัก' },
-  { id: 'chameleon', name: 'กิ้งก่าเปลี่ยนสี', power: 'พรางตัวตามสถานการณ์', icon: '🦎', motif: 'creature', palette: ['#10b981', '#a855f7', '#062e22'], desc: 'หากคะแนนตามหลังผู้นำอยู่ ได้รับ +1 การเดินหลัก' },
-  { id: 'bard', name: 'กวีพเนจร', power: 'บทเพลงปลุกใจ', icon: '🎵', motif: 'wizard', palette: ['#c084fc', '#fde047', '#1f1035'], desc: 'เมื่อผู้เล่นอื่นเดินเข้าใกล้ฉัน ฉันเดินหน้าเพิ่ม +1 ช่อง' },
-  { id: 'golem', name: 'โกเลมหิน', power: 'เกราะหินแข็งแกร่ง', icon: '🗿', motif: 'creature', palette: ['#78716c', '#38bdf8', '#1c1917'], desc: 'ไม่ถูกผลักถอยหลังจากการปะทะของนักวิ่งคนอื่น' },
-  { id: 'scout', name: 'หน่วยสอดแนม', power: 'อ่านทางล่วงหน้า', icon: '🔭', motif: 'runner', palette: ['#22c55e', '#38bdf8', '#052e16'], desc: 'เริ่มเทิร์นในตำแหน่งที่ไม่มีใครอยู่ร่วมช่อง ได้รับ +1 การเดินหลัก' },
-  { id: 'wildcard', name: 'ไพ่ตายลับ', power: 'พลิกเกมนาทีสุดท้าย', icon: '🃏', motif: 'trickster', palette: ['#ef4444', '#fbbf24', '#2a0909'], desc: 'หากเข้าเส้นชัยเป็นอันดับ 2 ในสนามที่ 3 หรือ 4 ได้รับโบนัส +1 แต้ม' },
-  { id: 'marathoner', name: 'นักวิ่งมาราธอน', power: 'อึดถึกทนทาน', icon: '🏅', motif: 'runner', palette: ['#eab308', '#3b82f6', '#1e293b'], desc: 'ทุกครั้งที่เดินครบระยะเต็มโดยไม่สะดุด ได้รับ +1 แต้มเมื่อจบสนาม' }
+  { id: 'blunderdog', name: 'บลองเดอร์ด็อก', power: 'วิ่งถอยหลังซิ่ง', motif: 'creature', palette: ['#f97316', '#38bdf8', '#1e1b2e'], desc: 'เมื่ออยู่อันดับสุดท้ายคูณ 3 แต้มเดินหลัก แต่ถ้าไม่อยู่อันดับสุดท้ายจะถอยหลังแทน' },
+  { id: 'hogknight', name: 'อัศวินขี่หมู', power: 'หมูซิ่งแย่งขี่ได้', motif: 'vehicle', palette: ['#ec4899', '#fbbf24', '#2d0f22'], desc: 'เริ่มบนหมูที่ให้ +2 เดินหลัก และใครหยุดบนช่องหมูสามารถแย่งหมูไปขี่ได้' },
+  { id: 'saboteur', name: 'สายก่อกวน', power: 'เลข 3 ถอยหลัง!', motif: 'trickster', palette: ['#a855f7', '#f87171', '#1f1235'], desc: 'เมื่อนักวิ่งคนอื่นทอยเดินหลักได้ 3 เขาจะถอยหลังแทนเดินหน้า' },
+  { id: 'flexomancer', name: 'จอมเวทย์ยืดหยุ่น', power: 'พลิกแพลงตามเต๋า', motif: 'wizard', palette: ['#2dd4bf', '#fbbf24', '#06282b'], desc: 'ทอยได้ 1 เดิน 7 / ทอยได้ 4 เดิน 4 และได้เทิร์นเพิ่ม / ทอยได้ 5 ผู้นำถอย 5' },
+  { id: 'grudgematch', name: 'คู่แค้นท้าชน', power: 'แต้มซ้ำเดินตาม!', motif: 'runner', palette: ['#ef4444', '#fde047', '#2b0a0a'], desc: 'เมื่อคนอื่นทอยเดินหลักแล้วได้แต้มเดียวกับที่ฉันทอยเทียบ ฉันเดินตามระยะนั้น' },
+  { id: 'tummytime', name: 'คว่ำพุงไถล', power: 'ล้มแล้วพุ่งแรง', motif: 'trickster', palette: ['#fbbf24', '#34d399', '#1e293b'], desc: 'เมื่อมีคนแซงผ่านฉันจะล้ม แต่ตอนล้มอยู่จะคูณ 2 การเดินหลักแทนข้ามเทิร์น' },
+  { id: 'twinflame', name: 'เปลวไฟแฝด', power: 'วาปหาคู่เป้าหมาย', motif: 'wizard', palette: ['#f97316', '#fef08a', '#2c1206'], desc: 'เมื่อเริ่มเทิร์นอยู่ห่างจากนักวิ่งเป้าหมายไม่เกิน 5 ช่อง วาปไปอยู่ช่องเดียวกับเขา' },
+  { id: 'terminalvelocity', name: 'ความเร็วเกินต้าน', power: 'แต้มเยอะยิ่งไว', motif: 'rocket', palette: ['#38bdf8', '#f472b6', '#0c243b'], desc: 'ได้ +1 เดินหลักต่อทุกคะแนนที่มี แต่ถ้าเริ่มเทิร์นนำห่าง 4+ ช่องจะตกรอบ' },
+  { id: 'stunner', name: 'จอมสตั๊น', power: 'ห้ามขยับแรง', motif: 'wizard', palette: ['#facc15', '#60a5fa', '#1e293b'], desc: 'นักวิ่งที่อยู่ห่างจากฉันไม่เกิน 1 ช่อง จะทอยได้เพียง 1 เสมอ' },
+  { id: 'switcharoo', name: 'จอมสลับตัว', power: 'สลับนักวิ่งกันเลย', motif: 'trickster', palette: ['#10b981', '#fbbf24', '#052e22'], desc: 'เมื่อจบเทิร์นอยู่ห่างจากนักวิ่งอื่นไม่เกิน 1 ช่อง สามารถสลับตัวนักวิ่งกันได้' },
+  { id: 'icarus', name: 'อิคารัสปีกขี้ผึ้ง', power: 'ระวังทอยได้ 6!', motif: 'creature', palette: ['#fde047', '#ef4444', '#291d07'], desc: 'บินเร็ว +2 ช่อง แต่ถ้าทอยเดินหลักได้ 6 ปีกจะละลายและล้มคว่ำ' },
+  { id: 'walrus', name: 'วอลรัสจอมพลัง', power: 'ดันกระเด็น', motif: 'creature', palette: ['#94a3b8', '#38bdf8', '#1e293b'], desc: 'เมื่อเดินไปหยุดช่องที่มีคนอยู่ ดันนักวิ่งอื่นถอยหลังไป 1 ช่อง' },
+  { id: 'stepdad', name: 'คุณพ่อบุญธรรม', power: 'ดูแลลูกทีม', motif: 'runner', palette: ['#60a5fa', '#fbbf24', '#172554'], desc: 'นักวิ่งที่ตามหลังฉันอยู่ได้ +1 เดินหลัก และฉันได้ +1 แต้มเมื่อช่วยดึงทีม' },
+  { id: 'whirlwind', name: 'พายุหมุน', power: 'ปั่นป่วนทั่วสนาม', motif: 'wizard', palette: ['#a855f7', '#38bdf8', '#1e1035'], desc: 'เมื่อเริ่มเทิร์น นักวิ่งที่อยู่ห่างจากฉัน 2 ช่องถูกดูดเข้าหา 1 ช่อง' },
+  { id: 'gremlin', name: 'เกรมลินจอมแสบ', power: 'ป่วนแต้มลูกเต๋า', motif: 'creature', palette: ['#84cc16', '#ef4444', '#1a2e05'], desc: 'เมื่อคนอื่นทอยเดินหลักได้ 4 หรือ 5 ลดระยะเดินของเขาลง 1 ช่อง' },
+  { id: 'acrobat', name: 'นักกายกรรม', power: 'ตีลังกาข้ามสิ่งกีดขวาง', motif: 'runner', palette: ['#f472b6', '#fde047', '#2e1024'], desc: 'ไม่ล้มจากช่องหินบนสนาม และเดินผ่านช่องหินได้โดยไม่ถูกขัดจังหวะ' },
+  { id: 'phantom', name: 'ภูตพราย', power: 'ทะลุผ่านร่าง', motif: 'wizard', palette: ['#e2e8f0', '#818cf8', '#1e1b4b'], desc: 'เดินผ่านนักวิ่งคนอื่นได้โดยไม่ถูกผลกระทบระหว่างทาง' },
+  { id: 'brawler', name: 'นักมวยหมัดหนัก', power: 'หมัดฮุคส่งกลับ', motif: 'runner', palette: ['#ef4444', '#fbbf24', '#2a0909'], desc: 'เมื่อหยุดช่องเดียวกับนักวิ่งอื่น ส่งเขาถอยหลัง 2 ช่องและฉันได้ +1 แต้ม' },
+  { id: 'timekeeper', name: 'ผู้คุมเวลา', power: 'ย้อนเวลาเดิน', motif: 'wizard', palette: ['#fbbf24', '#38bdf8', '#1e293b'], desc: 'สามารถเลือกทอยเต๋าซ้ำได้ 1 ครั้งหากไม่พอใจแต้มแรก' },
+  { id: 'jester', name: 'ตัวตลกคณะละคร', power: 'สร้างเสียงหัวเราะ', motif: 'trickster', palette: ['#ec4899', '#facc15', '#2d0f22'], desc: 'เมื่อมีนักวิ่งคนใดล้ม ฉันเดินหน้าเพิ่มอีก +1 ช่องทันที' },
+  { id: 'dragon', name: 'มังกรพ่นไฟ', power: 'พ่นไฟไล่คู่แข่ง', motif: 'creature', palette: ['#ef4444', '#fb923c', '#2c0c06'], desc: 'เมื่อเริ่มเทิร์น นักวิ่งที่อยู่ข้างหน้าฉัน 1 ช่องถูกผลักถอยหลัง 1 ช่อง' },
+  { id: 'mermaid', name: 'นางเงือก', power: 'เสียงเพลงสะกด', motif: 'creature', palette: ['#2dd4bf', '#f472b6', '#042f2e'], desc: 'นักวิ่งที่อยู่ช่องเดียวกับฉันลดระยะเดินหลักลง 1 ช่อง' },
+  { id: 'ninja', name: 'นินจาเงา', power: 'หายตัวล่องหน', motif: 'runner', palette: ['#475569', '#ef4444', '#090d16'], desc: 'เดินหน้า +1 ช่องเสมอเมื่อทอยได้เลขคี่' },
+  { id: 'pirate', name: 'โจรสลัด', power: 'ปล้นแต้มกลางทาง', motif: 'vehicle', palette: ['#1e293b', '#fbbf24', '#090d16'], desc: 'เมื่อเดินแซงผู้นำอันดับ 1 ได้รับ +1 แต้ม' },
+  { id: 'yeti', name: 'เยติหิมะ', power: 'หิมะถล่ม', motif: 'creature', palette: ['#bae6fd', '#38bdf8', '#0c2d48'], desc: 'เมื่อทอยได้ 1 หรือ 2 นักวิ่งที่อยู่ข้างหลังฉันถูกชะลอ 1 ช่อง' },
+  { id: 'phoenix', name: 'นกฟีนิกซ์', power: 'เกิดใหม่จากเถ้าถ่าน', motif: 'creature', palette: ['#f97316', '#fde047', '#2c1206'], desc: 'หากถูกทำให้ล้ม จะลุกขึ้นทันทีและเดินหน้า +1 ช่อง' },
+  { id: 'gambler', name: 'นักพนัน', power: 'ทุ่มสุดตัว', motif: 'trickster', palette: ['#10b981', '#fbbf24', '#052e16'], desc: 'หากทอยได้ 6 ได้รับ +1 แต้ม และเดินเพิ่มอีก +1 ช่อง' },
+  { id: 'gladiator', name: 'นักสู้โคลอสเซียม', power: 'ไม่ยอมแพ้ง่ายๆ', motif: 'runner', palette: ['#d97706', '#ef4444', '#27170a'], desc: 'เมื่ออยู่ในอันดับ 3 ลงไป ได้รับ +1 การเดินหลัก' },
+  { id: 'sprinter', name: 'นักวิ่งลมกรด', power: 'ออกตัวพุ่งทะยาน', motif: 'runner', palette: ['#38bdf8', '#a3e635', '#082f49'], desc: 'ในช่วงครึ่งแรกของสนาม (ช่อง < 15) ได้รับ +2 การเดินหลัก' },
+  { id: 'alpinist', name: 'นักปีนเขา', power: 'ปีนป่ายไม่รู้จักเหนื่อย', motif: 'runner', palette: ['#6366f1', '#34d399', '#17194a'], desc: 'เมื่อผ่านโค้งที่ 2 (ช่อง >= 16) ได้รับ +2 การเดินหลัก' },
+  { id: 'chameleon', name: 'กิ้งก่าเปลี่ยนสี', power: 'พรางตัวตามสถานการณ์', motif: 'creature', palette: ['#10b981', '#a855f7', '#062e22'], desc: 'หากคะแนนตามหลังผู้นำอยู่ ได้รับ +1 การเดินหลัก' },
+  { id: 'bard', name: 'กวีพเนจร', power: 'บทเพลงปลุกใจ', motif: 'wizard', palette: ['#c084fc', '#fde047', '#1f1035'], desc: 'เมื่อผู้เล่นอื่นเดินเข้าใกล้ฉัน ฉันเดินหน้าเพิ่ม +1 ช่อง' },
+  { id: 'golem', name: 'โกเลมหิน', power: 'เกราะหินแข็งแกร่ง', motif: 'creature', palette: ['#78716c', '#38bdf8', '#1c1917'], desc: 'ไม่ถูกผลักถอยหลังจากการปะทะของนักวิ่งคนอื่น' },
+  { id: 'scout', name: 'หน่วยสอดแนม', power: 'อ่านทางล่วงหน้า', motif: 'runner', palette: ['#22c55e', '#38bdf8', '#052e16'], desc: 'เริ่มเทิร์นในตำแหน่งที่ไม่มีใครอยู่ร่วมช่อง ได้รับ +1 การเดินหลัก' },
+  { id: 'wildcard', name: 'ไพ่ตายลับ', power: 'พลิกเกมนาทีสุดท้าย', motif: 'trickster', palette: ['#ef4444', '#fbbf24', '#2a0909'], desc: 'หากเข้าเส้นชัยเป็นอันดับ 2 ในสนามที่ 3 หรือ 4 ได้รับโบนัส +1 แต้ม' },
+  { id: 'marathoner', name: 'นักวิ่งมาราธอน', power: 'อึดถึกทนทาน', motif: 'runner', palette: ['#eab308', '#3b82f6', '#1e293b'], desc: 'ทุกครั้งที่เดินครบระยะเต็มโดยไม่สะดุด ได้รับ +1 แต้มเมื่อจบสนาม' }
 ];
 
 const ALL_72_RACERS = [
@@ -742,9 +757,9 @@ function beginRace() {
   game.logs = [];
 
   const trackLabel = game.trackType === 'mild' ? 'ทางเรียบ' : 'ทางวิบาก';
-  addGameLog(`🏁 เริ่มการแข่งขันสนามที่ ${game.raceNum} (${trackLabel})!`, 'win');
+  addGameLog(`เริ่มการแข่งขันสนามที่ ${game.raceNum} (${trackLabel})!`, 'win');
   if (game.activeTwist) {
-    addGameLog(`🃏 การ์ดพลิกเกมประจำสนาม: "${game.activeTwist.name}" — ${game.activeTwist.effect}`, 'power');
+    addGameLog(`การ์ดพลิกเกมประจำสนาม: "${game.activeTwist.name}" — ${game.activeTwist.effect}`, 'power');
   }
 
   game.racers = game.players.map(p => {
@@ -783,7 +798,7 @@ function startNextTurn() {
 
   if (r.tripped) {
     r.tripped = false;
-    addGameLog(`💫 ${r.playerName} (${getRacerById(r.racerId).name}) ลุกขึ้นจากอาการล้ม ข้ามเทิร์นนี้`);
+    addGameLog(`${r.playerName} (${getRacerById(r.racerId).name}) ลุกขึ้นจากอาการล้ม ข้ามเทิร์นนี้`);
     saveRoomState();
     setTimeout(advanceTurnIndex, 700);
     return;
@@ -829,7 +844,7 @@ function triggerAnimatedRoll(useLegsFive = false) {
         if (def.id === 'saboteur' && finalDie === 3) steps = -3;
         if (def.id === 'icarus' && finalDie === 6) {
           r.tripped = true;
-          addGameLog(`🪽 อิคารัส (${r.playerName}) ทอยได้ 6 ปีกขี้ผึ้งละลายและล้มคว่ำ!`, 'power');
+          addGameLog(`อิคารัส (${r.playerName}) ทอยได้ 6 ปีกขี้ผึ้งละลายและล้มคว่ำ!`, 'power');
           finishTurnAfterSteps(r);
           return;
         }
@@ -837,10 +852,10 @@ function triggerAnimatedRoll(useLegsFive = false) {
           steps += game.activeTwist.oddBonus;
         }
       } else {
-        addGameLog(`🦵 ขายาวก้าวไว (${r.playerName}) ก้าวเดิน 5 ช่อง!`, 'power');
+        addGameLog(`ขายาวก้าวไว (${r.playerName}) ก้าวเดิน 5 ช่อง!`, 'power');
       }
 
-      addGameLog(`🎲 ${r.playerName} (${def.name}) ทอยได้ ${finalDie} → เคลื่อนที่ ${steps} ช่อง`);
+      addGameLog(`${r.playerName} (${def.name}) ทอยได้ ${finalDie} -> เคลื่อนที่ ${steps} ช่อง`);
       walkStepByStep(r, steps);
     }
   }, 75);
@@ -880,22 +895,22 @@ function finishTurnAfterSteps(racer) {
     const reward = RACE_REWARDS[game.raceNum - 1];
     const pts = racer.rank === 1 ? reward.first : reward.second;
     playerObj.score += pts;
-    addGameLog(`🏆 ${racer.playerName} เข้าเส้นชัยอันดับที่ ${racer.rank}! รับ +${pts} แต้ม!`, 'win');
+    addGameLog(`${racer.playerName} เข้าเส้นชัยอันดับที่ ${racer.rank}! รับ +${pts} แต้ม!`, 'win');
   } else {
     const tile = TRACK_LAYOUTS[game.trackType][racer.pos];
     if (tile) {
       if (tile.type === 'star') {
         playerObj.score += 1;
-        addGameLog(`⭐ ${racer.playerName} หยุดช่องดาว รับ +1 แต้ม!`);
+        addGameLog(`${racer.playerName} หยุดช่องดาว รับ +1 แต้ม!`);
       } else if (tile.type === 'trip' && def.id !== 'acrobat') {
         racer.tripped = true;
-        addGameLog(`🪨 ${racer.playerName} สะดุดหินบนสนาม ล้มลง!`);
+        addGameLog(`${racer.playerName} สะดุดหินบนสนาม ล้มลง!`);
       } else if (tile.type === 'arrow') {
         racer.pos = Math.max(0, Math.min(30, racer.pos + tile.val));
-        addGameLog(`⏩ ${racer.playerName} เหยียบลูกศรไปที่ช่อง ${racer.pos}!`, 'power');
+        addGameLog(`${racer.playerName} เหยียบลูกศรไปที่ช่อง ${racer.pos}!`, 'power');
       } else if (tile.type === 'twist' && game.activeTwist) {
         playerObj.score += 1;
-        addGameLog(`🃏 ${racer.playerName} กระตุ้นพลังการ์ดพลิกเกม "${game.activeTwist.name}" รับ +1 แต้ม!`, 'power');
+        addGameLog(`${racer.playerName} กระตุ้นพลังการ์ดพลิกเกม "${game.activeTwist.name}" รับ +1 แต้ม!`, 'power');
       }
     }
   }
@@ -921,7 +936,7 @@ function concludeRace() {
     if (r.racerId === 'twin') {
       const p = game.players.find(x => x.id === r.playerId);
       p.used = (p.used || []).filter(id => id !== 'twin');
-      addGameLog(`👯 ฝาแฝด (${r.playerName}) กลับขึ้นมือพร้อมลงแข่งซ้ำได้อีกครั้ง!`, 'power');
+      addGameLog(`ฝาแฝด (${r.playerName}) กลับขึ้นมือพร้อมลงแข่งซ้ำได้อีกครั้ง!`, 'power');
     }
   });
 
@@ -929,7 +944,7 @@ function concludeRace() {
     game.phase = 'gameover';
     saveRoomState();
   } else {
-    addGameLog(`🎉 จบสนามที่ ${game.raceNum}! เตรียมตัวเลือกนักวิ่งสนามถัดไป...`, 'win');
+    addGameLog(`จบสนามที่ ${game.raceNum}! เตรียมตัวเลือกนักวิ่งสนามถัดไป...`, 'win');
     saveRoomState();
     setTimeout(() => startRacePick(game.raceNum + 1), 1800);
   }
@@ -957,7 +972,7 @@ function renderLobby() {
   if (game.players.length) {
     byId('lobbyPlayersBox').innerHTML = game.players.map(p => `
       <div style="display:flex; justify-content:space-between; padding:8px 12px; background:var(--bg-elevated); border-radius:8px; border-left:4px solid ${p.color};">
-        <strong>${p.name} ${p.isBot ? '🤖' : '👤'}</strong>
+        <strong>${p.name} ${p.isBot ? '[BOT]' : '[P]'}</strong>
         <span style="color:var(--text-muted); font-size:0.85rem;">${p.id === game.myId ? '(คุณ)' : ''}</span>
       </div>
     `).join('');
@@ -967,11 +982,11 @@ function renderLobby() {
 function renderDraft() {
   const nPlayers = game.players.length;
   const pickNumberInRound = game.draftCursor + 1;
-  const directionLabel = game.draftCursor < nPlayers ? 'ลำดับ 1 → N' : 'ลำดับย้อนกลับ N → 1';
+  const directionLabel = game.draftCursor < nPlayers ? 'ลำดับ 1 -> N' : 'ลำดับย้อนกลับ N -> 1';
   const curPid = game.draftSequence[game.draftCursor];
   const curPlayer = game.players.find(p => p.id === curPid);
 
-  byId('draftRoundTitle').textContent = `🃏 ดราฟต์รอบที่ ${game.draftRound} / 2 (${directionLabel})`;
+  byId('draftRoundTitle').textContent = `ดราฟต์รอบที่ ${game.draftRound} / 2 (${directionLabel})`;
   byId('draftTurnText').textContent = `คิวของ: ${curPlayer ? curPlayer.name : '-'} • หยิบใบที่ ${pickNumberInRound} จาก ${game.draftSequence.length} ในรอบนี้ (สุ่มมา ${nPlayers * 2} ใบ)`;
 
   byId('draftPlayersRow').innerHTML = game.players.map(p => `
@@ -987,7 +1002,7 @@ function renderDraft() {
       <article class="char-card-big ${canPick ? 'selectable' : ''}" onclick="${canPick ? `chooseDraftCard('${r.id}')` : ''}">
         ${renderCharacterArt(r)}
         <div class="char-card-body">
-          <div class="char-name"> ${r.name}</div>
+          <div class="char-name">${r.name}</div>
           <div class="char-power-badge">${r.power}</div>
           <div class="char-desc">${r.desc}</div>
         </div>
@@ -999,14 +1014,14 @@ function renderDraft() {
 function renderPick() {
   const reward = RACE_REWARDS[game.raceNum - 1];
   const trackName = game.trackType === 'mild' ? 'สนามทางเรียบ' : 'สนามทางวิบาก';
-  byId('pickTitle').textContent = `🏟️ สนามที่ ${game.raceNum} / 4 — ${trackName}`;
+  byId('pickTitle').textContent = `สนามที่ ${game.raceNum} / 4 — ${trackName}`;
   byId('pickRewardText').textContent = `รางวัลสนามนี้: ที่ 1 ได้ ${reward.first} แต้ม | ที่ 2 ได้ ${reward.second} แต้ม`;
 
   byId('pickScoreboard').innerHTML = game.players.map(p => `
     <div class="score-chip" style="border-left:4px solid ${p.color};">
       <div><strong>${p.name}</strong> • <span style="color:var(--accent-gold);">${p.score} แต้ม</span></div>
       <div style="font-size:0.78rem; color:${p.pickedRacerId ? 'var(--success-green)' : 'var(--text-muted)'};">
-        ${p.pickedRacerId ? '✅ เลือกตัวแข่งแล้ว' : '⏳ กำลังเลือก...'}
+        ${p.pickedRacerId ? 'เลือกตัวแข่งแล้ว' : 'กำลังเลือก...'}
       </div>
     </div>
   `).join('');
@@ -1023,11 +1038,11 @@ function renderPick() {
                onclick="${used || me.pickedRacerId ? '' : `selectMyCard('${r.id}')`}">
         ${renderCharacterArt(r)}
         <div class="char-card-body">
-          <div class="char-name"> ${r.name}</div>
+          <div class="char-name">${r.name}</div>
           <div class="char-power-badge">${r.power}</div>
           <div class="char-desc">${r.desc}</div>
           <div style="margin-top:6px; font-size:0.78rem; font-weight:700; color:${used ? 'var(--danger-red)' : 'var(--success-green)'};">
-            ${used ? '❌ ใช้แข่งไปแล้ว' : chosen ? '✅ เลือกตัวนี้' : 'คลิกเพื่อเลือก'}
+            ${used ? 'ใช้แข่งไปแล้ว' : chosen ? 'เลือกตัวนี้' : 'คลิกเพื่อเลือก'}
           </div>
         </div>
       </article>
@@ -1042,11 +1057,11 @@ function renderTileHtml(tile, isBridgeTop, isBridgeBottom) {
   const here = game.racers.filter(r => r.pos === tile.index);
   let tag = '';
   if (tile.index === 0) tag = '<div class="tile-effect" style="background:#0284c744;color:#7dd3fc;">START</div>';
-  else if (tile.index === 30) tag = '<div class="tile-effect" style="background:#fbbf2444;color:#fde047;">🏁 เส้นชัย</div>';
-  else if (tile.type === 'star') tag = '<div class="tile-effect eff-star">⭐ +1 แต้ม</div>';
-  else if (tile.type === 'trip') tag = '<div class="tile-effect eff-trip">🪨 ล้ม</div>';
-  else if (tile.type === 'arrow') tag = `<div class="tile-effect eff-arrow">⏩ ${tile.val > 0 ? '+' : ''}${tile.val}</div>`;
-  else if (tile.type === 'twist') tag = '<div class="tile-effect eff-twist">🃏 พลิกเกม</div>';
+  else if (tile.index === 30) tag = '<div class="tile-effect" style="background:#fbbf2444;color:#fde047;">FINISH</div>';
+  else if (tile.type === 'star') tag = '<div class="tile-effect eff-star">+1 แต้ม</div>';
+  else if (tile.type === 'trip') tag = '<div class="tile-effect eff-trip">ล้ม</div>';
+  else if (tile.type === 'arrow') tag = `<div class="tile-effect eff-arrow">${tile.val > 0 ? '+' : ''}${tile.val}</div>`;
+  else if (tile.type === 'twist') tag = '<div class="tile-effect eff-twist">พลิกเกม</div>';
 
   const bridgeClass = isBridgeTop ? 'bridge-15' : (isBridgeBottom ? 'bridge-16' : '');
   const specialClass = tile.type === 'start' ? 'start-tile' : (tile.type === 'finish' ? 'finish-tile' : '');
@@ -1078,7 +1093,7 @@ function renderRace() {
   const twistBanner = byId('activeTwistBanner');
   if (game.activeTwist) {
     twistBanner.classList.remove('hidden');
-    twistBanner.textContent = `🃏 ${game.activeTwist.name}: ${game.activeTwist.effect}`;
+    twistBanner.textContent = `${game.activeTwist.code} ${game.activeTwist.name}: ${game.activeTwist.effect}`;
   } else {
     twistBanner.classList.add('hidden');
   }
@@ -1095,8 +1110,8 @@ function renderRace() {
           <span style="color:var(--accent-gold); font-weight:800;">${p.score} แต้ม</span>
         </div>
         <div style="font-size:0.8rem; color:#cbd5e1;">
-          ${def ? `${def.icon} ${def.name} • ช่อง ${r.pos}` : ''}
-          ${r?.tripped ? ' • 💫 ล้ม' : ''}
+          ${def ? `${def.name} • ช่อง ${r.pos}` : ''}
+          ${r?.tripped ? ' • ล้ม' : ''}
         </div>
       </div>
     `;
@@ -1108,7 +1123,7 @@ function renderRace() {
 
   if (curRacer) {
     const def = getRacerById(curRacer.racerId);
-    byId('turnPlayerLabel').textContent = `${curRacer.playerName} — ${def.icon} ${def.name}`;
+    byId('turnPlayerLabel').textContent = `${curRacer.playerName} — ${def.name}`;
     byId('activeRacerShowcase').innerHTML = `
       <div class="char-card-big" style="max-width:340px;">
         ${renderCharacterArt(def)}
@@ -1125,16 +1140,16 @@ function renderRace() {
     btnArea.innerHTML = '';
 
     if (canAct) {
-      btnArea.innerHTML += `<button class="btn-gold" onclick="triggerAnimatedRoll(false)">🎲 ทอยลูกเต๋าเดินหลัก</button>`;
+      btnArea.innerHTML += `<button class="btn-gold" onclick="triggerAnimatedRoll(false)">ทอยลูกเต๋าเดินหลัก</button>`;
       if (def.id === 'legs') {
-        btnArea.innerHTML += `<button class="btn-green" onclick="triggerAnimatedRoll(true)">🦵 ใช้พลังขายาว: เดิน 5 ช่องเลย</button>`;
+        btnArea.innerHTML += `<button class="btn-green" onclick="triggerAnimatedRoll(true)">ใช้พลังขายาว: เดิน 5 ช่องเลย</button>`;
       }
     } else if (game.isAnimating) {
-      btnArea.innerHTML = `<span style="color:var(--accent-gold); font-weight:700;">⏳ กำลังทอยเต๋าและเดินทีละก้าว...</span>`;
+      btnArea.innerHTML = `<span style="color:var(--accent-gold); font-weight:700;">กำลังทอยเต๋าและเดินทีละก้าว...</span>`;
     } else if (curRacer.isBot) {
-      btnArea.innerHTML = `<span style="color:var(--text-muted);">🤖 บอทกำลังเล่นเทิร์น...</span>`;
+      btnArea.innerHTML = `<span style="color:var(--text-muted);">บอทกำลังเล่นเทิร์น...</span>`;
     } else {
-      btnArea.innerHTML = `<span style="color:var(--text-muted);">⏳ รอ ${curRacer.playerName} เล่นเทิร์น...</span>`;
+      btnArea.innerHTML = `<span style="color:var(--text-muted);">รอ ${curRacer.playerName} เล่นเทิร์น...</span>`;
     }
   }
 
@@ -1145,7 +1160,7 @@ function renderGameOver() {
   const ranked = [...game.players].sort((a, b) => b.score - a.score);
   byId('finalRankingRow').innerHTML = ranked.map((p, idx) => `
     <div class="score-chip ${idx === 0 ? 'turn-now' : ''}" style="border-left:5px solid ${p.color}; max-width:250px;">
-      <div style="font-size:1.15rem; font-weight:800;">${idx === 0 ? '👑 ' : `#${idx + 1} `}${p.name}</div>
+      <div style="font-size:1.15rem; font-weight:800;">${idx === 0 ? '[1ST] ' : `#${idx + 1} `}${p.name}</div>
       <div style="font-size:1.5rem; color:var(--accent-gold); font-weight:900;">${p.score} คะแนน</div>
     </div>
   `).join('');
@@ -1156,10 +1171,10 @@ function openDeckModal() {
     <article class="char-card-big">
       <div class="char-artwork-stage" style="background:radial-gradient(circle at 50% 35%, #ec489944, #1e1b4b 85%);">
         <span class="char-set-tag">การ์ดพลิกเกม</span>
-        <div style="font-size:3.2rem;">${t.icon}</div>
+        <div style="font-size:1.8rem; font-weight:900; color:#f8fafc;">${t.code}</div>
       </div>
       <div class="char-card-body">
-        <div class="char-name">${t.icon} ${t.name}</div>
+        <div class="char-name">${t.name}</div>
         <div class="char-desc">${t.effect}</div>
       </div>
     </article>
